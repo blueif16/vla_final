@@ -10,3 +10,5 @@ wandb/
 
 # stage 1 run outputs: videos stay local; episodes.jsonl files are small and kept
 stage1/runs/**/videos/
+
+docs/learn/_preview-*.html
