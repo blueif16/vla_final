@@ -465,3 +465,135 @@ ch3_v2_C_2026_11_14_papers:
     - key: openpi-libero-readme-scores
       url: openpi examples/libero/README.md line 71 (commit 215abfb)
       facts: ["'π0.5 @ 30k (finetuned) | 98.8 | 98.2 | 98.0 | 92.4 | 96.85' (rechecked 2026-11-14)"]
+
+# ---- experiment conditions: blank, other task, paraphrase, Chinese, typo (conditions-research, 2026-11-18) ----
+# Used by stage1/conditions/prompts_goal.yaml and stage1/conditions/README.md. All read 2026-11-18.
+conditions_2026_11_18:
+  - key: libero-cf-protocol
+    url: https://arxiv.org/abs/2602.17659 (HTML v1, v2, v3) and https://github.com/yuffish/VLA-CF (commit 8280a50, 2026-10-30; MIT)
+    facts:
+      - "how Table I removes language is not stated: v1/v2 Sec. IV 'we evaluate three settings for each finetuned VLA: 1) standard inputs with both vision and language, 2) vision-only inputs, and 3) language-only inputs'; v3 Sec. 4.1 'all evaluated VLAs retain high performance after removing language'; v3 Sec. 5 (TF-CAG) 'derive an approximate pi(a|o) by dropping language input at inference time'"
+      - "released code, two ways to drop language for pi0/pi0.5: openpi-cf/scripts/serve_policy_TF.py masks every text token after tokenization by default (uncond_empty_prompt=False sets tokenized_prompt and tokenized_prompt_mask to zeros, so not even <bos> is attended); with --uncond_empty_prompt it re-runs the transforms with prompt ''. The VA configs pi05_libero_unconditioned / pi0_libero_unconditioned set mask_language_tokens=True (models/pi0.py embed_prefix)"
+      - "eval/main.py always sends str(task.language); defaults seed 7, replan_steps 5, num_steps_wait 10, num_trials_per_task 50, resize 224, both images [::-1, ::-1]; max steps 220/280/300/520/400 (spatial/object/goal/10/90); same values as openpi's examples/libero/main.py"
+      - "openpi-cf/scripts/serve_policy.py has --default_prompt and --overwrite, but create_trained_policy keeps probability=0.0, so InjectDefaultPrompt returns the data unchanged: as released, that path cannot blank the prompt (our reading of the code)"
+      - "App. B.1 (v3): 'We run 50 trials for each task across all methods' is said for the LIBERO-CF experiments of Sec. 6; Table I's trial count is not stated"
+      - "no LIBERO-Goal counterfactual suite: CF-Spatial 15, CF-Object 10, CF-Long 10, CF-OOD 15 tasks; so no rule for sending another LIBERO-Goal task's sentence"
+      - "repo has one issue (#1, 2026-08-11, open), not about the blank protocol"
+  - key: blank-numbers-pi05-goal
+    facts:
+      - "pi0.5 on LIBERO-Goal with no instruction, other sources: Grant et al. project page 5.8% (n=500, empty prompt; see features-ch5); Jang et al. (arXiv 2610.41609) Table III 9.0% designated-task success under '' (lerobot/pi05_libero_finetuned, not openpi's checkpoint; n=200) and 94.0% any-task completion; Chen et al. (arXiv 2606.15714) Table 1 'no instruction' -85.0 points vs English; Zhan et al. 11.4% (cited by Jang et al., not read by us)"
+  - key: libero-pro-language
+    url: https://github.com/Zxy-MLlab/LIBERO-PRO (MIT; latest commit eafdb80, 2026-03-23) and https://huggingface.co/datasets/zhouxueyang/LIBERO-Pro
+    facts:
+      - "libero_ood/ood_language.yaml (commit d2b6e8e, 2025-08-23): three paraphrases per task; LIBERO-Goal first candidates: 'open the cabinet’s middle drawer', 'place the bowl on the stove', 'place the wine bottle on top of the cabinet', 'slide open the top drawer and place the bowl in it', 'place the bowl on top of the cabinet', 'move the plate to the stove’s front', 'place the cream cheese inside the bowl', 'switch on the stove', 'place the bowl on top of the plate', 'place the wine bottle on the rack' (benchmark order 0-9)"
+      - "perturbation.py LanguagePerturbator picks one candidate with random.choice and writes it into the bddl's (:language ...) block; the released HF files bddl_files/libero_goal_lan/*.bddl hold the first candidate for all ten Goal tasks; LIBERO's get_problem_info returns them unchanged, curly apostrophe (U+2019) included (our check)"
+      - "paper Sec. 4.1: 'Semantic perturbations rephrase the instruction while preserving task intent'; Sec. 4.3 'For instruction variation, we generate paraphrased task descriptions'; Sec. 5.1: pi0 and pi0.5 'evaluated with a single official checkpoint', 50 episodes per task"
+      - "README leaderboard, Pi0.5 LIBERO-Goal: Obj 0.97, Pos 0.38, Sem 0.97, Task 0.00, Env 0.46"
+      - "issue #27 (kiwi142857, 2026-08-12, open): the policy never sees the paraphrase, because libero/libero/benchmark/__init__.py line 146 sets task.language from the file name and the runners (openpi main.py:191, openvla-oft, lerobot) send task.language. Their measurement, openpi JAX pi05_libero, 10 denoising steps, seed 7, 100 episodes x 10 tasks per cell: libero_goal _lan 0.985 with the file-name sentence vs 0.961 with the bddl sentence (McNemar p 3.9e-4); spatial 0.969 vs 0.966; object 0.988 vs 0.993; libero_10 0.919 vs 0.927; _task goal 0.094 vs 0.222, spatial 0.004 vs 0.527, object 0.000 vs 0.102, libero_10 0.078 vs 0.179. A third party's numbers, not peer reviewed"
+      - "so the README's Sem scores measured the original sentences (our reading of issue #27 and the loader code); fix PR #34 (LZY-1021, 2026-09-18) open and unmerged on 2026-11-18. kiwi142857 in #27 (2026-09-17): with LIBERO-PRO commit eafdb809, 50 episodes/task, original prompts, pi05_libero averaged Semantic 96.40%, Object 86.30%, Position 27.00%, Task 3.90% (24.95% with the bddl instruction), Environment 56.15%"
+  - key: libero-plus-language
+    url: https://arxiv.org/abs/2510.13626 (HTML v3, 26 Dec 2025) and https://github.com/sylvestf/LIBERO-plus (commit 4976dc3, 2026-01-21)
+    facts:
+      - "App. A.6: LLM rewrites in three kinds: 'R1: Distraction. Task instructions are rewritten into longer and more conversational forms that contain additional but task-irrelevant contextual cues'; 'R2: Common Sense. Replacing the existing object descriptions with commonsense-based descriptions'; 'R3: Reasoning Chain. For multi-step reasoning instructions, perturbations involve altering reasoning complexity'"
+      - "Table 4 examples for 'push the plate to the front of the stove': R1 'before turning on the burner, push the plate to the front of the stove'; R2 'propel the flat surface used for holding food toward the area designated for cooking heat adjustment'; R3 'make sure the plate ends up at the front of the stove'"
+      - "repo: 50 language variants per LIBERO-Goal task as bddl files (<task>_language_<n>.bddl); its benchmark reads their (:language) line, so the rewrite does reach the policy; task_classification.json lists 410 LIBERO-Goal 'Language Instructions' tasks with difficulty levels 1-5 (45/49/52/79/185), no R1/R2/R3 label"
+      - "App. C.3: levels come from how many of four models (OpenVLA-OFT, pi0, pi0-fast, UniVLA) solved the task: L1 all four ... L5 none. README: evaluation runs num_trials_per_task = 1 per variant"
+      - "Table 10, Language column, LIBERO-Goal: OpenVLA 21.5, OpenVLA-OFT 53.2, OpenVLA-OFT_w 47.1, OpenVLA-OFT_m 47.6, NORA 56.6, pi0 39.3; Table 1 Language (all suites): pi0 61.0 (README leaderboard 58.8), OpenVLA-OFT 81.5. pi0.5 is not evaluated (paper or README)"
+      - "Sec. 4.1 blank instruction test: 'the language input provided to the model was entirely replaced with an empty value'"
+  - key: libero-para
+    url: https://arxiv.org/abs/2603.28301 (HTML v3, 26 Sep 2026; EMNLP 2026 main) and https://github.com/cau-hai-lab/LIBERO-Para (MIT)
+    facts:
+      - "built on LIBERO-Goal; 4,092 paraphrases of the 10 Goal instructions on two axes (object reference, action expression); evaluated 4,092 x 5 seeds x 7 models (App. D.3)"
+      - "pi0.5 is openpi's gs://openpi-assets/checkpoints/pi05_libero (App. C.1)"
+      - "Table 2 success, LIBERO-Goal -> LIBERO-Para: pi0.5 97.6 -> 71.4 (-26.2); pi0.5 expert-only 78.6 -> 39.1; OpenVLA-OFT_goal 97.9 -> 64.7; Xiaomi-Robotics-0 98.8 -> 76.0; VLA-Adapter 98.2 -> 46.3"
+      - "Fig. 7: object-paraphrased instructions (SP-contextual, SP-habitual) drop 19.8 to 51.0 points against object-preserved ones (None, Addition) across models; e.g. 'stove' -> 'range'"
+  - key: jang-other-task
+    url: https://arxiv.org/abs/2610.41609 (HTML v1, 30 Oct 2026)
+    facts:
+      - "Table XI, Other-task: 'For designated task k and within-task index j, the original instruction of task (k+1+(j mod 9)) mod 10'; Table X numbers tasks 0-9 in LIBERO's benchmark order (0 open the middle drawer ... 9 wine rack)"
+      - "first 20 initial states of each task, 200 per condition, 300 steps, all ten goal predicates checked every step (Sec. IV)"
+      - "Table IV: Other-task run only on GR00T N1.7 (ft) and (official): specified task completed 92.0% and 96.0% (n=200); same task under '' on the same states 3.0% and 5.0%; designated task completed instead 0.5% and 0.0%"
+      - "Table X fixed paraphrases, e.g. 0 'pull open the middle drawer of the cabinet', 7 'switch the stove on', 9 'place the wine bottle onto the wine rack'"
+      - "cites Xie and Alanwar (arXiv 2609.07474): OpenVLA-OFT completes the swapped LIBERO-Goal task in 97% of episodes (not read by us)"
+  - key: multilingual-pi05
+    facts:
+      - "Dong et al., 'When Does Language Matter? Multilingual Instructions Reveal Step-wise Language Sensitivity in VLA Models', ACL 2026 long (arXiv 2606.11906): translations by Google Translate, checked by people and back-translation; Table 1(b) pi0.5 LIBERO-Goal EN 97.6, ZH 16.8; Spatial 97.8 / 67.8; Object 98.8 / 69.6; Long 93.4 / 72.4. Checkpoint not stated in what we read; sentences not released that we found"
+      - "Chen et al., 'Beyond English: Uncovering the Multilingual Gap in VLA Models' (arXiv 2606.15714): Cloud Translation API; Table 1 pi0.5 LIBERO-Goal zh -78.0 points vs English, no instruction -85.0; finding 2: the gap is largest on LIBERO-Goal; sentences not released that we found"
+  - key: belinkov-bisk-swap
+    url: https://arxiv.org/abs/1711.02173 (v2, 2018-02-24; ICLR 2018)
+    facts: ["Sec. 4.2.2 Swap: 'The simplest source of noise is swapping two letters (e.g. noise->nosie). This is common when typing quickly and is easily implemented. We perform one swap per word, but do not alter the first or last letters. For this reason, this noise is only applied to words of length >= 4.'"]
+  - key: our-goal-prompts
+    url: stage1/conditions/prompts_goal.yaml
+    facts:
+      - "LIBERO's task.language comes from the bddl file name; the (:language) line inside the LIBERO-Goal files differs in words for tasks 0, 2, 3, 4, 6 (e.g. 0 'Open the middle layer of the drawer', 6 'Put the cream cheese on the bowl') (our check, openpi third_party/libero f78abd6)"
+      - "LIBERO-Goal init states differ between tasks by at most 0.0802-0.0993 (max abs over the 50x79 arrays vs task 0), same layout (our check)"
+      - "PaliGemma tokens (openpi tokenizer, <bos> + text + '\\n'): '' -> [2, 108]; Goal originals 6-11 tokens, paraphrases 6-13, Chinese 6-13, typos 7-13; 'drawer' -> '▁drawer' but 'darwer' -> '▁dar' 'wer'; 'bowl' -> '▁bowl' but 'bwol' -> '▁b' 'wol'"
+
+# ---- stage 2, laundry (laundry-prep, 2026-11-18). Code facts with file:line are in environments.yaml (lehome, lehome-sim-policy). ----
+laundry_2026_11_18:
+  - key: larchenko-lehome-report
+    title: "Learning to Fold: prizewinning solution at LeHome Challenge 2026 (1st place online, 2nd offline)"
+    authors: "Ilia Larchenko"
+    year: 2026
+    arxiv: 2606.27163
+    license: CC-BY-4.0 (arXiv abstract page, 2026-11-18)
+    read: "HTML v1 text, 2026-11-18"
+    facts:
+      - "Sec. 1.1: online round Feb-Apr 2026, scored in Isaac Sim by the organisers; per type 20 instances: 10 seen (with an organiser BC dataset) and 10 unseen, of which 2 per type public and 8 private; 'There is no partial credit'"
+      - "Sec. 1.1: 'the garment category is not given at evaluation time ... a policy that needs the garment type must infer it'"
+      - "Sec. 4: 'Three RGB cameras (top, left wrist, right wrist), all resized to 224 × 224. The vision backbone is frozen.' 30-step chunks of 12-dim joint deltas, 1 s at 30 Hz; 'Text input is dropped entirely — no tokenizer, no language tokens.'"
+      - "Sec. 4.2: 'A learned embedding (one of 4) placed alongside the state tokens. This token replaces the text prompt'; ground truth during training, the model's own prediction during evaluation; 'I didn't ablate this, but I don't think this step is critical'; late-training type accuracy 'above 99%'"
+      - "Sec. 4.1 (attention): 'the garment-type head cannot trivially copy the garment-type input token' because the query sits in the image group"
+      - "Sec. 7.6: warm-up inference reads the predicted type, the first few chunks vote, then it is frozen; 'The policy also re-plans on a shorter window for those first few calls'"
+      - "Sec. 7.7 / Table 4: execution length, inpainting, guidance scale (final 7-9, Sec. 7.3), noise temperature and best-of-N candidates are tuned per garment type by a Thompson-sampling bandit, then frozen for submission"
+      - "Sec. 3: 'an episode takes about 30 s in Isaac Sim'; Sec. 3.1: '3–5 sim processes per machine (the competition environment doesn't support multiple scenes in one process)'"
+      - "Sec. 3.3: round-1 rollouts used 'pattern swap and color remap at p=0.4, ±2 cm / ±2° garment pose, ±5% scale, per-step color tint'"
+      - "Sec. 2.6: training on one H200, batch 192, about 300k steps; 'π0.5 base weights'; frozen SigLIP; rollouts 'mostly on separate RTX PRO 6000 GPU'"
+      - "Sec. 9.1: a two-step resize (640x480 -> 320x240 -> 224x224) 'nearly invisible to the human eye' made sim success drop 'significantly'; the author reads it as overfitting to sim details"
+      - "Sec. 8.1 / blog: online-round success long top 74.5%, short top 70.0%, long pants 80.5%, short pants 93.5%, overall 79.63%, 1st of 62"
+      - "Sec. 10.1: unseen garments scored 'only slightly below the trained ones' (no per-split numbers found in our read)"
+      - "Sec. 8.2: 'No recovery. As noted earlier, the sim policy was not trained for recovery and saw relatively little exploration, so once it makes a mistake and lands in an out-of-distribution state it tends to fail outright rather than work its way back.'"
+  - key: lehome-paper
+    title: "LeHome: A Simulation Environment for Deformable Object Manipulation in Household Scenarios"
+    authors: "Zeyi Li et al."
+    year: 2026
+    arxiv: 2604.22363
+    facts: ["cited by the challenge README (citation block, read 2026-11-18); found, not read"]
+  - key: lehome-sim-checkpoint
+    url: https://huggingface.co/IliaLarchenko/lehome_sim
+    facts:
+      - "model card (2026-11-18): licence apache-2.0, library jax, dataset lehome/dataset_challenge_merged; 'a π0.5-based vision-language-action policy trained with an asynchronous RL + DAgger loop entirely in NVIDIA Isaac Sim'; no run instructions beyond the code repo and report"
+      - "28 files, 10,501,280,776 bytes (our sum of the HF API sizes); sha 79dcf9e, last modified 2026-06-27"
+      - "assets/inference_config.json per type: top_long execute 5, keep 6, cfg 7, noise 0.9, 2 candidates; top_short execute 5, keep 3, cfg 7, noise 0.7, 3 candidates; pant_long execute 3, keep 3, cfg 9, noise 0.7, 3 candidates; pant_short execute 3, keep 3, cfg 7, noise 0.7, 3 candidates; all 10 denoising steps"
+
+scene_perturb_2026_11_18:   # read for experiments 4 and 5 (stage1/perturb.py, stage1/conditions/scene_*.yaml); all checked 2026-11-18
+  - key: libero-pro-position
+    url: https://arxiv.org/html/2510.03827v2 and https://github.com/Zxy-MLlab/LIBERO-PRO (commit eafdb80, 2026-03-23)
+    facts:
+      - "Fig. 4 caption: 'Success rates of OpenVLA, pi0, and pi0.5 under object position perturbations'. The scene is LIBERO-Object ('Move the alphabet soup'); X and Y perturbation axes run 0 to 0.5; the plotted object is the one picked up"
+      - "Sec. 2.3: 'for both OpenVLA and pi0, task success collapses once the displacement exceeds 0.2 units, dropping sharply to zero thereafter. Even the stronger pi0.5 model ... only maintains non-trivial performance up to roughly 0.4 units before also degrading to zero.' The paper doesn't name the unit"
+      - "the unit, from the released files: README 'Initial Position Perturbation Experiment' uses folders libero/libero/bddl_files/libero_object_temp_{x,y}0.{1..5}; against libero_object/ they shift the picked object's target_object_region by 0.07 m per 0.1 unit (x0.1 0.07, x0.2 0.14, x0.3 0.21, x0.4 0.28, x0.5 0.35 m; same for y). x is shifted +/- depending on the task, y always +. Where the shifted object would land on another object, that object's region is moved by +10 m, i.e. off the table (regions moved off, summed over the 10 task files: x0.2 3, x0.3 9, x0.4 10, x0.5 10, y0.2 1, y0.3 1, y0.4 7, y0.5 10; our diff)"
+      - "LIBERO-PRO's benchmark 'position' perturbation is different: SwapPerturbator (perturbation.py) swaps the regions of two objects; for each LIBERO-Spatial task the plate swaps with one object from that task's list in libero_ood/ood_spatial_relation.yaml (cookie box, second bowl, ramekin or cabinet). README leaderboard, P2 'Position Perturbation': pi0.5 Spatial 0.2 (0.96 original), Goal 0.4, LIBERO-10 0.1, Object 0.2"
+      - "Fig. 4 contours for pi0.5 (our reading of the plot, not numbers from the text): 0.8 near 0.1 units on either axis, 0.5 near 0.2, 0.2 near 0.3-0.35"
+  - key: libero-plus-camera
+    url: https://arxiv.org/html/2510.13626v3 and https://github.com/sylvestf/LIBERO-plus (commit 4976dc3, 2026-01-21)
+    facts:
+      - "App. A.4 Camera Viewpoints: C1 'Camera Distance ... valued among 1.01x to 2.00x the original value'; C2 'Spherical Position. Perturb camera position on a sphere centered at the scene, altering azimuth and elevation within 15-75 degree cones'; C3 'Camera Orientation ... (yaw, pitch, roll), valued within 2 to 10 degrees'"
+      - "code, libero/libero/envs/problems/libero_tabletop_manipulation.py: _setup_camera starts from LIBERO's agentview pose (pos [0.6586, 0, 1.6104], quat [0.638, 0.3048, 0.3048, 0.638]); rotate_around_z turns position and orientation about the world z axis through the origin ('positive = counter-clockwise'); rotate_around_y about the line x = 0, z = 0.8; scale_distance_from_pivot scales the offset from (0, 0, 0.8). Parameters come from the task name: _view_<azimuth>_<elevation>_<distance %>_<yaw>_<pitch>_initstate_<n>"
+      - "LIBERO-Spatial camera tasks (libero/libero/benchmark/task_classification.json, category 'Camera Viewpoints'): 376; 108 change the azimuth only, 130 the azimuth with 15 deg elevation, 76 the distance only, 62 the orientation only. Azimuth |1| to |75| deg, 114 positive and 124 negative; elevation 0 or 15 (our count)"
+      - "difficulty levels L1-L5 are not sizes: 'stratified task difficulty based on how many of these models succeeded on each instance' (App. C.3; OpenVLA-OFT, pi0, pi0-fast, UniVLA)"
+      - "App. (training data): 'Camera-view Shifts: Camera angles differed by 5 degrees on the spherical coordinate system compared to the test set'"
+      - "Table 1, camera column (all camera kinds and sizes mixed): OpenVLA 76.5 -> 1.1, OpenVLA-OFT 97.1 -> 59.7, OpenVLA-OFT_w (third view only) 95.3 -> 16.8, pi0 94.2 -> 15.8, pi0-fast 85.5 -> 66.4. No per-azimuth success is reported; pi0.5 isn't tested"
+      - "Fig. 12 (labelled hr, vr, dis, chr, cvr) shows example renders, e.g. hr=47, vr=15; images there are in LIBERO's orientation, not openpi's 180-degree turn"
+  - key: our-libero-scene-measurements
+    url: stage1/perturb.py, stage1/scene_check.py, stage1/runs/scene-check/ (ours; openpi third_party/libero f78abd6, robosuite 1.4.1, mujoco 3.2.3)
+    facts:
+      - "LIBERO-Spatial table: geom table_collision centred at (0, 0, 0.875), half-size 0.5 x 0.6 x 0.025, so the top is at z 0.9; robot base robot0_base at (-0.66, 0, 0.912); agentview camera fixed in the world at (0.6586, 0, 1.6104), fovy 45"
+      - "plate_1: largest horizontal distance from its body centre to any point of its geoms, visual mesh included, 0.07316 m in all 500 stored starts; its collision geoms are a base box and a ring of boxes about 0.048 m from the centre. Mean starting centre over the 500 starts (0.0600, 0.1995)"
+      - "in LIBERO's own 500 stored Spatial starts the plate's outline (convex hull of all geoms, plate as a circle of its radius) overlaps a bowl's by up to 0.03214 m seen from above and by up to 0.0212 m counting only the parts below the plate's top + 5 mm (both task 0, state 18; the bowl's rim reaches over the plate's rim)"
+      - "the stored starts hold objects above their supports: the plate drops 0.0675 m onto the table during openpi's 10 wait steps"
+      - "hand reach with the env's OSC controller, gripper down, at 0.98-1.05 m: stopped 0.806-0.817 m from the robot base (4 points on the plate's side of the table); targets 0.30-0.58 m from the base reached exactly"
+      - "the unmoved plate sits at the front-left of the model's picture: its outline is 24-33 px from the picture's edge in state 0 of each task (256 px picture)"
+      - "fixture positions: LIBERO's reset places the cabinet and stove anew each time (about +/-1 cm). Restoring numpy's global random state before env.reset() does not bring back the same positions: a new env seeded 7 with the state restored to just before openpi's 2nd and 4th reset gave cabinet/stove xy [0.0284, -0.2715, -0.4095, -0.1417] and [0.0246, -0.2668, -0.4155, -0.1385] against openpi's [0.0285, -0.2673, -0.4117, -0.15] and [0.0245, -0.2685, -0.4044, -0.1329] (task 4). Cause not found"
+      - "cause of the line above (runner-core, checked 2026-11-18 in ~/openpi/third_party/libero, commit f78abd6): libero/libero/envs/bddl_base_domain.py creates self.object_property_initializers = list() once in __init__ (line 100), but _add_placement_initializer, run by _load_model on the constructor and on every hard reset, appends one more OpenCloseSampler / TurnOnOffSampler per (Open/Close/Turnon/Turnoff ...) line of (:init) (lines 651, 672), and _reset_internal samples every one of them from numpy before the fixtures (line 741). Measured on LIBERO-Spatial task 4: list length 1 after the build, 2, 3, 4 after resets 1-3. So reset k draws k+2 extra numbers and the fixture positions depend on how many resets that env has had, not only on numpy's state. Of LIBERO-Spatial and LIBERO-Goal only Spatial task 4 ((Open wooden_cabinet_1_top_region)) has such a line; in tasks without one, restoring numpy's state reproduces openpi's scene bit for bit (Spatial tasks 0, 1, 7; Goal tasks 0, 8; our head-to-head runs). With stage1/run_libero.py's ResetStreams also setting the list to openpi's length before each reset, Spatial task 4 trials 0-4 match openpi's body positions and agentview frames bit for bit in trial-major, resumed and cached orders (without it: up to 0.0152 m off)"
+      - "experiment 4 check: with only the agentview camera orbited (same scene re-rendered), the agentview image changes by a mean of 10.93-12.36 (5 deg) to 41.36-44.09 (75 deg) grey levels per pixel and the wrist image not at all (max difference 0), tasks 7 and 8"

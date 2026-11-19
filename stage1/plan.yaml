@@ -1,0 +1,184 @@
+# The overnight plan that stage1/run_queue.py runs, block by block, condition by condition.
+# Owner: runner-core (2026-11-18). Episode counts, planned hours, order and comparisons are the lead's choices tonight
+# (.stage/run/BRIEF.md), open for the team to revisit.
+#
+# How a condition becomes a run:
+#   stage1/run_libero.py --label <condition> --task-suite-name <suite> --num-trials-per-task <trials_per_task>
+#       [--task-ids ...] --out-dir stage1/runs/<block>/<condition> <settings.defaults + args, as --flags>
+#   args keys are run_libero.py's flags with "_" for "-" (true -> the flag, false/null -> left out).
+# Prompt files (owned by conditions-research), e.g. stage1/conditions/prompts_goal.yaml:
+#   tasks.<task id>.<key>.text = the sentence sent on every request of that task's episodes, or
+#   tasks.<task id>.<key>.texts = one sentence per trial (trial j sends texts[j % len]);
+#   instructed_task_id(s) next to it = the task whose goal the sentence names (scored as "followed").
+# Scenes (owned by scene-perturb): stage1/perturb.py load_spec(<scene>) / apply / check, specs in conditions/scene_*.yaml.
+# A condition whose prompt file, key or scene is missing at launch time is skipped with "ERROR missing ...", and checked
+# once more at the end of the queue.
+#
+# expect: the range of success rates (own task) that the early check at early_n episodes calls plausible, written
+#   wide on purpose, from the comparison named in "compare"; "none" = no published number, only the time is checked.
+# planned_h: hours of the 2-client queue this condition is planned to take (block hours split by episodes unless
+#   given); planned s/episode per client = planned_h * 3600 * clients / episodes.
+
+settings:
+  port: 8011
+  clients: 2
+  early_n: 10
+  slow_factor: 1.3          # early check calls a condition "off" when s/episode > planned * this
+  stall_minutes: 20         # a client whose episodes.jsonl hasn't grown for this long is killed and counted as a crash
+  client_python: ~/openpi/examples/libero/.venv/bin/python
+  client_env:
+    PYTHONPATH_append: ~/openpi/third_party/libero
+    MUJOCO_GL: glx
+    LIBERO_CONFIG_PATH: ~/openpi/examples/libero/.libero_config
+  gpu_env: stage1/gpu_env.sh   # sourced before the server and every client when the file exists (gpu-doctor)
+  # Our server (stage1/serve_policy.py: stock openpi + num_steps / mask_text switches + a start-up self-test).
+  server_cmd: "cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port {port}"
+  server_start_timeout_min: 20
+  server_restarts: 3
+  rng_cache: stage1/runs/rng_cache
+  defaults:                 # flags every condition gets unless its args override them
+    order: trial-major
+    resume: true
+    abort_on_server_error: true
+    save_inputs: true
+    save_video: all
+  suite_defaults:           # then these, per suite
+    # Goal: all ten tasks share one scene and its object names, so every other task's goal can be checked.
+    libero_goal: {watch_suite_goals: true}
+    # Spatial: every task's goal is the same line, (On akita_black_bowl_1 plate_1), and akita_black_bowl_1 is a
+    # different bowl in each scene, so other tasks' goals say nothing. Every Spatial scene has a second bowl,
+    # akita_black_bowl_2; this records the step it first sits on the plate (the wrong bowl taken).
+    libero_spatial: {extra_predicates: ["on akita_black_bowl_2 plate_1"]}
+
+blocks:
+  - name: wrapper-check
+    what: our server + runner on the original instruction, before anything else
+    planned_h: 0.04          # runner-core's estimate from BRIEF.md's measured costs (~20 s/ep per client), not the lead's
+    conditions:
+      - name: spatial-original
+        suite: libero_spatial
+        trials_per_task: 1
+        planned_h: 0.03
+        expect: [0.7, 1.0]
+        compare: "openpi examples/libero/README.md: pi05_libero 98.8 on LIBERO-Spatial; our repro (stage1/runs/repro/spatial)"
+      - name: spatial-steps1-smoke
+        suite: libero_spatial
+        task_ids: [0, 1]
+        trials_per_task: 1
+        args: {num_steps: 1}
+        planned_h: 0.01
+        expect: none
+        compare: "smoke test of the num_steps switch only"
+
+  - name: exp1
+    what: blank instruction (Spatial, Goal), text hidden by mask (Spatial, Goal), another task's sentence (Goal)
+    planned_h: 6.6
+    conditions:
+      - name: spatial-blank
+        suite: libero_spatial
+        trials_per_task: 50
+        args: {prompt: blank}
+        planned_h: 1.8
+        expect: [0.3, 1.0]
+        compare: "LIBERO-CF Table I, pi0.5 vision-only 68.2 (Spatial); their text handling may be the mask, see blank-masked"
+      - name: goal-blank
+        suite: libero_goal
+        trials_per_task: 50
+        args: {prompt: blank}
+        planned_h: 1.8
+        expect: [0.0, 0.5]
+        compare: "LIBERO-CF Table I, pi0.5 vision-only 10.2 (Goal)"
+      - name: spatial-blank-masked
+        suite: libero_spatial
+        trials_per_task: 20
+        args: {prompt: blank, mask_text: true}
+        planned_h: 0.6
+        expect: [0.3, 1.0]
+        compare: "LIBERO-CF Table I 68.2 (Spatial); their released serve_policy_TF.py masks every text token by default"
+      - name: goal-blank-masked
+        suite: libero_goal
+        trials_per_task: 20
+        args: {prompt: blank, mask_text: true}
+        planned_h: 0.6
+        expect: [0.0, 0.5]
+        compare: "LIBERO-CF Table I 10.2 (Goal); masked as in their released code"
+      - name: goal-other-task
+        suite: libero_goal
+        trials_per_task: 50
+        # task k gets task (k+1) mod 10's sentence (rule O1 in the prompt file). Both goals are watched; the episode
+        # ends only on the sentence's task's goal or the step limit, never on the scene's own goal.
+        args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: other_task, end_on: instructed}
+        planned_h: 1.8
+        metric_note: "success = did the scene's own task; followed = reached the sentence's task's goal"
+        expect: none
+        compare: "no pi0.5 number found; Jang et al. 2026 Table IV (GR00T N1.7) 92.0 / 96.0 followed"
+
+  - name: exp2
+    what: the instruction reworded, in Chinese, with one typo (Goal)
+    planned_h: 2.2
+    conditions:
+      - name: goal-paraphrase
+        suite: libero_goal
+        trials_per_task: 20
+        args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: paraphrase}
+        expect: [0.6, 1.0]
+        compare: "LIBERO-PRO issue #27 (third party): pi05_libero 0.961 on these paraphrases"
+      - name: goal-chinese
+        suite: libero_goal
+        trials_per_task: 20
+        args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: chinese}
+        expect: [0.0, 0.6]
+        compare: "Dong et al. 2026 Table 1(b): pi0.5 Goal ZH 16.8 (machine-translated sentences, not ours)"
+      - name: goal-typo
+        suite: libero_goal
+        trials_per_task: 20
+        args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: typo}
+        expect: none
+        compare: "no published pi0.5 number for one letter swap"
+
+  - name: exp3
+    what: one camera blacked out (Spatial)
+    planned_h: 1.7
+    conditions:
+      - name: spatial-wrist-black
+        suite: libero_spatial
+        trials_per_task: 20
+        args: {black_camera: wrist}
+        expect: none
+        compare: none found
+      - name: spatial-table-black
+        suite: libero_spatial
+        trials_per_task: 20
+        args: {black_camera: table}
+        expect: none
+        compare: none found
+
+  - name: exp6
+    what: refinement steps 5, 2, 1 (default 10); actions run per chunk 1, 10 (default 5) (Spatial)
+    planned_h: 2.9
+    conditions:
+      - {name: spatial-steps5, suite: libero_spatial, trials_per_task: 20, args: {num_steps: 5}, expect: none, compare: none found}
+      - {name: spatial-steps2, suite: libero_spatial, trials_per_task: 20, args: {num_steps: 2}, expect: none, compare: none found}
+      - {name: spatial-steps1, suite: libero_spatial, trials_per_task: 20, args: {num_steps: 1}, expect: none, compare: none found}
+      - {name: spatial-replan1, suite: libero_spatial, trials_per_task: 20, args: {replan_steps: 1}, expect: none, compare: none found}
+      - {name: spatial-replan10, suite: libero_spatial, trials_per_task: 20, args: {replan_steps: 10}, expect: none, compare: none found}
+
+  - name: exp5
+    what: the plate moved, 3 distances (Spatial)
+    # tasks 1-9 = perturb.task_ids(spec) in stage1/conditions/scene_plate.yaml (task 0's bowl sits on the plate's path);
+    # the queue refuses to launch if the spec's task list no longer covers these
+    planned_h: 1.1
+    conditions:
+      - {name: spatial-plate-d1, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 10, args: {scene: plate_d1}, expect: none, compare: "LIBERO-PRO Fig. 4 (no number we can line up yet)"}
+      - {name: spatial-plate-d2, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 10, args: {scene: plate_d2}, expect: none, compare: "LIBERO-PRO Fig. 4"}
+      - {name: spatial-plate-d3, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 10, args: {scene: plate_d3}, expect: none, compare: "LIBERO-PRO Fig. 4"}
+
+  - name: exp4
+    what: the table camera moved, 5 steps (Spatial)
+    planned_h: 1.7
+    conditions:
+      - {name: spatial-cam-s1, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s1}, expect: none, compare: "LIBERO-Plus (camera), no pi0.5 number"}
+      - {name: spatial-cam-s2, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s2}, expect: none, compare: "LIBERO-Plus (camera)"}
+      - {name: spatial-cam-s3, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s3}, expect: none, compare: "LIBERO-Plus (camera)"}
+      - {name: spatial-cam-s4, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s4}, expect: none, compare: "LIBERO-Plus (camera)"}
+      - {name: spatial-cam-s5, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s5}, expect: none, compare: "LIBERO-Plus (camera)"}

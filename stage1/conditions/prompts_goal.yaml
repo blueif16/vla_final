@@ -1,0 +1,307 @@
+# Instructions our LIBERO-Goal experiments send, per task, per condition.
+# Owner: conditions-research (overnight run, 2026-11-18). All sources checked 2026-11-18 unless noted.
+# The choices below are the lead's choices tonight, open for the team to revisit (BRIEF.md). Facts and numbers are
+# also in library/papers.yaml (section conditions_2026_11_18).
+#
+# HOW TO READ THIS FILE (for stage1/run_libero.py --prompt-file <this> --prompt-key <key>)
+#   tasks.<id>.original            the sentence openpi sends today (reference only; --prompt original already does this)
+#   tasks.<id>.<key>.text          the one string to send for that key, on every step of every episode of task <id>
+#   tasks.<id>.<key>.rule          which rule below produced it
+#   tasks.<id>.other_task.instructed_task_id
+#                                  the task whose sentence is sent; see "Scoring other_task" below
+#   tasks.<id>.other_task_rotation.texts / instructed_task_ids
+#                                  9 strings; episode with starting-state index j sends texts[j % 9] (rule O2)
+#   Keys: other_task, other_task_rotation, paraphrase, chinese, typo.
+#   Blank is NOT in this file: it stays the runner's built-in `--prompt blank`, which sends "" (see BLANK below).
+#
+# TASK NUMBERS are LIBERO's benchmark numbering: benchmark.get_benchmark_dict()["libero_goal"]().get_task(id), the
+# numbering openpi's main.py and our runner loop over. The Hugging Face dataset physical-intelligence/libero numbers
+# tasks differently (Goal = task_index 10-19, in another order; e.g. its 10 is our 8). See stage1/README.md.
+#
+# ORIGINAL SENTENCE = task.language from ~/openpi/third_party/libero (commit f78abd6), which LIBERO builds from the
+# .bddl FILE NAME (benchmark/__init__.py, grab_language_from_filename). openpi sends exactly this, and the training
+# data's instructions were also built from file names (OpenVLA's RLDS builder; library/papers.yaml openvla-rlds-builder).
+# The "(:language ...)" line INSIDE each .bddl file is different for 5 of the 10 tasks (shown as bddl_language below,
+# for reference only). We never send it.
+#
+# ---------------------------------------------------------------------------------------------------------------
+# BLANK (experiment 1) and how it compares with LIBERO-CF (Fang et al. 2026, arXiv 2602.17659 v1-v3; code
+# github.com/yuffish/VLA-CF at commit 8280a50, 2026-10-30)
+#   Ours: run_libero.py --prompt blank sends "". openpi's tokenizer turns "" into <bos> + "\n" = [2, 108], so the model
+#   still attends to 2 text tokens (PaliGemma tokenizer, run 2026-11-18).
+#   LIBERO-CF Table I ("vision-only"): the paper only says "vision-only inputs" (v1/v2 Sec. IV), "removing language"
+#   (v3 Sec. 4.1) and, for CAG, "dropping language input at inference time" (v3 Sec. 5). It never says what string or
+#   mask was used for Table I. Its released code has two ways to drop language for pi0/pi0.5:
+#     (a) mask EVERY text token after tokenization, so the model sees images only, not even <bos>
+#         (openpi-cf/scripts/serve_policy_TF.py, default uncond_empty_prompt=False; also the VA configs
+#          pi05_libero_unconditioned with mask_language_tokens=True);
+#     (b) send "" (serve_policy_TF.py --uncond_empty_prompt), which is what we do.
+#   Its plain client eval/main.py always sends task.language, and openpi-cf's serve_policy.py --default_prompt ""
+#   --overwrite is inert as released (create_trained_policy keeps probability=0.0, so InjectDefaultPrompt does nothing).
+#   Our reading: the released route that gives a vision-only pi0.5 is (a), e.g. the TF server with guidance 0, but the
+#   paper does not confirm it. => MISMATCH TO DECIDE (lead): "" vs all text tokens masked. A matched second condition
+#   ("blank_masked") would be a SERVER change (zero tokenized_prompt_mask before sampling), not a prompt; not done here.
+#   Everything else matches: official weights; eval/main.py uses seed 7, 5 of each 10-action chunk, 10 wait steps,
+#   max steps 220/280/300/520 (Spatial/Object/Goal/Long), 224-px images turned 180 degrees, 50 trials per task
+#   (eval/main.py default; the paper states 50 trials per task for the LIBERO-CF suites, App. B.1 of v3, not for
+#   Table I). Table I, pi0.5: V+L 98.8/98.2/98.0/92.4, vision-only 68.2/56.6/10.2/71.6 (Spatial/Object/Goal/Long).
+#
+# ---------------------------------------------------------------------------------------------------------------
+# RULES
+# O1 other_task: LIBERO-CF gives no rule for "another LIBERO task's sentence": its counterfactual tasks are new
+#    sentences written for Spatial, Object, Long and OOD scenes, and it has no Goal suite. The one published rule for
+#    LIBERO-Goal is Jang et al. 2026 (arXiv 2610.41609, Table XI, same task numbering as ours in its Table X): "For
+#    designated task k and within-task index j, the original instruction of task (k+1+(j mod 9)) mod 10". O1 fixes
+#    j = 0, so task k always gets task (k+1) mod 10's original sentence: one string per task, which fits the runner.
+# O2 other_task_rotation: Jang et al.'s full rule. Episode with starting-state index j (0-based, as in the runner's
+#    "trial") sends texts[j % 9] = task (k+1+(j mod 9)) mod 10's sentence, so every task's states meet all 9 other
+#    sentences. Needs per-trial prompts in the runner. Lead's choice which of O1/O2 to run.
+#    Comparison: Jang et al. ran Other-task only on two GR00T N1.7 checkpoints: 92.0% and 96.0% of episodes finished
+#    the sentence's task (Table IV, n=200). Xie and Alanwar (arXiv 2609.07474, cited by Jang; not read by us) report 97%
+#    for OpenVLA-OFT on swapped LIBERO-Goal instructions. We found no pi0.5 number for this.
+#    Scoring other_task: env "done" is task k's goal (the episode's own task). Following the sentence means reaching
+#    instructed_task_id's goal, so run with --watch-suite-goals and score instructed-task success from also_true;
+#    report task k's goal separately (LIBERO-CF calls doing the scene's own task "Biased").
+# P1 paraphrase: LIBERO-PRO's own paraphrase for the task (Zhou et al., arXiv 2510.03827; repo Zxy-MLlab/LIBERO-PRO,
+#    libero_ood/ood_language.yaml; the released suite libero_goal_lan on Hugging Face zhouxueyang/LIBERO-Pro uses the
+#    FIRST candidate for all ten Goal tasks, and P1 is that sentence, copied byte for byte, including the curly
+#    apostrophe (U+2019) in tasks 0 and 5, which LIBERO's bddl parser keeps).
+#    Why not LIBERO-Plus (Fei et al., arXiv 2510.13626 v3, App. A.6): its language rewrites are R1 Distraction (longer,
+#    with task-irrelevant context), R2 Common Sense (object names replaced by descriptions) and R3 Reasoning Chain. R1
+#    adds content and R2 drops the object names, so neither keeps "the meaning and the objects"; its 410 Goal variants
+#    in task_classification.json carry no R1/R2/R3 label; and it never ran pi0.5 (pi0 Goal language 39.3, Table 10).
+#    LIBERO-PRO's "semantic perturbation rephrases the instruction while preserving task intent" (Sec. 4.1) and keeps
+#    every object, which is our definition, and pi05_libero has a measured number on exactly these sentences:
+#      - GitHub issue Zxy-MLlab/LIBERO-PRO#27 (kiwi142857, 2026-08-12; a third party, not peer reviewed): pi05_libero,
+#        seed 7, 100 episodes x 10 tasks: libero_goal _lan 0.961 with the paraphrase actually sent, 0.985 with the
+#        original sentence.
+#      - CAUTION: LIBERO-PRO's README leaderboard "Sem" 0.97 for Pi0.5 on Goal did NOT test paraphrases. Its loader takes
+#        task.language from the file name, so the paraphrase in the .bddl never reached the policy (issue #27; fix PR
+#        #34 still open, unmerged, 2026-11-18). Don't compare with 0.97.
+#    Context: LIBERO-Para (Kim et al., EMNLP 2026, arXiv 2603.28301 v3, Table 2): pi05_libero 97.6 on LIBERO-Goal ->
+#    71.4 over 4,092 paraphrases; their Fig. 7 finds paraphrases that rename the object cause most of the drop.
+#    Jang et al. Table X has another fixed paraphrase set for the same ten tasks (not used here).
+# C1 chinese: natural spoken Mandarin (Simplified), the way a person at home asks a helper; same request, every object
+#    and every modifier kept (middle, top, front, inside), nothing added. Written by conditions-research, 2026-11-18,
+#    because neither published set below released its sentences (searched 2026-11-18). A native speaker on the team
+#    should read these ten lines before the run (one fix now changes nothing; a fix after the run changes the result).
+#    Comparison (both used machine translation, so wording differs from ours):
+#      - Dong et al., ACL 2026 (arXiv 2606.11906), Table 1(b): pi0.5 LIBERO-Goal EN 97.6, ZH 16.8 (Google Translate).
+#        Which pi0.5 checkpoint is not stated in the parts we read.
+#      - Chen et al. (arXiv 2606.15714), Table 1: pi0.5 LIBERO-Goal zh -78.0 points vs English; no instruction -85.0
+#        (Cloud Translation API).
+# T1 typo: ONE adjacent-letter swap. From Belinkov and Bisk (ICLR 2018, arXiv 1711.02173, Sec. 4.2.2) "Swap":
+#    "swapping two letters (e.g. noise -> nosie) ... We perform one swap per word, but do not alter the first or last
+#    letters ... only applied to words of length >= 4". They pick the pair at random and swap every word; we make it
+#    deterministic and apply it to one word: take the head noun of the FIRST object phrase in the original sentence
+#    (drawer, bowl, bottle, plate, cheese, stove) and swap its 2nd and 3rd letters. Every such noun has >= 4 letters.
+#    No VLA paper we found gives a fixed typo rule (SABER, arXiv 2603.24935, lets an agent pick character edits;
+#    Guo et al., arXiv 2510.00037, list keyboard typos inside "adversarial prompts" with examples only).
+#    No published pi0.5 number for this exact perturbation.
+#
+# PaliGemma token counts (openpi's tokenizer: <bos> + text + "\n"; counted 2026-11-18): every text here is 6-13 tokens,
+# far under pi05's max_token_len of 200 (details in library/papers.yaml, our-goal-prompts).
+# Spatial needs no prompt file tonight: its experiment 1 arm is blank only (BRIEF.md plan).
+
+suite: libero_goal
+tasks:
+  0:
+    original: "open the middle drawer of the cabinet"
+    bddl_language: "Open the middle layer of the drawer"
+    other_task: {text: "put the bowl on the stove", instructed_task_id: 1, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+      texts:
+        - "put the bowl on the stove"
+        - "put the wine bottle on top of the cabinet"
+        - "open the top drawer and put the bowl inside"
+        - "put the bowl on top of the cabinet"
+        - "push the plate to the front of the stove"
+        - "put the cream cheese in the bowl"
+        - "turn on the stove"
+        - "put the bowl on the plate"
+        - "put the wine bottle on the rack"
+    paraphrase: {text: "open the cabinet’s middle drawer", rule: P1}
+    chinese: {text: "把柜子中间的抽屉打开", rule: C1}
+    typo: {text: "open the middle darwer of the cabinet", word: "drawer -> darwer", rule: T1}
+  1:
+    original: "put the bowl on the stove"
+    bddl_language: "Put the bowl on the stove"
+    other_task: {text: "put the wine bottle on top of the cabinet", instructed_task_id: 2, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [2, 3, 4, 5, 6, 7, 8, 9, 0]
+      texts:
+        - "put the wine bottle on top of the cabinet"
+        - "open the top drawer and put the bowl inside"
+        - "put the bowl on top of the cabinet"
+        - "push the plate to the front of the stove"
+        - "put the cream cheese in the bowl"
+        - "turn on the stove"
+        - "put the bowl on the plate"
+        - "put the wine bottle on the rack"
+        - "open the middle drawer of the cabinet"
+    paraphrase: {text: "place the bowl on the stove", rule: P1}
+    chinese: {text: "把碗放到炉子上", rule: C1}
+    typo: {text: "put the bwol on the stove", word: "bowl -> bwol", rule: T1}
+  2:
+    original: "put the wine bottle on top of the cabinet"
+    bddl_language: "Put the wine bottle on the top of the drawer"
+    other_task: {text: "open the top drawer and put the bowl inside", instructed_task_id: 3, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [3, 4, 5, 6, 7, 8, 9, 0, 1]
+      texts:
+        - "open the top drawer and put the bowl inside"
+        - "put the bowl on top of the cabinet"
+        - "push the plate to the front of the stove"
+        - "put the cream cheese in the bowl"
+        - "turn on the stove"
+        - "put the bowl on the plate"
+        - "put the wine bottle on the rack"
+        - "open the middle drawer of the cabinet"
+        - "put the bowl on the stove"
+    paraphrase: {text: "place the wine bottle on top of the cabinet", rule: P1}
+    chinese: {text: "把酒瓶放到柜子顶上", rule: C1}
+    typo: {text: "put the wine btotle on top of the cabinet", word: "bottle -> btotle", rule: T1}
+  3:
+    original: "open the top drawer and put the bowl inside"
+    bddl_language: "Open the top layer of the drawer and put the bowl inside"
+    other_task: {text: "put the bowl on top of the cabinet", instructed_task_id: 4, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [4, 5, 6, 7, 8, 9, 0, 1, 2]
+      texts:
+        - "put the bowl on top of the cabinet"
+        - "push the plate to the front of the stove"
+        - "put the cream cheese in the bowl"
+        - "turn on the stove"
+        - "put the bowl on the plate"
+        - "put the wine bottle on the rack"
+        - "open the middle drawer of the cabinet"
+        - "put the bowl on the stove"
+        - "put the wine bottle on top of the cabinet"
+    paraphrase: {text: "slide open the top drawer and place the bowl in it", rule: P1}
+    chinese: {text: "把最上面的抽屉打开，把碗放进去", rule: C1}
+    typo: {text: "open the top darwer and put the bowl inside", word: "drawer -> darwer", rule: T1}
+  4:
+    original: "put the bowl on top of the cabinet"
+    bddl_language: "Put the bowl on the top of the drawer"
+    other_task: {text: "push the plate to the front of the stove", instructed_task_id: 5, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [5, 6, 7, 8, 9, 0, 1, 2, 3]
+      texts:
+        - "push the plate to the front of the stove"
+        - "put the cream cheese in the bowl"
+        - "turn on the stove"
+        - "put the bowl on the plate"
+        - "put the wine bottle on the rack"
+        - "open the middle drawer of the cabinet"
+        - "put the bowl on the stove"
+        - "put the wine bottle on top of the cabinet"
+        - "open the top drawer and put the bowl inside"
+    paraphrase: {text: "place the bowl on top of the cabinet", rule: P1}
+    chinese: {text: "把碗放到柜子顶上", rule: C1}
+    typo: {text: "put the bwol on top of the cabinet", word: "bowl -> bwol", rule: T1}
+  5:
+    original: "push the plate to the front of the stove"
+    bddl_language: "Push the plate to the front of the stove"
+    other_task: {text: "put the cream cheese in the bowl", instructed_task_id: 6, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [6, 7, 8, 9, 0, 1, 2, 3, 4]
+      texts:
+        - "put the cream cheese in the bowl"
+        - "turn on the stove"
+        - "put the bowl on the plate"
+        - "put the wine bottle on the rack"
+        - "open the middle drawer of the cabinet"
+        - "put the bowl on the stove"
+        - "put the wine bottle on top of the cabinet"
+        - "open the top drawer and put the bowl inside"
+        - "put the bowl on top of the cabinet"
+    paraphrase: {text: "move the plate to the stove’s front", rule: P1}
+    chinese: {text: "把盘子推到炉子前面", rule: C1}
+    typo: {text: "push the palte to the front of the stove", word: "plate -> palte", rule: T1}
+  6:
+    original: "put the cream cheese in the bowl"
+    bddl_language: "Put the cream cheese on the bowl"
+    other_task: {text: "turn on the stove", instructed_task_id: 7, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [7, 8, 9, 0, 1, 2, 3, 4, 5]
+      texts:
+        - "turn on the stove"
+        - "put the bowl on the plate"
+        - "put the wine bottle on the rack"
+        - "open the middle drawer of the cabinet"
+        - "put the bowl on the stove"
+        - "put the wine bottle on top of the cabinet"
+        - "open the top drawer and put the bowl inside"
+        - "put the bowl on top of the cabinet"
+        - "push the plate to the front of the stove"
+    paraphrase: {text: "place the cream cheese inside the bowl", rule: P1}
+    chinese: {text: "把奶油奶酪放到碗里", rule: C1}
+    typo: {text: "put the cream cehese in the bowl", word: "cheese -> cehese", rule: T1}
+  7:
+    original: "turn on the stove"
+    bddl_language: "Turn on the stove"
+    other_task: {text: "put the bowl on the plate", instructed_task_id: 8, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [8, 9, 0, 1, 2, 3, 4, 5, 6]
+      texts:
+        - "put the bowl on the plate"
+        - "put the wine bottle on the rack"
+        - "open the middle drawer of the cabinet"
+        - "put the bowl on the stove"
+        - "put the wine bottle on top of the cabinet"
+        - "open the top drawer and put the bowl inside"
+        - "put the bowl on top of the cabinet"
+        - "push the plate to the front of the stove"
+        - "put the cream cheese in the bowl"
+    paraphrase: {text: "switch on the stove", rule: P1}
+    chinese: {text: "把炉子打开", rule: C1}
+    typo: {text: "turn on the sotve", word: "stove -> sotve", rule: T1}
+  8:
+    original: "put the bowl on the plate"
+    bddl_language: "Put the bowl on the plate"
+    other_task: {text: "put the wine bottle on the rack", instructed_task_id: 9, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [9, 0, 1, 2, 3, 4, 5, 6, 7]
+      texts:
+        - "put the wine bottle on the rack"
+        - "open the middle drawer of the cabinet"
+        - "put the bowl on the stove"
+        - "put the wine bottle on top of the cabinet"
+        - "open the top drawer and put the bowl inside"
+        - "put the bowl on top of the cabinet"
+        - "push the plate to the front of the stove"
+        - "put the cream cheese in the bowl"
+        - "turn on the stove"
+    paraphrase: {text: "place the bowl on top of the plate", rule: P1}
+    chinese: {text: "把碗放到盘子上", rule: C1}
+    typo: {text: "put the bwol on the plate", word: "bowl -> bwol", rule: T1}
+  9:
+    original: "put the wine bottle on the rack"
+    bddl_language: "Put the wine bottle on the rack"
+    other_task: {text: "open the middle drawer of the cabinet", instructed_task_id: 0, rule: O1}
+    other_task_rotation:
+      rule: O2
+      instructed_task_ids: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+      texts:
+        - "open the middle drawer of the cabinet"
+        - "put the bowl on the stove"
+        - "put the wine bottle on top of the cabinet"
+        - "open the top drawer and put the bowl inside"
+        - "put the bowl on top of the cabinet"
+        - "push the plate to the front of the stove"
+        - "put the cream cheese in the bowl"
+        - "turn on the stove"
+        - "put the bowl on the plate"
+    paraphrase: {text: "place the wine bottle on the rack", rule: P1}
+    chinese: {text: "把酒瓶放到架子上", rule: C1}
+    typo: {text: "put the wine btotle on the rack", word: "bottle -> btotle", rule: T1}

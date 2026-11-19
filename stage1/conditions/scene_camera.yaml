@@ -1,0 +1,58 @@
+# Experiment 4: the table camera is moved before the episode starts (LIBERO-Spatial).
+# Owner: scene-perturb (overnight run, 2026-11-18). Read by stage1/perturb.py (load_spec / apply / check).
+# The design below is the lead's choice tonight, open for the team to revisit (.stage/run/BRIEF.md). Facts are also in
+# library/papers.yaml (section scene_perturb_2026_11_18).
+#
+# THE QUESTION. How far can the table camera move before the robot gets lost?
+#
+# THE MOTION (one kind, five sizes). The table camera ("agentview") orbits the vertical line through the table's centre
+# (LIBERO's world origin; the table top is centred at x = 0, y = 0): its position turns about that line by azimuth_deg
+# and its orientation turns with it. It keeps its height (1.610 m), its distance from that line (0.659 m) and its
+# downward tilt (38.9 deg); the point it aims at on the table top, 0.221 m behind the table's centre towards the robot,
+# swings round with it (ours, from LIBERO's camera pose). Positive = counter-clockwise seen from above, i.e. the camera
+# swings from the table's front (+x) towards the robot's left (+y). At 75 deg it looks across the table from the
+# robot's left side (stage1/runs/scene-check/sheet_exp4_camera.png). The wrist camera doesn't move. Only
+# MjModel.cam_pos / cam_quat for "agentview" change, after set_init_state; robosuite's hard reset restores LIBERO's
+# camera on the next episode. We picked the positive side because it is LIBERO-Plus's positive convention; its tasks use
+# both sides about equally (114 positive, 124 negative azimuths on LIBERO-Spatial).
+#
+# WHY THIS MOTION. It is LIBERO-Plus's "horizontal rotation" (Fei et al. 2025, arXiv 2510.13626 v3, App. A.4, C2
+# "Spherical Position": "Perturb camera position on a sphere centered at the scene, altering azimuth and elevation
+# within 15-75 degree cones"). In its code (github.com/sylvestf/LIBERO-plus, commit 4976dc3,
+# libero/libero/envs/problems/libero_tabletop_manipulation.py, _setup_camera and rotate_around_z) the camera's
+# position and orientation are rotated about the world z axis through the origin, positive = counter-clockwise, as
+# here. We picked the azimuth alone (no elevation, distance or in-place turn) so that one number describes each step.
+#
+# WHY THESE SIZES. In LIBERO-Plus's released LIBERO-Spatial camera tasks (task names *_view_<azimuth>_<elevation>_
+# <distance%>_<yaw>_<pitch>_initstate_* in libero/libero/benchmark/libero_suite_task_map.py; 376 Spatial camera tasks in
+# task_classification.json) the azimuth runs from 1 to 75 degrees either way (values 1-75 and 285-359), and the
+# elevation is 0 or 15. Their extra training data used views 5 degrees away from the test views (App., "Camera-view
+# Shifts: Camera angles differed by 5 degrees on the spherical coordinate system compared to the test set").
+# Our five steps double from that 5 degrees and stop at LIBERO-Plus's largest azimuth: 5, 10, 20, 40, 75 degrees.
+# The small steps are there because a bumped camera moves a little, and because LIBERO-Plus reports camera viewpoint
+# as one of the factors that hurt most (Table 1: pi0 94.2 -> 15.8, OpenVLA-OFT 97.1 -> 59.7 under its camera tasks,
+# all camera kinds and sizes mixed), so the point where pi0.5 breaks may lie below 15 degrees. LIBERO-Plus doesn't
+# report success per azimuth, and it didn't test pi0.5, so there is no number to line up step by step.
+#
+# The image the model receives changes, and only that one (stage1/scene_check.py stills, tasks 7 and 8, 2026-11-18):
+# re-rendering one scene with the camera orbited changes the agentview_image observation by a mean of 10.93-12.36 grey
+# levels per pixel at 5 deg, 16.71-18.73 at 10, 23.68-25.49 at 20, 33.6-36.51 at 40 and 41.36-44.09 at 75 deg, and the
+# wrist image not at all (largest difference 0). After openpi's 180-degree turn and resize to 224 px the means are
+# 10.35-11.75, 16.16-18.1, 23.12-24.87, 33.07-35.89 and 40.9-43.55 (stage1/runs/scene-check/stills.json). Through the runner's
+# own path (apply, then the 10 wait steps) the stills in stage1/runs/scene-check/stills/ show the orbited view.
+
+defaults:
+  kind: camera_orbit
+  camera: agentview
+
+specs:
+  cam_s1:
+    azimuth_deg: 5
+  cam_s2:
+    azimuth_deg: 10
+  cam_s3:
+    azimuth_deg: 20
+  cam_s4:
+    azimuth_deg: 40
+  cam_s5:
+    azimuth_deg: 75
