@@ -479,6 +479,8 @@ conditions_2026_11_18:
       - "App. B.1 (v3): 'We run 50 trials for each task across all methods' is said for the LIBERO-CF experiments of Sec. 6; Table I's trial count is not stated"
       - "no LIBERO-Goal counterfactual suite: CF-Spatial 15, CF-Object 10, CF-Long 10, CF-OOD 15 tasks; so no rule for sending another LIBERO-Goal task's sentence"
       - "repo has one issue (#1, 2026-08-11, open), not about the blank protocol"
+      - "(checked 2026-11-19, exp1 checker, commit 8280a50) both masking routes belong to CAG, not to a Table I evaluation mode: README Part 2 'TF (training-free): the unconditioned branch is the VLA itself with its language input removed'; serve_policy_TF.py always returns uncond + guidance_scale * (cond - uncond) (scale from --guidance_scale, else the model's, else 1.0; README runs 2.0), and its comment calls masking after tokenization the 'current default'. So the masked branch alone comes out only with --guidance_scale 0 (our reading). The VA/config route applies mask_language_tokens in embed_prefix for both compute_loss and sample_actions; pi0_config.py also has mask_vision_tokens (default False, zeroes every image token's mask), set by no config in training/config.py"
+      - "(checked 2026-11-19) the two routes hide the same tokens: all 200 prompt slots of pi05_libero, i.e. <bos>, the sentence and the '\\n' start-of-answer token (no state tokens: discrete_state_input=False). TF zeroes the ids and the mask after the input transforms; the config route keeps the ids and zeroes the mask inside embed_prefix; prefix and suffix positions come from the same zeroed mask, and masked keys get weight exp(-2.38e38 - max) = 0 in float32, so the actions are the same (our reading of openpi-cf models/pi0.py and openpi gemma.py)"
   - key: blank-numbers-pi05-goal
     facts:
       - "pi0.5 on LIBERO-Goal with no instruction, other sources: Grant et al. project page 5.8% (n=500, empty prompt; see features-ch5); Jang et al. (arXiv 2610.41609) Table III 9.0% designated-task success under '' (lerobot/pi05_libero_finetuned, not openpi's checkpoint; n=200) and 94.0% any-task completion; Chen et al. (arXiv 2606.15714) Table 1 'no instruction' -85.0 points vs English; Zhan et al. 11.4% (cited by Jang et al., not read by us)"
@@ -515,6 +517,18 @@ conditions_2026_11_18:
       - "Table IV: Other-task run only on GR00T N1.7 (ft) and (official): specified task completed 92.0% and 96.0% (n=200); same task under '' on the same states 3.0% and 5.0%; designated task completed instead 0.5% and 0.0%"
       - "Table X fixed paraphrases, e.g. 0 'pull open the middle drawer of the cabinet', 7 'switch the stove on', 9 'place the wine bottle onto the wine rack'"
       - "cites Xie and Alanwar (arXiv 2609.07474): OpenVLA-OFT completes the swapped LIBERO-Goal task in 97% of episodes (not read by us)"
+  - key: jang-empty-outcome
+    url: https://arxiv.org/html/2610.41609v1 (read 2026-11-19 by the exp1 writer, first 100,000 characters of the HTML)
+    facts:
+      - "Sec. III-B, 'Any-task completion rate': 'The fraction of episodes in which the robot completed any of the scene's tasks, whether or not that task was instructed.' Completion: 'the goal predicate of some task in the scene became true within the step budget (all predicates are evaluated after every policy step)'; designated-task success requires 'the designated task is the first task completed in the episode'"
+      - "Table III, pi0.5 (n = 200 per cell): Original designated 96.0%, any-task 96.5%; Empty (9.0%) designated, any-task 94.0% [90.0-97.5]; Neutral (9.0%), 90.0%; Nonsense (10.5%), 86.5%"
+      - "Table VIII (most frequent outcome, n=200 per cell), pi0.5 Empty: 'task 8 (119), task 1 (28)'; Neutral 'task 8 (99)'; Nonsense 'task 8 (70)'. The paper doesn't define the count; our reading is episodes in which that task was completed. Sec. V-A: 'pi0.5, Fast-WAM, and Evo-1 most often completed task 8 (bowl on plate).' In their numbering (LIBERO order, Table X) task 1 is 'put the bowl on the stove'"
+      - "pi0.5 checkpoint, Table II: 'Public LeRobot checkpoint fine-tuned on the four LIBERO suites'. Whether an episode ends at the first completed goal is not stated in what we read. No mention of pi0.5 turning on the stove (only SmolVLA and GR00T N1.7 (ft) are linked to the stove)"
+  - key: exp1-training-data-bowl-plate
+    url: ~/openpi/src/openpi/training/config.py (commit 215abfb) and library key libero-dataset-counts-ch3
+    facts:
+      - "config.py line 747: pi05_libero trains on repo_id 'physical-intelligence/libero' (checked 2026-11-19)"
+      - "in that dataset 481 of the 1,693 demonstrations put a black bowl on a plate: all 432 Spatial ones plus the 49 of Goal's 'put the bowl on the plate' (our sum of the per-task counts in libero-dataset-counts-ch3, 2026-11-19)"
   - key: multilingual-pi05
     facts:
       - "Dong et al., 'When Does Language Matter? Multilingual Instructions Reveal Step-wise Language Sensitivity in VLA Models', ACL 2026 long (arXiv 2606.11906): translations by Google Translate, checked by people and back-translation; Table 1(b) pi0.5 LIBERO-Goal EN 97.6, ZH 16.8; Spatial 97.8 / 67.8; Object 98.8 / 69.6; Long 93.4 / 72.4. Checkpoint not stated in what we read; sentences not released that we found"
@@ -597,3 +611,32 @@ scene_perturb_2026_11_18:   # read for experiments 4 and 5 (stage1/perturb.py, s
       - "fixture positions: LIBERO's reset places the cabinet and stove anew each time (about +/-1 cm). Restoring numpy's global random state before env.reset() does not bring back the same positions: a new env seeded 7 with the state restored to just before openpi's 2nd and 4th reset gave cabinet/stove xy [0.0284, -0.2715, -0.4095, -0.1417] and [0.0246, -0.2668, -0.4155, -0.1385] against openpi's [0.0285, -0.2673, -0.4117, -0.15] and [0.0245, -0.2685, -0.4044, -0.1329] (task 4). Cause not found"
       - "cause of the line above (runner-core, checked 2026-11-18 in ~/openpi/third_party/libero, commit f78abd6): libero/libero/envs/bddl_base_domain.py creates self.object_property_initializers = list() once in __init__ (line 100), but _add_placement_initializer, run by _load_model on the constructor and on every hard reset, appends one more OpenCloseSampler / TurnOnOffSampler per (Open/Close/Turnon/Turnoff ...) line of (:init) (lines 651, 672), and _reset_internal samples every one of them from numpy before the fixtures (line 741). Measured on LIBERO-Spatial task 4: list length 1 after the build, 2, 3, 4 after resets 1-3. So reset k draws k+2 extra numbers and the fixture positions depend on how many resets that env has had, not only on numpy's state. Of LIBERO-Spatial and LIBERO-Goal only Spatial task 4 ((Open wooden_cabinet_1_top_region)) has such a line; in tasks without one, restoring numpy's state reproduces openpi's scene bit for bit (Spatial tasks 0, 1, 7; Goal tasks 0, 8; our head-to-head runs). With stage1/run_libero.py's ResetStreams also setting the list to openpi's length before each reset, Spatial task 4 trials 0-4 match openpi's body positions and agentview frames bit for bit in trial-major, resumed and cached orders (without it: up to 0.0152 m off)"
       - "experiment 4 check: with only the agentview camera orbited (same scene re-rendered), the agentview image changes by a mean of 10.93-12.36 (5 deg) to 41.36-44.09 (75 deg) grey levels per pixel and the wrist image not at all (max difference 0), tasks 7 and 8"
+
+repro_check_2026_11_18:   # midpoint checker of the stage-1 reproduction, 2026-11-18 22:50-23:10 PST; all read 2026-11-18
+  - key: bifrost-pi05-libero
+    url: https://www.bifrost.ai/blog/pi05-libero-results/
+    facts:
+      - "post dated 2026-10-06, no author named; runs July 14-28, 2026; checkpoint gs://openpi-assets/checkpoints/pi05_libero; 50 episodes per task (init states 0-49); max steps 220/280/300/520; benchmark containers (libero-goal 0.2.5); seeds, hardware and render backend not stated"
+      - "results: Spatial 96.6% (483/500), Object 99.8% (499/500), Goal 97.6% (487/499), LIBERO-10 92.8% (464/500), average 96.7% (1,933/1,999); no per-task numbers"
+      - "on Spatial -2.2 and Object +1.6 vs openpi: 'probably real setup differences rather than chance', 'we have not isolated the cause'; a LIBERO-10 build change alone moved the score by 'about 3 points'"
+  - key: zhou-residual-per-task
+    url: https://arxiv.org/abs/2610.12231 (HTML v2, 9 Oct 2026; CC BY 4.0)
+    facts:
+      - "NOT openpi's pi05_libero: their own pi0.5 fine-tune with the LeRobot recipe (batch 32, 30,000 steps, BF16, no EMA; App. A.4.3), executing 10 actions per chunk, 100 rollouts per task per seed x 10 seeds, Goal limit 300 steps (Spatial and Object 280)"
+      - "Table 21, LIBERO-Goal, 'Flow' (their flow-matching pi0.5), success % mean +/- SE over 10 seeds: 0 open the middle drawer 96.10+/-0.46; 1 bowl on the stove 98.20+/-0.53; 2 wine bottle on top of the cabinet 89.90+/-0.60; 3 open the top drawer and put the bowl inside 92.50+/-0.48; 4 bowl on top of the cabinet 99.40+/-0.16; 5 push the plate 98.80+/-0.36; 6 cream cheese in the bowl 97.70+/-0.37; 7 turn on the stove 100.00+/-0.00; 8 bowl on the plate 98.90+/-0.31; 9 wine bottle on the rack 94.00+/-0.94; suite mean 96.55+/-0.19"
+      - "Table 2: 4-suite average, Flow official 96.9, Flow our evaluation 97.09 +/- 0.04"
+  - key: jang-original-goal
+    url: https://arxiv.org/abs/2610.41609 (HTML v1)
+    facts: ["Table II (and Original rows of Tables III, VIII): pi0.5 LIBERO-Goal designated-task success on the original instructions 96.0%, n = 200 (first 20 init states per task; LeRobot checkpoint lerobot/pi05_libero_finetuned, not openpi's); no per-task numbers in what we read"]
+  - key: libero-pro-readme-original
+    url: https://github.com/Zxy-MLlab/LIBERO-PRO README (Motivation table; latest commit eafdb80, 2026-03-23)
+    facts: ["Pi0.5 original (unperturbed) success: Goal 0.97, Spatial 0.96, LIBERO-10 0.93, Object 0.98"]
+  - key: libero-pro-issue-27-determinism
+    url: https://github.com/Zxy-MLlab/LIBERO-PRO/issues/27 (kiwi142857, 2026-08-12)
+    facts: ["'Single GPU pinned throughout (cross-GPU XLA autotuning alone flips ~3/100 episodes, so this matters)'; their libero_goal _lan cell (unperturbed behaviour) 0.985 is 100 episodes x 10 tasks; no per-task numbers posted ('Happy to share ... per-task breakdown if useful')"]
+  - key: openpi-issues-search-goal
+    url: https://github.com/Physical-Intelligence/openpi/issues (GitHub search API)
+    facts: ["searched 'libero goal', 'LIBERO-Goal', 'pi05 libero reproduce', 'libero success rate' on 2026-11-18: no issue reports a pi05_libero LIBERO-Goal reproduction or per-task numbers (closest: #897 quantization on lerobot/libero-pi0-fine-tuned, a pi0 model, results only in an image; #989 JAX vs PyTorch fine-tunes on LIBERO-Plus)"]
+  - key: openpi-libero-client-pins
+    url: ~/openpi/examples/libero/requirements.txt, compose.yml, README.md (commit 215abfb)
+    facts: ["requirements.txt pins mujoco==3.2.3, robosuite==1.4.1, numpy==1.22.4, imageio==2.35.1; our client venv has mujoco 3.2.3, robosuite 1.4.1, numpy 1.22.4 (checked 2026-11-18)", "compose.yml defaults MUJOCO_GL=egl with PYOPENGL_PLATFORM=egl; README: 'To run with glx for Mujoco instead (use this if you have egl errors): MUJOCO_GL=glx'. We render with glx through WSLg; whether glx and egl give identical pixels here is not measured"]

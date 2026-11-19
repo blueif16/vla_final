@@ -2,6 +2,11 @@
 # Owner: runner-core (2026-11-18). Cut 2026-11-18 23:58 at the user's request ("don't run that long"): 10/task for exp1-3, 5/task for exp4-6, exp6 without steps5.
 # Episode counts, planned hours, order and comparisons are the lead's choices tonight
 # (.stage/run/BRIEF.md), open for the team to revisit.
+# Experiments 2-6 changed 2026-11-19 (plan implementer) to what Shiran decided at ~00:50 from stage1/design.md:
+# package A (episodes per condition), the order 2 -> 3 -> 5 -> 4 -> 6, exp2's new "natural" condition, exp4's 75 deg
+# only by rule (run_if), exp6 cut to 1 refinement step and 10 actions per look. Their planned_h is design.md's
+# "likely" (its formula with the measured 2-client costs and its guessed success rates; the clock adds ~12% on top,
+# design.md "Time"). exp1 is left as it was launched.
 #
 # How a condition becomes a run:
 #   stage1/run_libero.py --label <condition> --task-suite-name <suite> --num-trials-per-task <trials_per_task>
@@ -19,12 +24,33 @@
 #   wide on purpose, from the comparison named in "compare"; "none" = no published number, only the time is checked.
 # planned_h: hours of the 2-client queue this condition is planned to take (block hours split by episodes unless
 #   given); planned s/episode per client = planned_h * 3600 * clients / episodes.
+# run_if: {condition: <name in this block, or block/name>, min_rate: x}: launch this condition only after that one has
+#   finished, and only if its own-task success rate (clean episodes) is at least x; otherwise it is skipped with
+#   "INFO skipped <block>/<cond> rule ..." and not retried. While that condition still runs, this one waits and the
+#   free client takes the next condition in plan order.
 
 settings:
   port: 8011
   clients: 2
   early_n: 10
-  slow_factor: 1.3          # early check calls a condition "off" when s/episode > planned * this
+  slow_factor: 1.3          # early check calls a condition "off" when s/episode > expected (time_check) * this
+  # Early-check time flag (2026-11-19, plan implementer, at the lead's request "so time flags mean something"). The
+  # expected s/episode of the first early_n episodes comes from the steps those episodes actually ran, so a condition
+  # that fails more (longer episodes) is not flagged; a machine running slower than measured is. Per episode:
+  #   expected = overhead_s[built|reused] + failure_s[suite] * (steps + num_steps_wait) / (max_steps + num_steps_wait)
+  # failure_s: 2-client seconds inside an episode that runs to the step limit, measured in the reproduction
+  #   (stage1/design.md "Time": Spatial 30.7 s at 220 steps, Goal 39.0 s at 300). Successes cost the same per step
+  #   (design.md: 15.0 / 14.9 s per success; per step, repro successes 0.1313 s Spatial and 0.1251 s Goal against
+  #   0.1334 and 0.1258 for runs to the limit; ours, from stage1/runs/repro/*/episodes.jsonl), so blank successes
+  #   that take ~20% more steps get ~20% more time.
+  # overhead_s: wall_s - episode_s, the clock outside the episode (scene build, reset, video, log line). built = the
+  #   scene was built for this episode: 3.26 s (exp1/spatial-blank, all 100 episodes built; goal-blank 3.24 s over its
+  #   first 65). reused = same scene as the episode before: 1.81 s (repro Spatial, 490 same-task gaps between log
+  #   lines; Goal 1.64 s). Both ours, measured 2026-11-19.
+  # A record without steps / max_steps falls back to planned_h's s/episode, as before.
+  time_check:
+    failure_s: {libero_spatial: 30.7, libero_goal: 39.0}
+    overhead_s: {built: 3.26, reused: 1.81}
   stall_minutes: 20         # a client whose episodes.jsonl hasn't grown for this long is killed and counted as a crash
   client_python: ~/openpi/examples/libero/.venv/bin/python
   client_env:
@@ -115,70 +141,80 @@ blocks:
         compare: "no pi0.5 number found; Jang et al. 2026 Table IV (GR00T N1.7) 92.0 / 96.0 followed"
 
   - name: exp2
-    what: the instruction reworded, in Chinese, with one typo (Goal)
-    planned_h: 0.6
+    what: the instruction reworded (LIBERO-PRO's paraphrase; a natural request), in Chinese, with one typo (Goal)
+    # Package A, decided by Shiran 2026-11-19: paraphrase 5/task, natural 10/task, Chinese 5/task, typo 10/task.
+    # planned_h = design.md's likely, eps x (p x 14.9 + (1 - p) x 39.0) / 2 / 3600 at its guesses 95 / 85 / 20 / 90%.
+    planned_h: 0.85
     conditions:
       - name: goal-paraphrase
         suite: libero_goal
-        trials_per_task: 10
+        trials_per_task: 5
         args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: paraphrase}
+        planned_h: 0.112
         expect: [0.6, 1.0]
         compare: "LIBERO-PRO issue #27 (third party): pi05_libero 0.961 on these paraphrases"
-      - name: goal-chinese
+      - name: goal-natural
         suite: libero_goal
         trials_per_task: 10
+        # rule N1 in the prompt file: "could you ...?" + an everyday verb + "for me", every object and place word kept
+        args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: natural}
+        planned_h: 0.257
+        expect: none
+        compare: "no published number for these sentences; context: LIBERO-Para Table 2, pi05_libero 97.6 -> 71.4 over 4,092 paraphrases"
+      - name: goal-chinese
+        suite: libero_goal
+        trials_per_task: 5
         args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: chinese}
+        planned_h: 0.237
         expect: [0.0, 0.6]
         compare: "Dong et al. 2026 Table 1(b): pi0.5 Goal ZH 16.8 (machine-translated sentences, not ours)"
       - name: goal-typo
         suite: libero_goal
         trials_per_task: 10
         args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: typo}
+        planned_h: 0.240
         expect: none
         compare: "no published pi0.5 number for one letter swap"
 
   - name: exp3
     what: one camera blacked out (Spatial)
-    planned_h: 0.67
+    # Decided by Shiran 2026-11-19: wrist black and table black, Spatial, 5/task.
+    # planned_h = design.md's likely at its guesses 60 / 20%, eps x (p x 15.0 + (1 - p) x 30.7) / 2 / 3600.
+    planned_h: 0.34
     conditions:
-      - name: spatial-wrist-black
-        suite: libero_spatial
-        trials_per_task: 10
-        args: {black_camera: wrist}
-        expect: none
-        compare: none found
-      - name: spatial-table-black
-        suite: libero_spatial
-        trials_per_task: 10
-        args: {black_camera: table}
-        expect: none
-        compare: none found
-
-  - name: exp6
-    what: refinement steps 5, 2, 1 (default 10); actions run per chunk 1, 10 (default 5) (Spatial)
-    planned_h: 0.55
-    conditions:
-      - {name: spatial-steps2, suite: libero_spatial, trials_per_task: 5, args: {num_steps: 2}, expect: none, compare: none found}
-      - {name: spatial-steps1, suite: libero_spatial, trials_per_task: 5, args: {num_steps: 1}, expect: none, compare: none found}
-      - {name: spatial-replan1, suite: libero_spatial, trials_per_task: 5, args: {replan_steps: 1}, expect: none, compare: none found}
-      - {name: spatial-replan10, suite: libero_spatial, trials_per_task: 5, args: {replan_steps: 10}, expect: none, compare: none found}
+      - {name: spatial-wrist-black, suite: libero_spatial, trials_per_task: 5, args: {black_camera: wrist}, planned_h: 0.148, expect: none, compare: none found}
+      - {name: spatial-table-black, suite: libero_spatial, trials_per_task: 5, args: {black_camera: table}, planned_h: 0.191, expect: none, compare: none found}
 
   - name: exp5
     what: the plate moved, 3 distances (Spatial)
+    # Decided by Shiran 2026-11-19: 0.07 / 0.14 / 0.35 m, tasks 1-9, 5/task.
     # tasks 1-9 = perturb.task_ids(spec) in stage1/conditions/scene_plate.yaml (task 0's bowl sits on the plate's path);
     # the queue refuses to launch if the spec's task list no longer covers these
-    planned_h: 0.4
+    # planned_h = design.md's likely at its guesses 90 / 50 / 20%.
+    planned_h: 0.42
     conditions:
-      - {name: spatial-plate-d1, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 5, args: {scene: plate_d1}, expect: none, compare: "LIBERO-PRO Fig. 4 (no number we can line up yet)"}
-      - {name: spatial-plate-d2, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 5, args: {scene: plate_d2}, expect: none, compare: "LIBERO-PRO Fig. 4"}
-      - {name: spatial-plate-d3, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 5, args: {scene: plate_d3}, expect: none, compare: "LIBERO-PRO Fig. 4"}
+      - {name: spatial-plate-d1, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 5, args: {scene: plate_d1}, planned_h: 0.104, expect: none, compare: "LIBERO-PRO Fig. 4 (no number we can line up yet)"}
+      - {name: spatial-plate-d2, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 5, args: {scene: plate_d2}, planned_h: 0.143, expect: none, compare: "LIBERO-PRO Fig. 4"}
+      - {name: spatial-plate-d3, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 5, args: {scene: plate_d3}, planned_h: 0.172, expect: none, compare: "LIBERO-PRO Fig. 4"}
 
   - name: exp4
-    what: the table camera moved, 5 steps (Spatial)
-    planned_h: 0.7
+    what: the table camera moved, 4 angles + 75 deg by rule (Spatial)
+    # Decided by Shiran 2026-11-19: orbit 5 / 10 / 20 / 40 deg at 5/task; 75 deg only if 40 deg succeeds at least half
+    # the time (run_if below). planned_h: design.md's likely 0.58 h for 5-40 deg (split by episodes) + 0.21 h for
+    # 75 deg if it runs (design.md: 75 deg adds 0.10-0.21 h; its guess is near 0, so the all-fail bound).
+    planned_h: 0.79
     conditions:
       - {name: spatial-cam-s1, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s1}, expect: none, compare: "LIBERO-Plus (camera), no pi0.5 number"}
       - {name: spatial-cam-s2, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s2}, expect: none, compare: "LIBERO-Plus (camera)"}
       - {name: spatial-cam-s3, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s3}, expect: none, compare: "LIBERO-Plus (camera)"}
       - {name: spatial-cam-s4, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s4}, expect: none, compare: "LIBERO-Plus (camera)"}
-      - {name: spatial-cam-s5, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s5}, expect: none, compare: "LIBERO-Plus (camera)"}
+      - {name: spatial-cam-s5, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s5}, planned_h: 0.21, expect: none, compare: "LIBERO-Plus (camera)",
+         run_if: {condition: spatial-cam-s4, min_rate: 0.5}}
+
+  - name: exp6
+    what: 1 refinement step (default 10); 10 actions run per look (default 5) (Spatial)
+    # Decided by Shiran 2026-11-19: keep these two, 5/task, run last. planned_h = design.md's likely (0.21 h).
+    planned_h: 0.21
+    conditions:
+      - {name: spatial-steps1, suite: libero_spatial, trials_per_task: 5, args: {num_steps: 1}, expect: none, compare: none found}
+      - {name: spatial-replan10, suite: libero_spatial, trials_per_task: 5, args: {replan_steps: 10}, expect: none, compare: none found}

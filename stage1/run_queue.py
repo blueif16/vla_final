@@ -11,6 +11,12 @@ What it does:
     restart of the queue picks up where it stopped;
   - checks a condition's prerequisites (prompt file and key, scene) right before launching it; a missing one gives
     "ERROR missing ..." and the condition is tried once more at the end;
+  - a condition with `run_if: {condition: X, min_rate: r}` waits until X has finished (the free client takes the next
+    condition meanwhile), then runs only if X's own-task success rate is at least r; otherwise it gets the status
+    "skipped_rule" and the event "INFO skipped <block>/<cond> rule ...", and is never retried (added 2026-11-19 for
+    exp4's 75 deg, Shiran's decision);
+  - the early check's time flag compares a condition's first episodes with what the measured costs give for the steps
+    they actually ran (settings.time_check), so long, failing episodes alone don't make a condition "off";
   - a client that crashes (or stalls for settings.stall_minutes) is relaunched once, then "ERROR" and the queue moves
     on; a client that stops because the server failed (exit 3, nothing logged) is relaunched after the server is
     healthy again, up to settings.server_restarts times;
@@ -24,7 +30,7 @@ What it does:
   - SIGTERM / SIGINT: stops the clients and its own server, writes "STOPPED", exits.
 
 Events (stage1/runs/queue/events.log), one line each, first word = kind:
-  EARLY <block>/<cond> n=10 succ=k/10 s/ep=.. verdict=ok|off [why=..] expect=.. planned_s/ep=..
+  EARLY <block>/<cond> n=10 succ=k/10 s/ep=.. verdict=ok|off [why=..] expect=.. planned_s/ep=.. [expected_s/ep=..]
   DONE <block>/<cond> n=.. succ=k/n s/ep=.. client_h=.. planned_h=.. [followed=k/n] [errors=..]
   BLOCK_DONE <block> ...      ERROR ...      PAUSED ... / RESUMED      INFO ...      STOPPED ...      QUEUE_DONE
 Status: stage1/runs/queue/status.json (rewritten every few seconds).
@@ -53,6 +59,23 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 RUNS = ROOT / "stage1" / "runs"  # --runs-dir changes it (tests)
 EXIT_SERVER = 3  # run_libero.py: the server failed or didn't run a request as asked
 POLL_S = 5
+FINAL = ("done", "error", "skipped_rule")  # a condition in one of these states won't run again in this queue
+WAIT = "wait"  # run_if_gate: the condition it depends on hasn't finished yet
+
+
+def expected_s(r, settings):
+    """Expected wall seconds of one logged episode from the measured costs (settings.time_check), or None.
+
+    overhead (scene built for this episode, or reused) + the cost of a run to the step limit, scaled by the steps this
+    episode actually ran (wait steps included)."""
+    tc = settings.get("time_check") or {}
+    fail = (tc.get("failure_s") or {}).get(r.get("suite"))
+    if fail is None or r.get("steps") is None or r.get("max_steps") is None:
+        return None
+    wait = r.get("num_steps_wait")
+    wait = 10 if wait is None else wait
+    over = (tc.get("overhead_s") or {}).get("built" if r.get("env_built_for_episode", True) else "reused", 0.0)
+    return float(over) + float(fail) * (r["steps"] + wait) / (r["max_steps"] + wait)
 
 
 def now():
@@ -80,6 +103,11 @@ class Condition:
         exp = c.get("expect", "none")
         self.expect = None if exp in (None, "none") else (float(exp[0]), float(exp[1]))
         self.compare = c.get("compare")
+        self.run_if = c.get("run_if")  # {condition: name or block/name, min_rate: x}, checked by Plan
+        if self.run_if is not None:
+            ref = str(self.run_if["condition"])
+            self.run_if_key = ref if "/" in ref else f"{self.block}/{ref}"
+            self.run_if_min = float(self.run_if["min_rate"])
         self.planned_h = c.get("planned_h")  # filled in by Plan when missing
         self.out_dir = RUNS / self.block / self.name
         self.status = "pending"  # pending, running, done, error, skipped
@@ -137,9 +165,11 @@ class Plan:
         self.settings = data["settings"]
         self.blocks = []
         self.conditions = []
+        self.by_key = {}  # every condition in the file, also those --only leaves out (run_if may name them)
         clients = int(self.settings.get("clients", 2))
         for b in data["blocks"]:
             conds = [Condition(b, c, self.settings) for c in b["conditions"]]
+            self.by_key.update((c.key, c) for c in conds)
             if only:
                 conds = [c for c in conds if c.block in only or c.key in only]
             if not conds:
@@ -155,6 +185,12 @@ class Plan:
             self.blocks.append({"name": b["name"], "planned_h": float(b["planned_h"]), "episodes": block_eps,
                                 "conditions": conds})
             self.conditions += conds
+        for c in self.by_key.values():
+            if c.run_if is not None:
+                if c.run_if_key not in self.by_key:
+                    raise SystemExit(f"{c.key}: run_if names {c.run_if_key}, which isn't in {path}")
+                if c.run_if_key == c.key:
+                    raise SystemExit(f"{c.key}: run_if names itself")
 
 
 class Queue:
@@ -370,6 +406,34 @@ class Queue:
                 self.event(f"INFO {c.key} scene {a['scene']} runs on tasks {c.task_ids} ({c.total} episodes)")
         return None
 
+    def run_if_gate(self, c):
+        """None = no rule or the rule is met (launch); WAIT = the condition it depends on hasn't finished;
+        any other string = why the rule says don't run it (the condition is then skipped for good)."""
+        if c.run_if is None:
+            return None
+        ref = self.plan.by_key[c.run_if_key]
+        in_queue = ref in self.plan.conditions
+        if in_queue and ref.status in ("pending", "running"):
+            return WAIT
+        clean, _ = ref.records()
+        n = len(clean)
+        finished = n >= ref.total or (in_queue and ref.status == "done" and n > 0)
+        if not finished:
+            state = ref.status if in_queue else "not in this queue (--only)"
+            return f"not_evaluated: {ref.key} has {n}/{ref.total} clean episodes ({state})"
+        succ = sum(bool(r.get("success")) for r in clean.values())
+        rate = succ / n
+        if rate >= c.run_if_min:
+            self.event(f"INFO run_if met for {c.key}: {ref.key} succ={succ}/{n} rate={rate:.2f} >= {c.run_if_min}")
+            return None
+        return f"{ref.key} succ={succ}/{n} rate={rate:.2f} < min_rate={c.run_if_min}"
+
+    def skip_by_rule(self, c, why):
+        c.status, c.skip_reason = "skipped_rule", f"run_if: {why}"
+        c.finished = now().isoformat(timespec="seconds")
+        self.event(f"INFO skipped {c.key} rule run_if: {why}")
+        self.block_done(final=FINAL)
+
     def client_env(self):
         env = dict(os.environ)
         ce = self.s.get("client_env") or {}
@@ -447,7 +511,7 @@ class Queue:
                                f"{c.out_dir}/client.log")
                     c.status = "error"
                     c.finished = now().isoformat(timespec="seconds")
-                    self.block_done(final=("done", "error"))
+                    self.block_done(final=FINAL)
                 else:
                     self.event(f"INFO {c.key} stopped on a server problem; relaunching when the server is healthy")
                     c.status = "pending"
@@ -463,7 +527,7 @@ class Queue:
             self.event(f"ERROR {c.key} {why} twice; moving on (see {c.out_dir}/client.log)")
             c.status = "error"
             c.finished = now().isoformat(timespec="seconds")
-            self.block_done(final=("done", "error"))
+            self.block_done(final=FINAL)
 
     # ---------------------------------------------------------------- checks
     @staticmethod
@@ -487,8 +551,16 @@ class Queue:
         why = []
         if c.expect is not None and not (c.expect[0] <= succ / n <= c.expect[1]):
             why.append(f"success {succ}/{n} outside {c.expect[0]:.2f}-{c.expect[1]:.2f}")
-        if s_ep is not None and s_ep > c.planned_s_ep * float(self.s.get("slow_factor", 1.3)):
-            why.append(f"s/ep {s_ep:.1f} > {self.s.get('slow_factor', 1.3)}x plan {c.planned_s_ep:.1f}")
+        # time: against the measured costs for the steps these episodes ran (settings.time_check), else the plan
+        timed = [r for r in first if r.get("wall_s") is not None]
+        exps = [expected_s(r, self.s) for r in timed]
+        expected = sum(exps) / len(exps) if exps and None not in exps else None
+        factor = float(self.s.get("slow_factor", 1.3))
+        if s_ep is not None and expected is not None:
+            if s_ep > expected * factor:
+                why.append(f"s/ep {s_ep:.1f} > {factor}x expected {expected:.1f} for the steps run")
+        elif s_ep is not None and s_ep > c.planned_s_ep * factor:
+            why.append(f"s/ep {s_ep:.1f} > {factor}x plan {c.planned_s_ep:.1f}")
         line = (f"EARLY {c.key} n={n} succ={succ}/{n} s/ep={s_ep:.1f} verdict={'off' if why else 'ok'}"
                 if s_ep is not None else f"EARLY {c.key} n={n} succ={succ}/{n} s/ep=? verdict=ok")
         if why:
@@ -497,6 +569,8 @@ class Queue:
             line += f" followed={sum(followed)}/{len(followed)}"
         exp = "none" if c.expect is None else f"{c.expect[0]:.2f}-{c.expect[1]:.2f}"
         line += f" expect={exp} planned_s/ep={c.planned_s_ep:.1f}"
+        if expected is not None:
+            line += f" expected_s/ep={expected:.1f}"
         self.event(line)
         self.past.add(("EARLY", c.key))
 
@@ -514,7 +588,7 @@ class Queue:
                 line += f" errors={len(errored)}"
             self.event(line)
             self.past.add(("DONE", c.key))
-        self.block_done(final=("done", "error"))
+        self.block_done(final=FINAL)
 
     def block_done(self, final):
         for b in self.plan.blocks:
@@ -532,7 +606,7 @@ class Queue:
             clean, errored = c.records()
             n, succ, followed, s_ep, wall = self.stats(list(clean.values()))
             s_use = s_ep if s_ep is not None else c.planned_s_ep
-            projected_h = c.total * s_use / 3600 / self.clients
+            projected_h = 0.0 if c.status == "skipped_rule" else c.total * s_use / 3600 / self.clients
             if c.status in ("pending", "running"):
                 remaining_h += max(c.total - n, 0) * s_use / 3600 / self.clients
             conds.append({
@@ -600,7 +674,13 @@ class Queue:
                 why = self.missing(c)
                 print(c.key, c.status, f"{c.total} eps, planned {c.planned_h:.2f} h ({c.planned_s_ep:.1f} s/ep)",
                       "|", why or "ready")
+                if c.run_if is not None:
+                    gate = self.run_if_gate(c)
+                    print(f"    run_if {c.run_if_key} min_rate={c.run_if_min}:",
+                          "waits for it" if gate == WAIT else ("would run" if gate is None else f"would skip ({gate})"))
                 print("   ", shlex.join(c.command(self.s, self.port)))
+            print(f"planned_h total {sum(b['planned_h'] for b in self.plan.blocks):.2f} "
+                  f"({', '.join(b['name'] + ' ' + format(b['planned_h'], '.2f') for b in self.plan.blocks)})")
             return
         self.event(f"INFO queue start pid={os.getpid()} conditions={len(self.plan.conditions)}")
         if self.port_busy():
@@ -627,6 +707,12 @@ class Queue:
                     for c in pending:
                         if len(self.running) >= self.clients:
                             break
+                        gate = self.run_if_gate(c)
+                        if gate == WAIT:
+                            continue  # the condition it depends on is still pending or running; take the next
+                        if gate is not None:
+                            self.skip_by_rule(c, gate)
+                            continue
                         why = self.missing(c)
                         if why:
                             c.status, c.skip_reason = "skipped", why
@@ -646,7 +732,7 @@ class Queue:
                             c.status = "pending"
                             self.event(f"INFO {c.key} prerequisites now present; running it")
                     continue
-                self.block_done(final=("done", "error", "skipped"))
+                self.block_done(final=FINAL + ("skipped",))
                 self.write_status("done")
                 self.event("QUEUE_DONE")
                 break

@@ -44,4 +44,4 @@ export GUARD_STALL_S=300
 export GUARD_WARN_GPU_MIB=11000
 # start_server.sh refuses to start when the card already uses more than this before our server loads: 11,000 MiB
 # minus the server's 7,586 MiB minus two clients' ~1,000 MiB, rounded down.
-export GPU_MAX_USED_BEFORE_SERVER_MIB=2400
+export GPU_MAX_USED_BEFORE_SERVER_MIB=3200   # raised from 2400 on 2026-11-19 03:0x: user says the ~2.9 GB outside use is idle; exp1 ran at ~11.3 GB total without spill; SLOW guard stays

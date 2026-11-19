@@ -11,7 +11,8 @@
 #                                  the task whose sentence is sent; see "Scoring other_task" below
 #   tasks.<id>.other_task_rotation.texts / instructed_task_ids
 #                                  9 strings; episode with starting-state index j sends texts[j % 9] (rule O2)
-#   Keys: other_task, other_task_rotation, paraphrase, chinese, typo.
+#   Keys: other_task, other_task_rotation, paraphrase, natural, chinese, typo.
+#   natural was added 2026-11-19 by the plan implementer (an agent), on Shiran's decision; see rule N1.
 #   Blank is NOT in this file: it stays the runner's built-in `--prompt blank`, which sends "" (see BLANK below).
 #
 # TASK NUMBERS are LIBERO's benchmark numbering: benchmark.get_benchmark_dict()["libero_goal"]().get_task(id), the
@@ -81,6 +82,29 @@
 #    Context: LIBERO-Para (Kim et al., EMNLP 2026, arXiv 2603.28301 v3, Table 2): pi05_libero 97.6 on LIBERO-Goal ->
 #    71.4 over 4,092 paraphrases; their Fig. 7 finds paraphrases that rename the object cause most of the drop.
 #    Jang et al. Table X has another fixed paraphrase set for the same ten tasks (not used here).
+# N1 natural: a request said the way a person at home asks a helper standing next to them. Decided by Shiran,
+#    2026-11-19 (~00:50, from stage1/design.md): "natural" requests written by an agent from ONE fixed, recorded rule,
+#    "the way a person would really ask (e.g. indirect/polite, a different everyday verb, extra words), same meaning and
+#    objects", one per task, frozen before the run. Written 2026-11-19 by the plan implementer (an agent) before any
+#    natural episode ran. The rule: start from the original sentence and make exactly these three changes, no others:
+#      1. frame: a polite indirect question, "could you <request> ...?" (the same frame for all ten tasks);
+#      2. verb: each action verb becomes the everyday verb people use for the same motion, from this fixed table:
+#         open (a drawer) -> pull open; put X on / on top of Y -> set; put X in / inside -> stick; push -> slide;
+#         turn on -> switch on (task 7's switch on is also P1's word);
+#      3. extra words: "for me" at the end (adds no object, place or step).
+#    Everything else stays word for word and in order: every object phrase (the middle drawer, the top drawer, the
+#    cabinet, the bowl, the wine bottle, the plate, the stove, the cream cheese, the rack) and every place word (on, on
+#    top of, in, inside, to the front of). No object is renamed or described: LIBERO-Para (Kim et al., arXiv
+#    2603.28301 v3, Fig. 7) finds renamed objects cause most of pi0.5's drop, and that would be a different condition.
+#    Lowercase like the originals, ASCII only, 8-14 words. "verb" in each entry records change 2.
+#    What it can't tell (our reading): every sentence makes all three changes, so the condition measures them together;
+#    one condition per change would be needed to say which one did any harm.
+#    Checked 2026-11-19 (ours, by script): undoing the verb table and dropping the frame and "for me" gives back each
+#    original exactly; each sentence's object and place words equal its own task's and no other task's. The typo
+#    warning in stage1/design.md (task 4 "put the bwol on top of the cabinet" differs from task 2 only in the
+#    misspelled noun) does not carry over: task 4's natural sentence keeps "the bowl", the one word that tells it from
+#    task 2 ("... the wine bottle on top of the cabinet ..."), task 3 keeps "top drawer" and task 0 "middle drawer".
+#    No published number for these sentences.
 # C1 chinese: natural spoken Mandarin (Simplified), the way a person at home asks a helper; same request, every object
 #    and every modifier kept (middle, top, front, inside), nothing added. Written by conditions-research, 2026-11-18,
 #    because neither published set below released its sentences (searched 2026-11-18). A native speaker on the team
@@ -101,6 +125,8 @@
 #
 # PaliGemma token counts (openpi's tokenizer: <bos> + text + "\n"; counted 2026-11-18): every text here is 6-13 tokens,
 # far under pi05's max_token_len of 200 (details in library/papers.yaml, our-goal-prompts).
+# The natural sentences (N1, 2026-11-19) are longer (8-14 words) and were not run through the tokenizer; at 14 words
+# they are still far under 200 tokens (ours).
 # Spatial needs no prompt file tonight: its experiment 1 arm is blank only (BRIEF.md plan).
 
 suite: libero_goal
@@ -125,6 +151,7 @@ tasks:
     paraphrase: {text: "open the cabinet’s middle drawer", rule: P1}
     chinese: {text: "把柜子中间的抽屉打开", rule: C1}
     typo: {text: "open the middle darwer of the cabinet", word: "drawer -> darwer", rule: T1}
+    natural: {text: "could you pull open the middle drawer of the cabinet for me?", verb: "open -> pull open", rule: N1}
   1:
     original: "put the bowl on the stove"
     bddl_language: "Put the bowl on the stove"
@@ -145,6 +172,7 @@ tasks:
     paraphrase: {text: "place the bowl on the stove", rule: P1}
     chinese: {text: "把碗放到炉子上", rule: C1}
     typo: {text: "put the bwol on the stove", word: "bowl -> bwol", rule: T1}
+    natural: {text: "could you set the bowl on the stove for me?", verb: "put -> set", rule: N1}
   2:
     original: "put the wine bottle on top of the cabinet"
     bddl_language: "Put the wine bottle on the top of the drawer"
@@ -165,6 +193,7 @@ tasks:
     paraphrase: {text: "place the wine bottle on top of the cabinet", rule: P1}
     chinese: {text: "把酒瓶放到柜子顶上", rule: C1}
     typo: {text: "put the wine btotle on top of the cabinet", word: "bottle -> btotle", rule: T1}
+    natural: {text: "could you set the wine bottle on top of the cabinet for me?", verb: "put -> set", rule: N1}
   3:
     original: "open the top drawer and put the bowl inside"
     bddl_language: "Open the top layer of the drawer and put the bowl inside"
@@ -185,6 +214,7 @@ tasks:
     paraphrase: {text: "slide open the top drawer and place the bowl in it", rule: P1}
     chinese: {text: "把最上面的抽屉打开，把碗放进去", rule: C1}
     typo: {text: "open the top darwer and put the bowl inside", word: "drawer -> darwer", rule: T1}
+    natural: {text: "could you pull open the top drawer and stick the bowl inside for me?", verb: "open -> pull open; put -> stick", rule: N1}
   4:
     original: "put the bowl on top of the cabinet"
     bddl_language: "Put the bowl on the top of the drawer"
@@ -205,6 +235,7 @@ tasks:
     paraphrase: {text: "place the bowl on top of the cabinet", rule: P1}
     chinese: {text: "把碗放到柜子顶上", rule: C1}
     typo: {text: "put the bwol on top of the cabinet", word: "bowl -> bwol", rule: T1}
+    natural: {text: "could you set the bowl on top of the cabinet for me?", verb: "put -> set", rule: N1}
   5:
     original: "push the plate to the front of the stove"
     bddl_language: "Push the plate to the front of the stove"
@@ -225,6 +256,7 @@ tasks:
     paraphrase: {text: "move the plate to the stove’s front", rule: P1}
     chinese: {text: "把盘子推到炉子前面", rule: C1}
     typo: {text: "push the palte to the front of the stove", word: "plate -> palte", rule: T1}
+    natural: {text: "could you slide the plate to the front of the stove for me?", verb: "push -> slide", rule: N1}
   6:
     original: "put the cream cheese in the bowl"
     bddl_language: "Put the cream cheese on the bowl"
@@ -245,6 +277,7 @@ tasks:
     paraphrase: {text: "place the cream cheese inside the bowl", rule: P1}
     chinese: {text: "把奶油奶酪放到碗里", rule: C1}
     typo: {text: "put the cream cehese in the bowl", word: "cheese -> cehese", rule: T1}
+    natural: {text: "could you stick the cream cheese in the bowl for me?", verb: "put -> stick", rule: N1}
   7:
     original: "turn on the stove"
     bddl_language: "Turn on the stove"
@@ -265,6 +298,7 @@ tasks:
     paraphrase: {text: "switch on the stove", rule: P1}
     chinese: {text: "把炉子打开", rule: C1}
     typo: {text: "turn on the sotve", word: "stove -> sotve", rule: T1}
+    natural: {text: "could you switch on the stove for me?", verb: "turn on -> switch on", rule: N1}
   8:
     original: "put the bowl on the plate"
     bddl_language: "Put the bowl on the plate"
@@ -285,6 +319,7 @@ tasks:
     paraphrase: {text: "place the bowl on top of the plate", rule: P1}
     chinese: {text: "把碗放到盘子上", rule: C1}
     typo: {text: "put the bwol on the plate", word: "bowl -> bwol", rule: T1}
+    natural: {text: "could you set the bowl on the plate for me?", verb: "put -> set", rule: N1}
   9:
     original: "put the wine bottle on the rack"
     bddl_language: "Put the wine bottle on the rack"
@@ -305,3 +340,4 @@ tasks:
     paraphrase: {text: "place the wine bottle on the rack", rule: P1}
     chinese: {text: "把酒瓶放到架子上", rule: C1}
     typo: {text: "put the wine btotle on the rack", word: "bottle -> btotle", rule: T1}
+    natural: {text: "could you set the wine bottle on the rack for me?", verb: "put -> set", rule: N1}
