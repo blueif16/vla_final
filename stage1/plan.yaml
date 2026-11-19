@@ -1,5 +1,6 @@
 # The overnight plan that stage1/run_queue.py runs, block by block, condition by condition.
-# Owner: runner-core (2026-11-18). Episode counts, planned hours, order and comparisons are the lead's choices tonight
+# Owner: runner-core (2026-11-18). Cut 2026-11-18 23:58 at the user's request ("don't run that long"): 10/task for exp1-3, 5/task for exp4-6, exp6 without steps5.
+# Episode counts, planned hours, order and comparisons are the lead's choices tonight
 # (.stage/run/BRIEF.md), open for the team to revisit.
 #
 # How a condition becomes a run:
@@ -72,113 +73,112 @@ blocks:
 
   - name: exp1
     what: blank instruction (Spatial, Goal), text hidden by mask (Spatial, Goal), another task's sentence (Goal)
-    planned_h: 6.6
+    planned_h: 1.7
     conditions:
       - name: spatial-blank
         suite: libero_spatial
-        trials_per_task: 50
+        trials_per_task: 10
         args: {prompt: blank}
-        planned_h: 1.8
+        planned_h: 0.24
         expect: [0.3, 1.0]
         compare: "LIBERO-CF Table I, pi0.5 vision-only 68.2 (Spatial); their text handling may be the mask, see blank-masked"
       - name: goal-blank
         suite: libero_goal
-        trials_per_task: 50
+        trials_per_task: 10
         args: {prompt: blank}
-        planned_h: 1.8
+        planned_h: 0.47
         expect: [0.0, 0.5]
         compare: "LIBERO-CF Table I, pi0.5 vision-only 10.2 (Goal)"
       - name: spatial-blank-masked
         suite: libero_spatial
-        trials_per_task: 20
+        trials_per_task: 10
         args: {prompt: blank, mask_text: true}
-        planned_h: 0.6
+        planned_h: 0.24
         expect: [0.3, 1.0]
         compare: "LIBERO-CF Table I 68.2 (Spatial); their released serve_policy_TF.py masks every text token by default"
       - name: goal-blank-masked
         suite: libero_goal
-        trials_per_task: 20
+        trials_per_task: 10
         args: {prompt: blank, mask_text: true}
-        planned_h: 0.6
+        planned_h: 0.47
         expect: [0.0, 0.5]
         compare: "LIBERO-CF Table I 10.2 (Goal); masked as in their released code"
       - name: goal-other-task
         suite: libero_goal
-        trials_per_task: 50
+        trials_per_task: 10
         # task k gets task (k+1) mod 10's sentence (rule O1 in the prompt file). Both goals are watched; the episode
         # ends only on the sentence's task's goal or the step limit, never on the scene's own goal.
         args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: other_task, end_on: instructed}
-        planned_h: 1.8
+        planned_h: 0.28
         metric_note: "success = did the scene's own task; followed = reached the sentence's task's goal"
         expect: none
         compare: "no pi0.5 number found; Jang et al. 2026 Table IV (GR00T N1.7) 92.0 / 96.0 followed"
 
   - name: exp2
     what: the instruction reworded, in Chinese, with one typo (Goal)
-    planned_h: 2.2
+    planned_h: 0.6
     conditions:
       - name: goal-paraphrase
         suite: libero_goal
-        trials_per_task: 20
+        trials_per_task: 10
         args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: paraphrase}
         expect: [0.6, 1.0]
         compare: "LIBERO-PRO issue #27 (third party): pi05_libero 0.961 on these paraphrases"
       - name: goal-chinese
         suite: libero_goal
-        trials_per_task: 20
+        trials_per_task: 10
         args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: chinese}
         expect: [0.0, 0.6]
         compare: "Dong et al. 2026 Table 1(b): pi0.5 Goal ZH 16.8 (machine-translated sentences, not ours)"
       - name: goal-typo
         suite: libero_goal
-        trials_per_task: 20
+        trials_per_task: 10
         args: {prompt_file: stage1/conditions/prompts_goal.yaml, prompt_key: typo}
         expect: none
         compare: "no published pi0.5 number for one letter swap"
 
   - name: exp3
     what: one camera blacked out (Spatial)
-    planned_h: 1.7
+    planned_h: 0.67
     conditions:
       - name: spatial-wrist-black
         suite: libero_spatial
-        trials_per_task: 20
+        trials_per_task: 10
         args: {black_camera: wrist}
         expect: none
         compare: none found
       - name: spatial-table-black
         suite: libero_spatial
-        trials_per_task: 20
+        trials_per_task: 10
         args: {black_camera: table}
         expect: none
         compare: none found
 
   - name: exp6
     what: refinement steps 5, 2, 1 (default 10); actions run per chunk 1, 10 (default 5) (Spatial)
-    planned_h: 2.9
+    planned_h: 0.55
     conditions:
-      - {name: spatial-steps5, suite: libero_spatial, trials_per_task: 20, args: {num_steps: 5}, expect: none, compare: none found}
-      - {name: spatial-steps2, suite: libero_spatial, trials_per_task: 20, args: {num_steps: 2}, expect: none, compare: none found}
-      - {name: spatial-steps1, suite: libero_spatial, trials_per_task: 20, args: {num_steps: 1}, expect: none, compare: none found}
-      - {name: spatial-replan1, suite: libero_spatial, trials_per_task: 20, args: {replan_steps: 1}, expect: none, compare: none found}
-      - {name: spatial-replan10, suite: libero_spatial, trials_per_task: 20, args: {replan_steps: 10}, expect: none, compare: none found}
+      - {name: spatial-steps2, suite: libero_spatial, trials_per_task: 5, args: {num_steps: 2}, expect: none, compare: none found}
+      - {name: spatial-steps1, suite: libero_spatial, trials_per_task: 5, args: {num_steps: 1}, expect: none, compare: none found}
+      - {name: spatial-replan1, suite: libero_spatial, trials_per_task: 5, args: {replan_steps: 1}, expect: none, compare: none found}
+      - {name: spatial-replan10, suite: libero_spatial, trials_per_task: 5, args: {replan_steps: 10}, expect: none, compare: none found}
 
   - name: exp5
     what: the plate moved, 3 distances (Spatial)
     # tasks 1-9 = perturb.task_ids(spec) in stage1/conditions/scene_plate.yaml (task 0's bowl sits on the plate's path);
     # the queue refuses to launch if the spec's task list no longer covers these
-    planned_h: 1.1
+    planned_h: 0.4
     conditions:
-      - {name: spatial-plate-d1, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 10, args: {scene: plate_d1}, expect: none, compare: "LIBERO-PRO Fig. 4 (no number we can line up yet)"}
-      - {name: spatial-plate-d2, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 10, args: {scene: plate_d2}, expect: none, compare: "LIBERO-PRO Fig. 4"}
-      - {name: spatial-plate-d3, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 10, args: {scene: plate_d3}, expect: none, compare: "LIBERO-PRO Fig. 4"}
+      - {name: spatial-plate-d1, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 5, args: {scene: plate_d1}, expect: none, compare: "LIBERO-PRO Fig. 4 (no number we can line up yet)"}
+      - {name: spatial-plate-d2, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 5, args: {scene: plate_d2}, expect: none, compare: "LIBERO-PRO Fig. 4"}
+      - {name: spatial-plate-d3, suite: libero_spatial, task_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], trials_per_task: 5, args: {scene: plate_d3}, expect: none, compare: "LIBERO-PRO Fig. 4"}
 
   - name: exp4
     what: the table camera moved, 5 steps (Spatial)
-    planned_h: 1.7
+    planned_h: 0.7
     conditions:
-      - {name: spatial-cam-s1, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s1}, expect: none, compare: "LIBERO-Plus (camera), no pi0.5 number"}
-      - {name: spatial-cam-s2, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s2}, expect: none, compare: "LIBERO-Plus (camera)"}
-      - {name: spatial-cam-s3, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s3}, expect: none, compare: "LIBERO-Plus (camera)"}
-      - {name: spatial-cam-s4, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s4}, expect: none, compare: "LIBERO-Plus (camera)"}
-      - {name: spatial-cam-s5, suite: libero_spatial, trials_per_task: 10, args: {scene: cam_s5}, expect: none, compare: "LIBERO-Plus (camera)"}
+      - {name: spatial-cam-s1, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s1}, expect: none, compare: "LIBERO-Plus (camera), no pi0.5 number"}
+      - {name: spatial-cam-s2, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s2}, expect: none, compare: "LIBERO-Plus (camera)"}
+      - {name: spatial-cam-s3, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s3}, expect: none, compare: "LIBERO-Plus (camera)"}
+      - {name: spatial-cam-s4, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s4}, expect: none, compare: "LIBERO-Plus (camera)"}
+      - {name: spatial-cam-s5, suite: libero_spatial, trials_per_task: 5, args: {scene: cam_s5}, expect: none, compare: "LIBERO-Plus (camera)"}
