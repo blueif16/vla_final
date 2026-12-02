@@ -36,7 +36,7 @@ used() { nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head
 deadline=$(( $(date +%s) + ${GPU_WAIT_S:-600} ))
 while :; do
   u=$(used)
-  if [ "$u" -le "$GPU_MAX_USED_BEFORE_SERVER_MIB" ]; then break; fi
+  if [ -z "${GPU_MAX_USED_BEFORE_SERVER_MIB:-}" ] || [ "$u" -le "$GPU_MAX_USED_BEFORE_SERVER_MIB" ]; then break; fi
   if [ "$(date +%s)" -ge "$deadline" ]; then
     say "GPU already uses $u MiB (limit $GPU_MAX_USED_BEFORE_SERVER_MIB before our server); not starting"; exit 2
   fi
