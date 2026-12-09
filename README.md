@@ -59,4 +59,6 @@ what's still open.
 | `docs/assets/` | the website's styles, scripts, shared glossary of terms and images |
 | `library/` | every clip time, image licence and checked number we've found, so later chapters reuse them |
 | `AGENTS.md` | instructions for an AI agent teaching from this repo (`CLAUDE.md` points to it) |
+| `poster/` | where our class poster lives, what's on it and how an agent edits it in PowerPoint |
 | `.claude/skills/teaching/`, `.claude/skills/teaching-web/` | how we write teaching chapters and turn them into web pages, so an agent can add more the same way |
+| `.claude/skills/` (the other 14) | research-method skills from K-Dense's science-superpowers (MIT): framing a question, planning before running, checking numbers before claiming them, a hostile review, and reporting what was planned apart from what was found; see `SCIENCE-SUPERPOWERS.md` there |

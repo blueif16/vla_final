@@ -29,6 +29,13 @@ The chapters in `docs/learn/` are written to be taught in order. Their index is 
 decided is open, including the options in that chapter and any idea in the other chapters. Never present an open item
 as the plan. When the team decides something together, move it to "Decided" with the date and who decided.
 
+## The poster
+
+Our CS 6180 poster is a PowerPoint file on Shiran's Windows computer, outside the repo. Before you touch it, read
+`poster/README.md`. It says where the file is, what's on it now, how to edit it through the `powerpoint` MCP server
+(which drives the real PowerPoint), the shapes and their indices, and what's still open, such as the title and the
+fonts. After an edit, update that page's "What's on it now" in the same turn.
+
 ## Writing in this repo
 
 New chapters follow the shape in `.claude/skills/teaching/SKILL.md`, and their web pages follow
