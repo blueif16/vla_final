@@ -33,18 +33,80 @@ RUNS = ROOT / "stage1" / "runs"
 OUT = ROOT / "poster" / "assets"
 FONT_DIR = Path("/mnt/c/Users/ran/AppData/Local/Microsoft/Windows/Fonts")  # Inter, as on the poster
 BOX_GREY = "#dcdada"  # the template's box fill, sampled from PowerPoint's preview
-INK = "#191919"
-MUTED = "#666666"
-# Outcome colours: dataviz reference palette slots 1 and 2, checked with its validator (CVD dE 26.6, normal 35.2).
-DID_ASKED = "#257de0"
-DID_OTHER = "#f47230"
-DID_NONE = "#cfcfcf"
-ACCENT = "#6a4ce2"  # the model in the diagram
+# One palette for every picture on the poster: Physical Intelligence's diagram colours, sampled from their pi0.5
+# figures (pi.website, 2026-12-09) and the teaching-web skill's measured tokens. Warm paper cards, ink borders with a
+# small hard shadow, gold only for the thing to look at.
+PI = dict(paper="#f5f4ef", grid="#e9e7df", box="#eeece4", gold="#fbd45b", gold_edge="#e6b61f", gold_soft="#ffebae",
+          sage="#87aa88", sage_edge="#6b886c", sage_soft="#d3e0d0", green="#9cbe70", green_dark="#577b37",
+          blue="#80aeca", blue_edge="#73a2bf", strip="#c8dedf", salmon="#df9f8f", salmon_edge="#aa5c48",
+          ink="#191919", ink2="#625c4b", white="#fbfaf6")
+INK = PI["ink"]
+MUTED = PI["ink2"]
+# Outcome colours: Pi's token blue and salmon, deepened until the dataviz validator passes every check on the paper
+# colour (CVD dE 15.3 protan, normal-vision dE 23.6, both >= 3:1 against #f5f4ef; run 2026-12-09).
+DID_ASKED = "#3f7fb0"
+DID_OTHER = "#cc6449"
+DID_NONE = "#d6d0c0"
+SUITE_CHIP = {"Goal": PI["sage_soft"], "Spatial": PI["gold_soft"]}  # the same chips in the chart and the kitchens
 SCALE = 3  # enlargement for 224-px tiles
 
 
 def font(weight="Regular", size=18):
     return ImageFont.truetype(str(FONT_DIR / f"Inter-{weight}.otf"), size)
+
+
+def mono_font(weight="Regular", size=18):
+    return ImageFont.truetype(str(FONT_DIR / f"TX-02-{weight}.ttf"), size)
+
+
+def mono(weight="Regular", size=12):
+    return font_manager.FontProperties(fname=str(FONT_DIR / f"TX-02-{weight}.ttf"), size=size)
+
+
+def paper_card(size, radius=40, grid=0):
+    """A transparent canvas holding a rounded paper card, like the diagrams' (corners stay see-through on the poster)."""
+    card = Image.new("RGBA", size, (0, 0, 0, 0))
+    mask = Image.new("L", size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), radius, fill=255)
+    paper = Image.new("RGBA", size, PI["paper"])
+    if grid:
+        d = ImageDraw.Draw(paper)
+        for x in range(grid, size[0], grid):
+            d.line((x, 0, x, size[1]), fill=PI["grid"], width=2)
+        for y in range(grid, size[1], grid):
+            d.line((0, y, size[0], y), fill=PI["grid"], width=2)
+    card.paste(paper, (0, 0), mask)
+    return card
+
+
+def framed(canvas, tile, xy, border=4, shadow=9):
+    """Paste a photo with an ink border and Pi's small hard shadow."""
+    x, y = xy
+    d = ImageDraw.Draw(canvas)
+    d.rectangle((x + shadow, y + shadow, x + tile.width + shadow, y + tile.height + shadow), fill=INK)
+    canvas.paste(tile, (x, y))
+    d.rectangle((x - border // 2, y - border // 2, x + tile.width + border // 2 - 1, y + tile.height + border // 2 - 1),
+                outline=INK, width=border)
+
+
+def chip(canvas, xy, text, fill, size=34, weight="Bold", anchor="la", pad=(14, 7)):
+    """A rounded label chip with an ink edge; returns its box."""
+    d = ImageDraw.Draw(canvas)
+    f = mono_font(weight, size)
+    l, t, r, b = d.textbbox((0, 0), text, font=f)
+    w, h = r - l + 2 * pad[0], size + 2 * pad[1]
+    x, y = xy
+    if anchor[0] == "m":
+        x -= w // 2
+    elif anchor[0] == "r":
+        x -= w
+    if anchor[1] == "b":
+        y -= h
+    elif anchor[1] == "m":
+        y -= h // 2
+    d.rounded_rectangle((x, y, x + w, y + h), radius=h // 3, fill=fill, outline=INK, width=3)
+    d.text((x + pad[0] - l, y + pad[1] + (size - (b - t)) // 2 - t), text, font=f, fill=INK)
+    return (x, y, x + w, y + h)
 
 
 def setup_matplotlib():
@@ -166,16 +228,38 @@ def write_table(rows, base, path):
 
 # --- the results chart ---------------------------------------------------------------------------------------------
 
+def mpl_card(fig, width_in, height_in, grid=False):
+    """A rounded paper card behind a matplotlib figure, in a 0.1-inch grid of coordinates; the figure stays transparent
+    around it."""
+    fig.patch.set_alpha(0)
+    bg = fig.add_axes([0, 0, 1, 1], zorder=-10)
+    W, H = width_in * 10, height_in * 10
+    bg.set_xlim(0, W)
+    bg.set_ylim(0, H)
+    bg.axis("off")
+    paper = FancyBboxPatch((0, 0), W, H, boxstyle="round,pad=0,rounding_size=1.6", fc=PI["paper"], ec="none",
+                           zorder=0)
+    bg.add_patch(paper)
+    if grid:
+        for g in range(2, int(W), 2):
+            bg.plot([g, g], [0, H], color=PI["grid"], lw=0.6, clip_path=paper, zorder=0.1)
+        for g in range(2, int(H), 2):
+            bg.plot([0, W], [g, g], color=PI["grid"], lw=0.6, clip_path=paper, zorder=0.1)
+    return bg
+
+
 def results_chart(rows, path, width_in=8.75, height_in=7.1):
-    fig = plt.figure(figsize=(width_in, height_in), facecolor="white")
-    ax = fig.add_axes([0.405, 0.05, 0.40, 0.85], facecolor="white")
+    fig = plt.figure(figsize=(width_in, height_in))
+    mpl_card(fig, width_in, height_in)
+    ax = fig.add_axes([0.43, 0.05, 0.385, 0.85])
+    ax.patch.set_alpha(0)
     y, ticks, labels = 0.0, [], []
     current = None
     for r in rows:
         if r["group"] != current:
             current = r["group"]
             y -= 1.15 if ticks else 0.6
-            ax.text(-1.0, y, current, transform=ax.get_yaxis_transform(), fontsize=17, fontweight="semibold",
+            ax.text(-1.08, y, current.upper(), transform=ax.get_yaxis_transform(), fontproperties=mono("Bold", 15),
                     va="center", ha="left", clip_on=False)
         y -= 1.0
         n = r["n"]
@@ -183,57 +267,47 @@ def results_chart(rows, path, width_in=8.75, height_in=7.1):
         for value, colour in ((r["asked"], DID_ASKED), (r["other"], DID_OTHER), (r["none"], DID_NONE)):
             width = 100 * value / n
             if width > 0:
-                ax.add_patch(Rectangle((left, y - 0.34), width, 0.68, facecolor=colour, edgecolor="white", lw=1.5))
+                ax.add_patch(Rectangle((left, y - 0.34), width, 0.68, facecolor=colour, edgecolor=PI["paper"], lw=1.5))
             left += width
         ba, bn = r["base"]
         ax.plot([100 * ba / bn] * 2, [y - 0.46, y + 0.46], color=INK, lw=2.2, solid_capstyle="butt", zorder=5)
         ax.text(1.04, y, f"{r['asked']}/{n}", transform=ax.get_yaxis_transform(), fontsize=15, va="center",
                 ha="left", color=INK, clip_on=False)
-        ax.text(1.44, y, f"{r['diff']:+.0f}".replace("-", "−"), transform=ax.get_yaxis_transform(), fontsize=15,
-                va="center", ha="right", clip_on=False, color=INK if r["clear"] else "#9a9a9a",
+        ax.text(1.43, y, f"{r['diff']:+.0f}".replace("-", "−"), transform=ax.get_yaxis_transform(), fontsize=15,
+                va="center", ha="right", clip_on=False, color=INK if r["clear"] else "#a39d8c",
                 fontweight="bold" if r["clear"] else "regular")
         ticks.append(y)
         labels.append(r["label"])
-        ax.text(-0.015, y - 0.02, r["suite"], transform=ax.get_yaxis_transform(), fontsize=12.5, color=MUTED,
-                va="center", ha="right", clip_on=False)
+        ax.text(-0.02, y - 0.02, r["suite"], transform=ax.get_yaxis_transform(), fontproperties=mono("Regular", 10.5),
+                va="center", ha="right", clip_on=False,
+                bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.45", fc=SUITE_CHIP[r["suite"]], ec=INK, lw=0.8))
     ax.set_yticks(ticks, labels)
-    ax.tick_params(axis="y", length=0, pad=58, labelsize=14.5)
+    ax.tick_params(axis="y", length=0, pad=62, labelsize=14.5)
     ax.set_ylim(y - 0.6, 0.3)
     ax.set_xlim(0, 100)
     ax.set_xticks([0, 50, 100], ["0%", "50%", "100%"])
     ax.tick_params(axis="x", length=0, labelsize=13, colors=MUTED, pad=4)
     for side in ("top", "right", "left", "bottom"):
         ax.spines[side].set_visible(False)
-    ax.text(1.04, 1.0, "finished", transform=ax.transAxes, fontsize=13, color=MUTED, ha="left", va="bottom")
-    ax.text(1.44, 1.0, "change", transform=ax.transAxes, fontsize=13, color=MUTED, ha="right", va="bottom")
+    for x, text, ha in ((1.04, "FINISHED", "left"), (1.43, "CHANGE", "right")):
+        ax.text(x, 1.0, text, transform=ax.transAxes, fontproperties=mono("Regular", 9.5), color=MUTED, ha=ha,
+                va="bottom")
     legend_y = 0.955
-    x = 0.02
+    x = 0.03
     for colour, text in ((DID_ASKED, "did the job asked"), (DID_OTHER, "did a different job"),
                          (DID_NONE, "did no job")):
-        fig.patches.append(Rectangle((x, legend_y), 0.022, 0.026, transform=fig.transFigure, facecolor=colour,
-                                     edgecolor="none"))
+        fig.patches.append(FancyBboxPatch((x, legend_y), 0.022, 0.026, boxstyle="round,pad=0,rounding_size=0.004",
+                                          transform=fig.transFigure, facecolor=colour, edgecolor="none"))
         fig.text(x + 0.03, legend_y + 0.013, text, fontsize=14.5, va="center")
-        x += 0.03 + 0.012 * len(text) + 0.03
+        x += 0.03 + 0.012 * len(text) + 0.028
     fig.lines.append(plt.Line2D([x + 0.005, x + 0.005], [legend_y - 0.004, legend_y + 0.03],
                                 transform=fig.transFigure, color=INK, lw=2.2))
     fig.text(x + 0.016, legend_y + 0.013, "normal run", fontsize=14.5, va="center")
-    fig.savefig(path, dpi=300, facecolor="white")
+    fig.savefig(path, dpi=300, transparent=True)
     plt.close(fig)
 
 
 # --- how the model works -------------------------------------------------------------------------------------------
-
-# Physical Intelligence's diagram palette, sampled from their pi0.5 figures (pi.website, 2026-12-09) and the
-# teaching-web skill's measured tokens: warm paper with a faint grid, gold for the model, sage and light green,
-# token blue, salmon for the words, black hard shadows.
-PI = dict(paper="#f5f4ef", grid="#e9e7df", box="#eeece4", gold="#fbd45b", gold_edge="#e6b61f", gold_soft="#ffebae",
-          sage="#87aa88", sage_edge="#6b886c", green="#9cbe70", green_dark="#577b37", blue="#80aeca",
-          blue_edge="#73a2bf", strip="#c8dedf", salmon="#df9f8f", salmon_edge="#aa5c48", ink="#191919")
-
-
-def mono(weight="Regular", size=12):
-    return font_manager.FontProperties(fname=str(FONT_DIR / f"TX-02-{weight}.ttf"), size=size)
-
 
 def how_it_works(path, width_in=9.4, height_in=4.6):
     """One real model call from our run (LIBERO-Spatial task 0, call 7): the two pictures exactly as the model got them,
@@ -243,12 +317,7 @@ def how_it_works(path, width_in=9.4, height_in=4.6):
     prompt = json.load((call / "calls.json").open())["prompt"]
     table_view, hand_view = (Image.open(call / f"call_07_{v}.png").convert("RGB") for v in ("table", "wrist"))
     fig = plt.figure(figsize=(width_in, height_in))
-    fig.patch.set_alpha(0)
-    ax = fig.add_axes([0, 0, 1, 1])
-    W, H = width_in * 10, height_in * 10
-    ax.set_xlim(0, W)
-    ax.set_ylim(0, H)
-    ax.axis("off")
+    ax = mpl_card(fig, width_in, height_in, grid=True)
 
     def box(x0, y0, x1, y1, fc, ec="none", lw=1.0, r=0.8, shadow=False, ls="-", z=1):
         if shadow:
@@ -260,20 +329,12 @@ def how_it_works(path, width_in=9.4, height_in=4.6):
     def say(x, y, text, size=12, weight="Regular", ha="center", color=PI["ink"], z=5, **kw):
         ax.text(x, y, text, fontproperties=mono(weight, size), ha=ha, va="center", color=color, zorder=z, **kw)
 
-    # paper with a faint grid, rounded so it sits on the poster's grey box like a card
-    paper = FancyBboxPatch((0, 0), W, H, boxstyle="round,pad=0,rounding_size=1.6", fc=PI["paper"], ec="none", zorder=0)
-    ax.add_patch(paper)
-    for g in range(2, int(W), 2):
-        ax.plot([g, g], [0, H], color=PI["grid"], lw=0.6, zorder=0.1, clip_path=paper)
-    for g in range(2, int(H), 2):
-        ax.plot([0, W], [g, g], color=PI["grid"], lw=0.6, zorder=0.1, clip_path=paper)
-
-    # the model: one gold box, two parts
-    box(2.5, 3.2, 61, 43.6, PI["gold"], PI["ink"], lw=1.3, r=0.6, shadow=True)
+    # the model: one box, two parts (the action expert in gold, as in Pi's own figure)
+    box(2.5, 3.2, 61, 43.6, PI["box"], PI["ink"], lw=1.3, r=0.6, shadow=True)
     ax.text(5, 39.6, "π0.5", fontproperties=font_manager.FontProperties(fname=str(FONT_DIR / "InterDisplay-Bold.otf"),
             size=27), ha="left", va="center", color=PI["ink"], zorder=5)
     say(5, 36.4, "one model,\ntwo parts", 11.5, ha="left", linespacing=1.15)
-    box(22, 35.0, 58.2, 41.8, PI["blue"], PI["blue_edge"], r=0.5)
+    box(22, 35.0, 58.2, 41.8, PI["gold"], PI["gold_edge"], r=0.5)
     say(40.1, 39.6, "ACTION EXPERT", 13.5, "Bold")
     say(40.1, 36.9, "writes the moves, refining 10 times", 11)
     box(5, 27.4, 58.2, 33.4, PI["sage"], PI["sage_edge"], r=0.5)
@@ -305,15 +366,15 @@ def how_it_works(path, width_in=9.4, height_in=4.6):
     say(44.2, 6.4, "INSTRUCTION", 11, "Bold")
 
     # what comes back: ten moves, the arm makes five, then the model looks again
-    box(65, 13.2, 91.5, 43.6, PI["gold_soft"], PI["ink"], lw=1.3, r=0.6, shadow=True)
+    box(65, 13.2, 91.5, 43.6, PI["white"], PI["ink"], lw=1.3, r=0.6, shadow=True)
     say(78.25, 40.6, "10 PLANNED MOVES", 13.5, "Bold")
     for row, (y, fc, ec, ls, note) in enumerate(((33.6, PI["gold"], PI["ink"], "-", "the arm makes these 5"),
-                                                 (25.0, "#fff8e1", "#c9a533", (0, (2.5, 1.8)), "the other 5 are dropped"))):
+                                                 (25.0, PI["paper"], PI["ink2"], (0, (2.5, 1.8)), "the other 5 are dropped"))):
         for i in range(5):
             x = 67.0 + i * 4.75
             ax.add_patch(FancyBboxPatch((x, y), 3.9, 4.4, boxstyle="round,pad=0,rounding_size=0.45", fc=fc, ec=ec,
                                         lw=1.1, ls=ls, zorder=3))
-            say(x + 1.95, y + 2.2, str(row * 5 + i + 1), 12, "Bold", color=PI["ink"] if row == 0 else "#8a7a3a")
+            say(x + 1.95, y + 2.2, str(row * 5 + i + 1), 12, "Bold", color=PI["ink"] if row == 0 else PI["ink2"])
         say(78.25, y - 1.7, note, 11.5)
     say(78.25, 17.4, "each move is 7 numbers:\nshift the hand, turn it,\nopen or close the gripper", 10.5,
         linespacing=1.25)
@@ -344,47 +405,138 @@ def tile(img):
     return img.convert("RGB").resize((img.width * SCALE, img.height * SCALE), Image.LANCZOS)
 
 
+MARKS = OUT / "scene-marks"  # measured in the simulator by poster/scene_marks.py
+
+
+def ring(canvas, box, pad=2, stretch=1.06):
+    """A gold ring with an ink edge around a measured box (224-px coordinates, drawn at SCALE)."""
+    l, t, r, b = box
+    cx, cy = (l + r) / 2, (t + b) / 2
+    rx, ry = (r - l) / 2 * stretch + pad, (b - t) / 2 * stretch + pad
+    e = [SCALE * v for v in (cx - rx, cy - ry, cx + rx, cy + ry)]
+    d = ImageDraw.Draw(canvas)
+    d.ellipse(e, outline=INK, width=11)
+    d.ellipse([e[0] + 2.5, e[1] + 2.5, e[2] - 2.5, e[3] - 2.5], outline=PI["gold"], width=6)
+    return e
+
+
+def dashed(canvas, pts, colour, width, dash=7, gap=5):
+    """A dashed closed line through points already at SCALE."""
+    d = ImageDraw.Draw(canvas)
+    seg = list(zip(pts, pts[1:] + pts[:1]))
+    on, left = True, dash
+    for (x0, y0), (x1, y1) in seg:
+        length = math.hypot(x1 - x0, y1 - y0)
+        pos = 0.0
+        while pos < length:
+            step = min(left, length - pos)
+            if on:
+                f0, f1 = pos / length, (pos + step) / length
+                d.line([(x0 + (x1 - x0) * f0, y0 + (y1 - y0) * f0), (x0 + (x1 - x0) * f1, y0 + (y1 - y0) * f1)],
+                       fill=colour, width=width)
+            pos += step
+            left -= step
+            if left <= 0:
+                on = not on
+                left = dash if on else gap
+
+
 def two_kitchens(path):
-    """LIBERO-Goal's one starting table next to four of LIBERO-Spatial's own tables (table camera, first frame of
+    """LIBERO-Goal's one starting table, with gold rings on the seven things its ten jobs use (positions measured in
+    the simulator, poster/scene_marks.py), next to four of LIBERO-Spatial's own tables (table camera, first frame of
     the normal run)."""
-    goal = tile(video_frame("repro/goal", "original_t0_trial00_success.mp4", 0).crop((0, 0, 224, 224)))
-    spatial = [tile(video_frame("repro/spatial", f"original_t{t}_trial00_success.mp4", 0).crop((0, 0, 224, 224))
-                    .resize((112, 112), Image.LANCZOS)) for t in (0, 3, 5, 6)]
-    gap, head = 36, 120
-    size, small = goal.width, spatial[0].width
-    canvas = Image.new("RGB", (size + gap + 2 * small + gap // 2, head + size + 20), BOX_GREY)
-    draw = ImageDraw.Draw(canvas)
-    canvas.paste(goal, (0, head))
-    x0 = size + gap
+    marks = json.load((MARKS / "marks.json").open())["goal"]
+    goal = tile(Image.open(MARKS / marks["image"]))
+    small_gap = 26
+    small = (224 * SCALE - small_gap) // 2  # the four small tables together are as tall as the big one
+    spatial = [video_frame("repro/spatial", f"original_t{t}_trial00_success.mp4", 0).crop((0, 0, 224, 224))
+               .resize((small, small), Image.LANCZOS) for t in (0, 3, 5, 6)]
+    obj = marks["objects"]
+    rings = {"stove": "flat_stove_1", "wine": "wine_bottle_1", "bowl": "akita_black_bowl_1", "cheese": "cream_cheese_1",
+             "plate": "plate_1"}
+    for name, key in rings.items():
+        ring(goal, obj[key]["box"])
+    # label chips: placed beside each ring by hand for legibility; the rings themselves are measured
+    for text, (x, y), anchor in (("stove", (60.6, 60), "mb"), ("wine", (124.5, 74), "mb"), ("bowl", (131, 131), "lm"),
+                                 ("cheese", (74.5, 155), "mt"), ("plate", (116.4, 178), "mt"),
+                                 ("cabinet", (190, 170), "mm"), ("rack", (182, 46), "mm")):
+        chip(goal, (int(x * SCALE), int(y * SCALE)), text, PI["gold_soft"], size=34, anchor=anchor)
+    pad, gap, head = 44, 64, 150
+    size = goal.width
+    W = pad + size + gap + 2 * small + small_gap + pad
+    H = pad + head + size + 92 + pad
+    card = paper_card((W, H))
+    x0, y0 = pad, pad + head
+    framed(card, goal, (x0, y0))
+    xs = x0 + size + gap
     for i, t in enumerate(spatial):
-        canvas.paste(t, (x0 + (i % 2) * (small + gap // 2), head + (i // 2) * (small + gap // 2)))
-    draw.text((0, 8), "LIBERO-Goal", font=font("Bold", 46), fill=INK)
-    draw.text((0, 62), "ten jobs, one starting table", font=font("Regular", 38), fill=INK)
-    draw.text((x0, 8), "LIBERO-Spatial", font=font("Bold", 46), fill=INK)
-    draw.text((x0, 62), "most jobs have their own table", font=font("Regular", 38), fill=INK)
-    canvas.save(path)
+        framed(card, t, (xs + (i % 2) * (small + small_gap), y0 + (i // 2) * (small + small_gap)))
+    d = ImageDraw.Draw(card)
+    chip(card, (x0, pad), "LIBERO-GOAL", SUITE_CHIP["Goal"], size=44)
+    d.text((x0, pad + 88), "ten jobs, one starting table", font=mono_font("Regular", 36), fill=INK)
+    chip(card, (xs, pad), "LIBERO-SPATIAL", SUITE_CHIP["Spatial"], size=44)
+    d.text((xs, pad + 88), "most jobs have their own table", font=mono_font("Regular", 36), fill=INK)
+    d.text((x0, y0 + size + 30), "rings: what the ten jobs use", font=mono_font("Regular", 34), fill=MUTED)
+    d.text((xs, y0 + size + 30), "four of its jobs, four tables", font=mono_font("Regular", 34), fill=MUTED)
+    card.save(path)
 
 
 def changes_strip(path):
+    """The table picture the model receives, as trained and under three of our changes (LIBERO-Spatial task 7,
+    starting state 0, after the wait steps). The plate's old and new spots are measured in the simulator."""
     stills = RUNS / "scene-check" / "stills"
-    sheet = Image.open(RUNS / "scene-check" / "sheet_exp5_plate_annotated.png")
+    marks = json.load((MARKS / "marks.json").open())["plate"]
+    plate = tile(Image.open(MARKS / marks["image"]))
+    old = [(SCALE * c, SCALE * r) for c, r in marks["rings"]["old"]]
+    new = [(SCALE * c, SCALE * r) for c, r in marks["rings"]["new"]]
+    d = ImageDraw.Draw(plate)
+    d.line(old + old[:1], fill=PI["paper"], width=12)  # light halo so the dashes read on wood and on shadow
+    dashed(plate, old, INK, 6)
+    d.line(new + new[:1], fill=INK, width=11)
+    d.line(new + new[:1], fill=PI["gold"], width=6)
     picks = [
-        (Image.open(stills / "t7_unchanged_table.png"), "As trained"),
-        (Image.open(stills / "t7_cam_s4_table.png"), "Camera moved 40°"),
-        (Image.open(stills / "t7_cam_s5_table.png"), "Camera moved 75°"),
-        (sheet.crop((696, 74, 920, 298)), "Plate moved 35 cm"),  # red = old place, green = new place
+        (tile(Image.open(stills / "t7_unchanged_table.png")), "AS TRAINED", PI["box"]),
+        (tile(Image.open(stills / "t7_cam_s4_table.png")), "TABLE CAMERA 40°", PI["gold_soft"]),
+        (tile(Image.open(stills / "t7_cam_s5_table.png")), "TABLE CAMERA 75°", PI["gold_soft"]),
+        (plate, "PLATE MOVED 35 CM", PI["gold_soft"]),
     ]
-    gap, label_h = 24, 78
-    tiles = [tile(img) for img, _ in picks]
-    strip = Image.new("RGB", (sum(t.width for t in tiles) + gap * (len(tiles) - 1), tiles[0].height + label_h),
-                      BOX_GREY)
-    draw = ImageDraw.Draw(strip)
-    x = 0
-    for t, (_, text) in zip(tiles, picks):
-        strip.paste(t, (x, 0))
-        draw.text((x + 4, t.height + 14), text, font=font("Medium", 46), fill=INK)
-        x += t.width + gap
-    strip.save(path)
+    pad, gap = 40, 40
+    w = picks[0][0].width
+    card = paper_card((2 * pad + 4 * w + 3 * gap, 2 * pad + w + 10))
+    for i, (t, text, fill) in enumerate(picks):
+        x = pad + i * (w + gap)
+        framed(card, t, (x, pad))
+        chip(card, (x + 18, pad + 18), text, fill, size=50)
+    card.save(path)
+
+
+def three_robots(path, width_in=9.4, height_in=1.95):
+    """The problem statement as a picture: three robots that score the same on the test and fail in different
+    places. Not data; the three are the possibilities the experiments tell apart."""
+    fig = plt.figure(figsize=(width_in, height_in))
+    ax = mpl_card(fig, width_in, height_in, grid=True)
+    ax.text(3, 16.6, "THREE ROBOTS, ONE SCORE", fontproperties=mono("Bold", 12.5), va="center", color=INK)
+    cards = (("GOES BY THE WORDS", PI["salmon"], "fails when it\ncan't read\nthe request"),
+             ("GOES BY ITS EYES", PI["blue"], "fails when one\ntable fits\nmany jobs"),
+             ("GOES BY HABIT", PI["sage"], "fails when\nanything is\nmoved"))
+    for i, (head, colour, fails) in enumerate(cards):
+        x0, x1, y0, y1 = 3 + i * 30, 31 + i * 30, 1.8, 14.0
+        ax.add_patch(FancyBboxPatch((x0 + 0.5, y0 - 0.5), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=0.6",
+                                    fc=INK, ec="none", zorder=1))
+        ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle="round,pad=0,rounding_size=0.6",
+                                    fc=PI["white"], ec=INK, lw=1.2, zorder=2))
+        ax.add_patch(FancyBboxPatch((x0 + 0.5, y1 - 3.6), x1 - x0 - 1.0, 3.1, boxstyle="round,pad=0,rounding_size=0.4",
+                                    fc=colour, ec="none", zorder=3))
+        ax.text((x0 + x1) / 2, y1 - 2.05, head, fontproperties=mono("Bold", 11.5), ha="center", va="center",
+                color=INK, zorder=4)
+        ax.text(x0 + 1.6, 7.9, "98%", fontproperties=font_manager.FontProperties(
+            fname=str(FONT_DIR / "InterDisplay-Bold.otf"), size=25), ha="left", va="center", color=INK, zorder=4)
+        ax.text(x0 + 1.7, 3.9, "on the test", fontproperties=mono("Regular", 10), ha="left", va="center", color=MUTED,
+                zorder=4)
+        ax.text(x0 + 13.2, 6.3, fails, fontproperties=mono("Regular", 10.5), ha="left", va="center", color=INK,
+                linespacing=1.25, zorder=4)
+    fig.savefig(path, dpi=300, transparent=True)
+    plt.close(fig)
 
 
 def main():
@@ -396,6 +548,7 @@ def main():
     how_it_works(OUT / "how-it-works.png")
     two_kitchens(OUT / "two-kitchens.png")
     changes_strip(OUT / "what-we-changed.png")
+    three_robots(OUT / "three-robots.png")
     shutil.copy(ROOT / "docs/assets/img/progress/stage1-what-it-sees.jpg", OUT / "what-it-sees.jpg")
     tile(Image.open(ROOT / "docs/assets/img/progress/stage1-blank-cookie.jpg")).save(OUT / "moment-no-sentence.png")
     # "put the bwol on the stove": stove on at step 88, the bowl never moves (stage1/results/exp2.md, Clips)

@@ -63,12 +63,16 @@ Already on the poster:
 ## Background (shapes 4 and 3, picture in shape 6)
 
 > A new kind of robot AI looks at camera pictures, reads an instruction and sends back the robot's next movements, all
-> in one model. It's called a vision-language-action model, or VLA. We tested π0.5, an open VLA from Physical
-> Intelligence, in the version they trained on LIBERO, a simulated kitchen with one robot arm.
+> in one model. It's called a vision-language-action model, or VLA. Physical Intelligence built π0.5 to work in homes
+> it has never seen. We tested the version they trained on LIBERO, a simulated kitchen with one robot arm.
+
+(The homes: the π0.5 paper's goal of a robot that cleans a kitchen or bedroom in a home it has never seen, as chapter 2
+of `docs/learn/` reports it.)
 
 Picture: `assets/how-it-works.png` (made by us, 9.4 × 4.6 in), in the picture slot under the text. It's drawn in
-Physical Intelligence's own diagram colours (gold model, sage and blue parts, salmon words, black hard shadows, a faint
-grid), sampled from their π0.5 figures on 2026-12-09. It shows one real model call from our runs (LIBERO-Spatial task 0,
+Physical Intelligence's own diagram colours (see "One look for every picture" below): a beige model box, the
+vision-language part in sage, the action expert in gold as in Pi's own figure, blue picture pieces and salmon word
+pieces, black hard shadows and a faint grid. It shows one real model call from our runs (LIBERO-Spatial task 0,
 call 7, `stage1/runs/recorded-call-spatial0/`): the two pictures exactly as the model got them and that run's
 instruction, cut into pieces that the vision-language model reads together; the action expert writing the moves in 10
 refinement steps; the 10 planned moves, of which the arm makes 5; and the loop back to new pictures. The parts and
@@ -86,6 +90,12 @@ steps) and its LIBERO client (`replan_steps=5`). Caption:
 > their own way and furniture gets moved, they would behave very differently. So we asked what π0.5 really relies on:
 > the words, its eyes or habit.
 
+Picture: `assets/three-robots.png` (made by us, 9.4 × 1.95 in), under the text, filling the column's last gap. It draws
+the paragraph's three robots as three cards, each "98% on the test", each failing somewhere else: the one that goes by
+the words "fails when it can't read the request", the one that goes by its eyes "fails when one table fits many jobs",
+the one that goes by habit "fails when anything is moved". The cards' colours are the diagram's: salmon for the words,
+blue for the pictures, sage for habit. It shows possibilities, not data.
+
 ## Approaches, upper box (shapes 15 and 7)
 
 > We tested it the way you test any cause: change one thing, keep everything else the same, and count.
@@ -96,18 +106,26 @@ steps) and its LIBERO client (`replan_steps=5`). Caption:
 > number here was recounted from the raw records, and a reviewer whose only job was to find weak points checked our
 > conclusions before we printed them.
 
-Picture: `assets/two-kitchens.png` (made by us from the first frame of our normal runs), with this text beside or
-under it:
+Picture: `assets/two-kitchens.png`, with this text under it. On the left, LIBERO-Goal's one starting table (task 0,
+starting state 0, rendered by `poster/scene_marks.py` with the runner's own steps, so it is the picture the model gets
+at the start), with gold rings on the five movable things the ten jobs use and chips on them and on the cabinet and
+the rack. The rings come from the simulator: the box around each object's geometry, projected into the picture
+(`assets/scene-marks/marks.json`); only the chips' places were chosen by eye. On the right, four LIBERO-Spatial tables
+(tasks 0, 3, 5 and 6, first frame of the normal run). LIBERO-Spatial has nine starting tables for its ten jobs, so the
+note under them says "four of its jobs, four tables".
 
 > The two test sets play different roles. In LIBERO-Goal ten jobs start from one table, so only the words say which
 > job you want. In LIBERO-Spatial most jobs start from their own table, so the picture alone can give the job away.
 
 ## Approaches, lower box (shape 10): what the changes looked like
 
-Picture 1: `assets/what-we-changed.png` (labels are part of the picture), full width. Caption, shortened to one line
-to fit:
+Picture 1: `assets/what-we-changed.png` (labels are part of the picture), full width. The first three frames are the
+scene-check stills of LIBERO-Spatial task 7; the plate frame is rendered again by `poster/scene_marks.py` so the
+picture and its rings come from one run. Its rings are measured in the simulator, as in `stage1/scene_check.py`: the
+plate's old spot (the radius `check()` uses) dashed in ink, its new spot in gold. Red and green were dropped because
+colour-blind readers can't tell them apart. Caption, one line:
 
-> The red ring marks where the plate used to be, and the green ring where it is now.
+> The dashed ring marks where the plate used to be, and the gold ring where it is now.
 
 Pictures 2 and 3 didn't fit on the poster in draft 2. They'd go side by side under it, each with its caption:
 
@@ -131,11 +149,12 @@ A spare, if there's room: `assets/moment-no-sentence.png` (our 2026-11-11 run):
 > The robot handled everyday rewording, a bumped camera and less thinking time. One misspelt word, a request in
 > Chinese or a covered hand camera threw it off.
 
-Picture: `assets/results-chart.png` (white panel, 9.4 × 7.6 in), full width of the box. Under it, in small type:
+Picture: `assets/results-chart.png` (on the paper card, rendered 8.75 × 7.1 in, placed 600 pt wide to leave the
+conclusions room). Under it, in small type:
 
 > Each bar is one change, and the black tick marks the normal run. A short blue bar means the robot needs what we
-> changed. That's expected when a person would be stuck too, and a weakness when a person would cope. Orange means it
-> did some other job instead, and bold changes pass the test we planned before the runs.
+> changed, expected when a person would be stuck too and a weakness when a person would cope. Red means it did another
+> job. Bold changes pass our planned test.
 
 A longer version, if we find room: with no sentence on the one-table kitchen nobody could know which of ten jobs you
 want, so a short bar there is expected; one misspelt word wouldn't stop a person, so a short bar there is a weakness;
@@ -143,40 +162,42 @@ orange is the robot doing some other job instead, such as switching on the stove
 
 ## Conclusions (shapes 13 and 11)
 
-Rewritten on 2026-12-09 to answer the poster's question outright (Shiran: "make the conclusion much more assertive …
-come up with actual conclusion that's decisive and answers the original question"). Every sentence is a measured result
-from the chart, so none needs a hedge. The untested readings that used to sit here ("its hand camera seems to guide the
-grasp", "it seems to expect things where they sat") are gone from the poster; they're the tests in "Next". Two claims
-stay off because the review rejected them: that the words only choose from a menu of learned jobs (every sentence we
-sent named a learned job, so we couldn't test it) and that it goes mostly by its hand camera (a black picture is out of
-its training). See `stage1/review/2026-12-09-red-team.md`, C2 and C3.
+Rewritten twice on 2026-12-09. Shiran first asked for decisive conclusions that answer the question, then: "that
+conclusion is not like results. It's not just stating facts. A conclusion is that you actually need to conclude
+something … draw useful, real answers." So the box now opens with the answer and then says what the results mean, each
+point resting on numbers from the chart. What stays off, and why: that the words only choose from a menu of practised
+jobs (every sentence we sent named one, so we never tested a new job) and that it goes mostly by its hand camera (a
+black picture is out of its training); see `stage1/review/2026-12-09-red-team.md`, C2 and C3. Also off, for room: one
+refinement step instead of ten still finished 50 of 50, so on these jobs the action expert could do a tenth of the
+work (it's in the chart).
 
 The answer, in bold:
 
-> The answer is all three, and each does a different part of the job.
+> π0.5 needs both its eyes and the words, and when the words fail it falls back on habit instead of stopping.
 
-Three paragraphs, each opening with its point in bold:
+What it means, three paragraphs, each opening with its point in bold (set at 19 pt to fit):
 
-> **The words pick the job.** On the shared table it did whichever job the sentence named (96 of 100), and with no
-> sentence it finished only 9 of 100. Where most jobs have their own table, the table does much of that work, and it
-> finished 66 of 100 without a sentence. The wording has to stay close to its training. Everyday rewording worked, but
-> one misspelt word dropped it to 74 of 100 and Chinese to 6 of 50.
+> **A high score doesn't prove a robot listens.** Where most jobs have their own table, it finished 66 of 100 runs
+> with no instruction, so two thirds of its score there needs no words. Only a table shared by many jobs, where it
+> finished 9 of 100 without words, shows whether it listens.
 >
-> **Its eyes aim the arm.** It failed every run with the hand camera blacked out (0 of 50) and half with the table
-> camera blacked out (25 of 50), yet it found the plate after we moved it 7 cm (42 of 45).
+> **Its mistakes look like work.** One misspelt word cut it to 74 of 100 and Chinese to 6 of 50. When the words
+> failed, it did another job it knew. Asked to put the "bwol" on the stove, it switched the stove on in 9 of 10 runs. A
+> robot in a home would need a way to notice it hasn't understood.
 >
-> **When the words are missing, habit takes over.** With no sentence on the shared table, it did some other job it
-> had learned in 79 of 100 runs.
+> **It looks, but only so far.** It isn't replaying a memorised motion, because it still found the plate moved 7 cm
+> (42 of 45). It fell to 28 of 50 with the camera swung 75° and 0 of 50 with the hand camera blacked out.
+
+Where the numbers come from: 66/100 against 493/500 (Spatial, no sentence; 66 is two thirds of 98.6); 9/100 (Goal,
+no sentence); 74/100 and 6/50 (Goal typo and Chinese); the stove switched on in 9 of 10 "bwol" episodes
+(`stage1/results/exp2.md`, typo table); 42/45, 28/50 and 0/50 (Spatial plate and camera runs). All are in
+`assets/numbers.md` except the stove count. Cut for room in the last fit: "which a person would read past", everyday
+rewording 98/100 and the table camera swung 40° (48/50), all still in the chart.
 
 Limits, in smaller type:
 
 > One fine-tuned model, in simulation, with 5 or 10 runs per job. A black picture isn't the same as a missing camera,
 > and the plate moved 35 cm also ended up right by the robot's base.
-
-To fit the box, two things left the conclusions: the table camera swung 40° (48 of 50; the Results lead covers it as "a
-bumped camera") and the limits' sentence that the camera, plate and thinking-time tests ran on LIBERO-Spatial only (the
-chart tags every row Goal or Spatial). The table camera blacked out (25 of 50) came in, because "eyes" means both
-cameras, not only the hand camera (review C3).
 
 ## Next (not on the poster in draft 2; open, see "Still open" 2)
 
@@ -192,6 +213,16 @@ cameras, not only the hand camera (review C3).
 > Fang et al. (2026). When Vision Overrides Language (LIBERO-CF). arXiv 2602.17659.
 > Zhou et al. (2025). LIBERO-PRO. arXiv 2510.03827.
 > Fei et al. (2025). LIBERO-Plus. arXiv 2510.13626.
+
+## One look for every picture
+
+Every picture uses Physical Intelligence's diagram palette, sampled from their π0.5 figures on 2026-12-09: warm paper
+(#f5f4ef) cards with rounded corners, ink (#191919) borders with a small hard shadow on photos, labels in TX-02 (the
+poster's heading font), and gold (#fbd45b) only for the thing to look at. Colours keep one meaning across pictures:
+salmon is the words, blue the cameras' pictures, sage the vision-language part and habit, gold the moves and the rings.
+The chart's outcome colours are Pi's blue and salmon deepened until the dataviz validator passed every check on the
+paper colour: did the job asked #3f7fb0, did a different job #cc6449, did no job #d6d0c0. The Goal and Spatial chips
+(sage and soft gold) are the same in the chart and the two-kitchens picture.
 
 ## The numbers behind the poster
 
