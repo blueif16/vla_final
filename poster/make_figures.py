@@ -164,7 +164,7 @@ def write_table(rows, base, path):
 
 # --- the results chart ---------------------------------------------------------------------------------------------
 
-def results_chart(rows, path, width_in=9.4, height_in=7.6):
+def results_chart(rows, path, width_in=8.75, height_in=7.1):
     fig = plt.figure(figsize=(width_in, height_in), facecolor="white")
     ax = fig.add_axes([0.405, 0.05, 0.40, 0.85], facecolor="white")
     y, ticks, labels = 0.0, [], []
@@ -192,7 +192,7 @@ def results_chart(rows, path, width_in=9.4, height_in=7.6):
                 fontweight="bold" if r["clear"] else "regular")
         ticks.append(y)
         labels.append(r["label"])
-        ax.text(-0.015, y - 0.02, r["suite"], transform=ax.get_yaxis_transform(), fontsize=11.5, color=MUTED,
+        ax.text(-0.015, y - 0.02, r["suite"], transform=ax.get_yaxis_transform(), fontsize=12.5, color=MUTED,
                 va="center", ha="right", clip_on=False)
     ax.set_yticks(ticks, labels)
     ax.tick_params(axis="y", length=0, pad=58, labelsize=14.5)
