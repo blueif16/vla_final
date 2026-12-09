@@ -52,3 +52,4 @@ ends with questions to check yourself and lists its sources.
 | `docs/learn/` | the learning chapters as markdown and web pages, the glossary and our status ([chapter 6](docs/learn/06-where-we-stand.md)) |
 | `docs/assets/` | the website's styles, scripts, shared glossary of terms and images |
 | `library/` | every clip time, image licence and checked number we've found, so later chapters reuse them |
+| `poster/` | where our class poster lives and what's on it |
