@@ -23,14 +23,32 @@ The template is called "New Khoury Slide Design". It has one slide, 36 × 24 inc
 
 ## What's on it now
 
-Checked on 2026-12-09.
+Checked on 2026-12-09, after draft 2 of [`content.md`](content.md) was put on the poster and saved. A copy of the
+file from just before that is `Research Poster Template_36x24-3.before-draft2.pptx`, next to it in Downloads.
 
-- The author line reads "Jingyi Fu and Shiran Wang · Group 19 · CS 6180, Khoury College". Shiran gave the names and the
-  group and agreed to the course and school. The template also asked for an adviser's name, and we haven't added one.
-- The template spelled a heading "APPROCHES (or Methods)", and we corrected it to "APPROACHES (or Methods)".
-- The title is still the template's placeholder, and every content box is empty.
+- Every box holds draft 2's text, which is still a draft (see "Still open" in `content.md`). The title is option 1,
+  "Words, eyes or habit? What a robot AI really relies on, tested in 2,412 kitchen runs", standing in until Shiran
+  and Jingyi pick one.
+- The headings now read BACKGROUND, PROBLEM STATEMENT, APPROACHES, RESULTS and CONCLUSIONS, without the template's
+  "(or ...)" hints. The References heading is gone: the references sit in one line of 13 pt grey text along the
+  bottom margin, under the three columns, because the right column had no room for them.
+- Pictures: `how-it-works.png` in the Background column (replacing the template's picture slot), `two-kitchens.png`
+  and `what-we-changed.png` in Approaches, and `results-chart.png` (rendered at its printed width, 8.75 in) in
+  Results. The two "moment" frames from `content.md` aren't on the poster, for lack of room.
+- PowerPoint reads the pictures from `C:\Users\ran\Downloads\poster-assets\`, copies of `poster/assets/`. After
+  `make_figures.py` rebuilds a picture, copy it there and replace it on the slide (delete it, add the new file at the
+  same left, top and width, and give it the old name).
+- Text sizes: body 24 pt (the template's was 27), the two-test-sets text 22 pt, conclusions 20 pt with the limits
+  line at 15 pt in grey, captions 16 to 17 pt, the chart's reading key 15 pt. The template's bullets are turned off in
+  every body box.
+- The author line reads "Jingyi Fu and Shiran Wang · Group 19 · CS 6180, Khoury College". The template also asked for
+  an adviser's name, and we haven't added one.
 - The fonts are the ones Shiran chose on 2026-12-09 (see "Fonts" below): Inter Display Bold for the title, Inter
-  SemiBold for the author line, Berkeley Mono Bold for the section headings, and Inter for body text.
+  SemiBold for the author line, Berkeley Mono Bold for the section headings, and Inter for everything else.
+
+`ppt_check_layout` reports no errors. Its five warnings are expected: the title, the author line and the references
+start a little left of the columns, as the template places them; the heading row's gaps are uneven, as in the
+template; and the chart's middle sits 2.7 pt off the diagram's in the other column.
 
 ## How an agent edits it
 
@@ -79,27 +97,25 @@ empty placeholder.
 
 ### The shapes on the slide
 
-Several shapes share a name: three are called "Content Placeholder 11" and three "Content Placeholder 20". Use the
-index that `ppt_list_shapes` returns for those. The indices below were read on 2026-12-09, and they shift whenever a
-shape is added or deleted, so list the shapes again after any such change.
+Every shape now has a name of its own, so use names, not indices: indices shift whenever a shape is added or deleted.
+Read on 2026-12-09.
 
-| Index | Name | What it is |
-|---|---|---|
-| 1 | Title 8 | the title, Inter Display bold, 86 pt |
-| 2 | Content Placeholder 9 | the author line, Inter SemiBold, 43.2 pt |
-| 3 | Content Placeholder 1 | Background body text, Inter 27 pt (from the theme) |
-| 4 | Content Placeholder 11 | heading "BACKGROUND (or Introduction)", TX-02 bold, 37.8 pt |
-| 5 | Content Placeholder 2 | Problem statement body text |
-| 6 | Picture Placeholder 4 | a picture slot in the Background column |
-| 7 | Content Placeholder 7 | Approaches body text, upper box |
-| 8 | Content Placeholder 24 | Results body text |
-| 9 | Content Placeholder 20 | heading "RESULTS (or Evaluations)" |
-| 10 | Content Placeholder 25 | Approaches body text, lower box |
-| 11 | Content Placeholder 26 | Conclusions body text |
-| 12 | Content Placeholder 20 | heading "References" (a text box, with no body box under it) |
-| 13 | Content Placeholder 20 | heading "Conclusions" (a text box) |
-| 14 | Content Placeholder 11 | heading "PROBLEM STATEMENT" (a text box) |
-| 15 | Content Placeholder 11 | heading "APPROACHES (or Methods)" (a text box) |
+| Name | What it is |
+|---|---|
+| Title 8 | the title, Inter Display bold, 86 pt |
+| Content Placeholder 9 | the author line, Inter SemiBold, 43.2 pt |
+| H Background, H Problem, H Approaches, H Results, H Conclusions | the section headings, TX-02 bold, 37.8 pt |
+| Content Placeholder 1 | Background text |
+| Fig how it works, Cap how it works | the diagram of the model and its caption |
+| Content Placeholder 2 | Problem statement text |
+| Content Placeholder 7 | Approaches text, upper (the bold lead and how we tested) |
+| Fig two kitchens | the LIBERO-Goal and LIBERO-Spatial starting tables |
+| Content Placeholder 25 | the text on the two test sets |
+| Fig what we changed, Cap what we changed | the strip of the table camera's view and its caption |
+| Content Placeholder 24 | the Results lead sentence |
+| Fig results chart, Key results chart | the results chart and its reading key |
+| Content Placeholder 26 | Conclusions text, with the limits line as its last paragraph |
+| References | the references line along the bottom margin |
 
 ## Fonts
 

@@ -4,7 +4,8 @@ This file holds everything that goes on our CS 6180 poster. We change things her
 PowerPoint file afterwards, so this file is the truth and the PowerPoint is a copy of it. How to edit the PowerPoint is
 in [`README.md`](README.md).
 
-Draft 2, 2026-12-09, written by Claude for Shiran and Jingyi. Nothing here is decided until both of you agree, and the
+Draft 2, 2026-12-09, written by Claude for Shiran and Jingyi, and on the poster since the same day (title option 1
+standing in). Nothing here is decided until both of you agree, and the
 open choices come first. The pictures and the table of numbers are made by [`make_figures.py`](make_figures.py) from
 our own episode records, stills and videos, into [`assets/`](assets/). Run it again after any change:
 
@@ -98,12 +99,12 @@ under it:
 
 ## Approaches, lower box (shape 10): what the changes looked like
 
-Picture 1: `assets/what-we-changed.png` (labels are part of the picture), full width. Caption:
+Picture 1: `assets/what-we-changed.png` (labels are part of the picture), full width. Caption, shortened to one line
+to fit:
 
-> The table camera's view of one job as trained, with the camera moved, and with the plate moved. The red ring marks
-> where the plate used to be and the green ring where it is now.
+> The red ring marks where the plate used to be, and the green ring where it is now.
 
-Pictures 2 and 3, side by side under it, each with its caption:
+Pictures 2 and 3 didn't fit on the poster in draft 2. They'd go side by side under it, each with its caption:
 
 `assets/moment-typo-stove.png` (frame 150 of `goal-typo_t1_trial00_failure.mp4`; left half the table camera, right half
 the hand camera):
@@ -127,12 +128,13 @@ A spare, if there's room: `assets/moment-no-sentence.png` (our 2026-11-11 run):
 
 Picture: `assets/results-chart.png` (white panel, 9.4 × 7.6 in), full width of the box. Under it, in small type:
 
-> How to read it. Each bar is one change. Blue is the share of runs in which the robot did the job asked, and the black
-> tick marks the normal run. A short blue bar means the robot needs what we changed. That's a good sign when a person
-> would be stuck too: with no sentence on the one-table kitchen, nobody could know which of ten jobs you want. It's a
-> bad sign when a person would cope, as with one misspelt word. Orange means the robot didn't stop and did some other
-> job instead, such as switching on the stove. Bold numbers in the change column pass the test we planned before the
-> runs.
+> Each bar is one change, and the black tick marks the normal run. A short blue bar means the robot needs what we
+> changed. That's expected when a person would be stuck too, and a weakness when a person would cope. Orange means it
+> did some other job instead, and bold changes pass the test we planned before the runs.
+
+A longer version, if we find room: with no sentence on the one-table kitchen nobody could know which of ten jobs you
+want, so a short bar there is expected; one misspelt word wouldn't stop a person, so a short bar there is a weakness;
+orange is the robot doing some other job instead, such as switching on the stove.
 
 ## Conclusions (shapes 13 and 11)
 
@@ -153,13 +155,13 @@ Limits, in smaller type:
 > LIBERO-Spatial only. A black picture isn't the same as a missing camera, and at 35 cm the plate also ended up right in
 > front of the robot's base.
 
-## Next (bottom of the right column; open, see "Still open" 2)
+## Next (not on the poster in draft 2; open, see "Still open" 2)
 
 > Next we'll test our reading: leave the hand camera out instead of blacking it out, ask for new pairings of known
 > objects and places, and give a sentence that contradicts the table. Then we take the same questions to laundry
 > folding with two robot arms.
 
-## References (shape 12, plus a text box under it)
+## References (one line of 13 pt grey text along the bottom margin; the template's References heading was removed)
 
 > Physical Intelligence (2025). π0.5: a Vision-Language-Action Model with Open-World Generalization. arXiv 2504.16054.
 > openpi, github.com/Physical-Intelligence/openpi.
