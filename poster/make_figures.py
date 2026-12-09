@@ -15,10 +15,12 @@ import json
 import math
 import shutil
 import subprocess
+import textwrap
 from math import comb
 from pathlib import Path
 
 import matplotlib
+import matplotlib.path
 from matplotlib import font_manager
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from PIL import Image, ImageDraw, ImageFont
@@ -221,42 +223,107 @@ def results_chart(rows, path, width_in=8.75, height_in=7.1):
 
 # --- how the model works -------------------------------------------------------------------------------------------
 
+# Physical Intelligence's diagram palette, sampled from their pi0.5 figures (pi.website, 2026-12-09) and the
+# teaching-web skill's measured tokens: warm paper with a faint grid, gold for the model, sage and light green,
+# token blue, salmon for the words, black hard shadows.
+PI = dict(paper="#f5f4ef", grid="#e9e7df", box="#eeece4", gold="#fbd45b", gold_edge="#e6b61f", gold_soft="#ffebae",
+          sage="#87aa88", sage_edge="#6b886c", green="#9cbe70", green_dark="#577b37", blue="#80aeca",
+          blue_edge="#73a2bf", strip="#c8dedf", salmon="#df9f8f", salmon_edge="#aa5c48", ink="#191919")
+
+
+def mono(weight="Regular", size=12):
+    return font_manager.FontProperties(fname=str(FONT_DIR / f"TX-02-{weight}.ttf"), size=size)
+
+
 def how_it_works(path, width_in=9.4, height_in=4.6):
-    pic = Image.open(ROOT / "docs/assets/img/progress/stage1-what-it-sees.jpg").convert("RGB")
-    table_view, hand_view = pic.crop((0, 0, 448, 448)), pic.crop((456, 0, 904, 448))
-    fig = plt.figure(figsize=(width_in, height_in), facecolor=BOX_GREY)
+    """One real model call from our run (LIBERO-Spatial task 0, call 7): the two pictures exactly as the model got them,
+    the run's instruction, and what comes back. Parts and counts from openpi's pi05_libero config (PaliGemma Gemma-2B
+    with a Gemma-300M action expert, action_horizon=10, 10 sampling steps) and its LIBERO client (replan_steps=5)."""
+    call = RUNS / "recorded-call-spatial0"
+    prompt = json.load((call / "calls.json").open())["prompt"]
+    table_view, hand_view = (Image.open(call / f"call_07_{v}.png").convert("RGB") for v in ("table", "wrist"))
+    fig = plt.figure(figsize=(width_in, height_in))
+    fig.patch.set_alpha(0)
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 49)
+    W, H = width_in * 10, height_in * 10
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
     ax.axis("off")
-    for img, (x0, y0), text in ((table_view, (1.5, 26.5), "table camera"), (hand_view, (1.5, 8.0), "hand camera")):
-        ax.imshow(img, extent=(x0, x0 + 16.5, y0, y0 + 16.5), zorder=2)
-        ax.text(x0 + 18, y0 + 8.25, text, fontsize=14.5, va="center")
-    ax.add_patch(FancyBboxPatch((41.5, 34), 24, 10, boxstyle="round,pad=0.6,rounding_size=2.2", facecolor="white",
-                                edgecolor=INK, lw=1.2))
-    ax.text(53.5, 39, "\u201cput the black bowl\non the plate\u201d", fontsize=15, ha="center", va="center",
-            style="italic")
-    ax.text(53.5, 47.2, "the instruction", fontsize=13, ha="center", va="center", color=MUTED)
-    ax.add_patch(FancyBboxPatch((43, 11), 21, 15.5, boxstyle="round,pad=0.6,rounding_size=2.5", facecolor=ACCENT,
-                                edgecolor="none"))
-    ax.text(53.5, 21.5, "π0.5", fontsize=26, ha="center", va="center", color="white", fontweight="bold")
-    ax.text(53.5, 14.8, "looks, reads, then\nplans the next moves", fontsize=12.5, ha="center", va="center",
-            color="white")
-    arrow = dict(arrowstyle="-|>,head_width=0.45,head_length=0.9", color=INK, lw=1.8)
-    for start, end in (((34.5, 34.75), (42.4, 23)), ((34.5, 16.25), (42.4, 17.5)), ((53.5, 33.4), (53.5, 27.3))):
-        ax.add_patch(FancyArrowPatch(start, end, **arrow))
-    ax.add_patch(FancyArrowPatch((64.8, 18.5), (69.8, 18.5), **arrow))
-    for i in range(10):
-        ax.add_patch(FancyBboxPatch((71 + i * 2.8, 15.5), 2.05, 6, boxstyle="round,pad=0.1,rounding_size=0.5",
-                                    facecolor=INK if i < 5 else "white", edgecolor=INK, lw=1.2))
-    ax.text(71, 25, "10 planned moves", fontsize=14, va="center")
-    ax.text(71, 11.6, "the arm makes the first 5", fontsize=14, va="center")
-    ax.add_patch(FancyArrowPatch((84, 8.2), (10, 6.6), connectionstyle="arc3,rad=0.06",
-                                 arrowstyle="-|>,head_width=0.45,head_length=0.9", color=MUTED, lw=1.6,
-                                 linestyle=(0, (4, 3))))
-    ax.text(50, 1.2, "then both cameras take new pictures and the model looks again", fontsize=13, color=MUTED,
-            ha="center", va="bottom")
-    fig.savefig(path, dpi=300, facecolor=BOX_GREY)
+
+    def box(x0, y0, x1, y1, fc, ec="none", lw=1.0, r=0.8, shadow=False, ls="-", z=1):
+        if shadow:
+            ax.add_patch(FancyBboxPatch((x0 + 0.55, y0 - 0.55), x1 - x0, y1 - y0, boxstyle=f"round,pad=0,rounding_size={r}",
+                                        fc=PI["ink"], ec="none", zorder=z))
+        ax.add_patch(FancyBboxPatch((x0, y0), x1 - x0, y1 - y0, boxstyle=f"round,pad=0,rounding_size={r}", fc=fc, ec=ec,
+                                    lw=lw, ls=ls, zorder=z + 0.1))
+
+    def say(x, y, text, size=12, weight="Regular", ha="center", color=PI["ink"], z=5, **kw):
+        ax.text(x, y, text, fontproperties=mono(weight, size), ha=ha, va="center", color=color, zorder=z, **kw)
+
+    # paper with a faint grid, rounded so it sits on the poster's grey box like a card
+    paper = FancyBboxPatch((0, 0), W, H, boxstyle="round,pad=0,rounding_size=1.6", fc=PI["paper"], ec="none", zorder=0)
+    ax.add_patch(paper)
+    for g in range(2, int(W), 2):
+        ax.plot([g, g], [0, H], color=PI["grid"], lw=0.6, zorder=0.1, clip_path=paper)
+    for g in range(2, int(H), 2):
+        ax.plot([0, W], [g, g], color=PI["grid"], lw=0.6, zorder=0.1, clip_path=paper)
+
+    # the model: one gold box, two parts
+    box(2.5, 3.2, 61, 43.6, PI["gold"], PI["ink"], lw=1.3, r=0.6, shadow=True)
+    ax.text(5, 39.6, "π0.5", fontproperties=font_manager.FontProperties(fname=str(FONT_DIR / "InterDisplay-Bold.otf"),
+            size=27), ha="left", va="center", color=PI["ink"], zorder=5)
+    say(5, 36.4, "one model,\ntwo parts", 11.5, ha="left", linespacing=1.15)
+    box(22, 35.0, 58.2, 41.8, PI["blue"], PI["blue_edge"], r=0.5)
+    say(40.1, 39.6, "ACTION EXPERT", 13.5, "Bold")
+    say(40.1, 36.9, "writes the moves, refining 10 times", 11)
+    box(5, 27.4, 58.2, 33.4, PI["sage"], PI["sage_edge"], r=0.5)
+    say(31.6, 31.6, "VISION-LANGUAGE MODEL", 13.5, "Bold")
+    say(31.6, 29.0, "reads the two pictures and the words together", 11)
+    ax.add_patch(FancyArrowPatch((40.1, 33.3), (40.1, 35.1), arrowstyle="-|>", mutation_scale=16, color=PI["ink"],
+                                 lw=2.0, shrinkA=0, shrinkB=0, zorder=6))
+
+    # what goes in: pictures and words, cut into pieces the model reads in one row
+    box(5, 22.6, 58.2, 27.4, PI["strip"], "#b9cfd1", lw=0.8, r=0.4)
+    step = 2.62
+    for i in range(20):
+        x = 5.55 + i * step
+        if x + 2.0 > 57.8:
+            break
+        words = x > 29.4
+        ax.add_patch(FancyBboxPatch((x, 23.35), 2.0, 3.3, boxstyle="round,pad=0,rounding_size=0.35",
+                                    fc=PI["salmon"] if words else PI["blue"],
+                                    ec=PI["salmon_edge"] if words else PI["blue_edge"], lw=0.6, zorder=2))
+    for img, x0, label in ((table_view, 5, "TABLE CAMERA"), (hand_view, 17.2, "HAND CAMERA")):
+        ax.imshow(img.resize((672, 672), Image.LANCZOS), extent=(x0, x0 + 10.8, 8.6, 19.4), zorder=3)
+        ax.add_patch(Rectangle((x0, 8.6), 10.8, 10.8, fc="none", ec=PI["ink"], lw=1.0, zorder=4))
+        ax.add_patch(plt.Polygon([(x0 + 3.9, 19.5), (x0 + 6.9, 19.5), (x0 + 5.4, 22.5)], fc=PI["blue"], ec="none",
+                                 zorder=3))
+        say(x0 + 5.4, 6.4, label, 11, "Bold")
+    box(30.2, 8.6, 58.2, 19.4, PI["salmon"], PI["salmon_edge"], lw=1.0, r=0.6, ls=(0, (3, 2)))
+    ax.add_patch(plt.Polygon([(42.7, 19.5), (45.7, 19.5), (44.2, 22.5)], fc=PI["salmon"], ec="none", zorder=3))
+    say(44.2, 14.0, "\u201c" + textwrap.fill(prompt, 25) + "\u201d", 12, linespacing=1.3)
+    say(44.2, 6.4, "INSTRUCTION", 11, "Bold")
+
+    # what comes back: ten moves, the arm makes five, then the model looks again
+    box(65, 13.2, 91.5, 43.6, PI["gold_soft"], PI["ink"], lw=1.3, r=0.6, shadow=True)
+    say(78.25, 40.6, "10 PLANNED MOVES", 13.5, "Bold")
+    for row, (y, fc, ec, ls, note) in enumerate(((33.6, PI["gold"], PI["ink"], "-", "the arm makes these 5"),
+                                                 (25.0, "#fff8e1", "#c9a533", (0, (2.5, 1.8)), "the other 5 are dropped"))):
+        for i in range(5):
+            x = 67.0 + i * 4.75
+            ax.add_patch(FancyBboxPatch((x, y), 3.9, 4.4, boxstyle="round,pad=0,rounding_size=0.45", fc=fc, ec=ec,
+                                        lw=1.1, ls=ls, zorder=3))
+            say(x + 1.95, y + 2.2, str(row * 5 + i + 1), 12, "Bold", color=PI["ink"] if row == 0 else "#8a7a3a")
+        say(78.25, y - 1.7, note, 11.5)
+    say(78.25, 17.4, "each move is 7 numbers:\nshift the hand, turn it,\nopen or close the gripper", 10.5,
+        linespacing=1.25)
+    ax.add_patch(FancyArrowPatch((58.2, 38.4), (64.9, 38.4), arrowstyle="-|>", mutation_scale=22, color=PI["ink"],
+                                 lw=2.4, shrinkA=0, shrinkB=0, zorder=6))
+    loop = [(70.5, 12.6), (70.5, 1.5), (10.4, 1.5), (10.4, 3.1)]
+    ax.add_patch(FancyArrowPatch(path=matplotlib.path.Path(loop), arrowstyle="-|>", mutation_scale=20,
+                                 color=PI["green_dark"], lw=2.6, shrinkA=0, shrinkB=0, joinstyle="round", zorder=6))
+    say(72.4, 7.4, "then both cameras\ntake new pictures\nand it plans again", 11.5, ha="left", linespacing=1.25)
+    fig.savefig(path, dpi=300, transparent=True)
     plt.close(fig)
 
 

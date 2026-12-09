@@ -66,12 +66,17 @@ Already on the poster:
 > in one model. It's called a vision-language-action model, or VLA. We tested π0.5, an open VLA from Physical
 > Intelligence, in the version they trained on LIBERO, a simulated kitchen with one robot arm.
 
-Picture: `assets/how-it-works.png` (made by us, 9.4 × 4.6 in), in the picture slot under the text. It shows the two
-camera pictures and the instruction going into π0.5, the ten moves it plans, the five the arm makes, and the loop back.
-Caption:
+Picture: `assets/how-it-works.png` (made by us, 9.4 × 4.6 in), in the picture slot under the text. It's drawn in
+Physical Intelligence's own diagram colours (gold model, sage and blue parts, salmon words, black hard shadows, a faint
+grid), sampled from their π0.5 figures on 2026-12-09. It shows one real model call from our runs (LIBERO-Spatial task 0,
+call 7, `stage1/runs/recorded-call-spatial0/`): the two pictures exactly as the model got them and that run's
+instruction, cut into pieces that the vision-language model reads together; the action expert writing the moves in 10
+refinement steps; the 10 planned moves, of which the arm makes 5; and the loop back to new pictures. The parts and
+counts come from openpi's `pi05_libero` config (PaliGemma with a 300M action expert, `action_horizon=10`, 10 sampling
+steps) and its LIBERO client (`replan_steps=5`). Caption:
 
-> At each step the model gets two pictures and the instruction. It plans the arm's next ten moves, the arm makes five
-> of them, and then the model looks again.
+> This is one real step from our runs. The model gets two pictures and the instruction, plans ten moves, and looks
+> again after the arm makes five.
 
 ## Problem statement (shapes 14 and 5)
 
@@ -138,22 +143,40 @@ orange is the robot doing some other job instead, such as switching on the stove
 
 ## Conclusions (shapes 13 and 11)
 
-What the tests show:
+Rewritten on 2026-12-09 to answer the poster's question outright (Shiran: "make the conclusion much more assertive …
+come up with actual conclusion that's decisive and answers the original question"). Every sentence is a measured result
+from the chart, so none needs a hedge. The untested readings that used to sit here ("its hand camera seems to guide the
+grasp", "it seems to expect things where they sat") are gone from the poster; they're the tests in "Next". Two claims
+stay off because the review rejected them: that the words only choose from a menu of learned jobs (every sentence we
+sent named a learned job, so we couldn't test it) and that it goes mostly by its hand camera (a black picture is out of
+its training). See `stage1/review/2026-12-09-red-team.md`, C2 and C3.
 
-> On the one-table kitchen the words decide the job. Everyday rewording doesn't hurt, but a misspelt object name or
-> another language sends the robot to a different job. The robot can't work with its hand camera covered, copes with
-> the table camera moved up to 40°, and loses the plate when it moves far.
+The answer, in bold:
 
-What we think is going on (our reading, not yet tested):
+> The answer is all three, and each does a different part of the job.
 
-> When the words don't name a job it knows, the robot doesn't stop. It does a familiar job instead. Its hand camera
-> seems to guide the grasp, and it seems to expect things where they sat in training.
+Three paragraphs, each opening with its point in bold:
+
+> **The words pick the job.** On the shared table it did whichever job the sentence named (96 of 100), and with no
+> sentence it finished only 9 of 100. Where most jobs have their own table, the table does much of that work, and it
+> finished 66 of 100 without a sentence. The wording has to stay close to its training. Everyday rewording worked, but
+> one misspelt word dropped it to 74 of 100 and Chinese to 6 of 50.
+>
+> **Its eyes aim the arm.** It failed every run with the hand camera blacked out (0 of 50) and half with the table
+> camera blacked out (25 of 50), yet it found the plate after we moved it 7 cm (42 of 45).
+>
+> **When the words are missing, habit takes over.** With no sentence on the shared table, it did some other job it
+> had learned in 79 of 100 runs.
 
 Limits, in smaller type:
 
-> One fine-tuned model, in simulation, with 5 or 10 runs per job. The camera, plate and thinking-time tests ran on
-> LIBERO-Spatial only. A black picture isn't the same as a missing camera, and at 35 cm the plate also ended up right in
-> front of the robot's base.
+> One fine-tuned model, in simulation, with 5 or 10 runs per job. A black picture isn't the same as a missing camera,
+> and the plate moved 35 cm also ended up right by the robot's base.
+
+To fit the box, two things left the conclusions: the table camera swung 40° (48 of 50; the Results lead covers it as "a
+bumped camera") and the limits' sentence that the camera, plate and thinking-time tests ran on LIBERO-Spatial only (the
+chart tags every row Goal or Spatial). The table camera blacked out (25 of 50) came in, because "eyes" means both
+cameras, not only the hand camera (review C3).
 
 ## Next (not on the poster in draft 2; open, see "Still open" 2)
 

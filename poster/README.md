@@ -23,8 +23,9 @@ The template is called "New Khoury Slide Design". It has one slide, 36 × 24 inc
 
 ## What's on it now
 
-Checked on 2026-12-09, after draft 2 of [`content.md`](content.md) was put on the poster and saved. A copy of the
-file from just before that is `Research Poster Template_36x24-3.before-draft2.pptx`, next to it in Downloads.
+Checked on 2026-12-09, after draft 2 of [`content.md`](content.md) was put on the poster and saved, and again after
+the redrawn diagram and the decisive conclusions went on the same day. A copy of the file from just before draft 2 is
+`Research Poster Template_36x24-3.before-draft2.pptx`, next to it in Downloads.
 
 - Every box holds draft 2's text, which is still a draft (see "Still open" in `content.md`). The title is option 1,
   "Words, eyes or habit? What a robot AI really relies on, tested in 2,412 kitchen runs", standing in until Shiran
@@ -32,15 +33,19 @@ file from just before that is `Research Poster Template_36x24-3.before-draft2.pp
 - The headings now read BACKGROUND, PROBLEM STATEMENT, APPROACHES, RESULTS and CONCLUSIONS, without the template's
   "(or ...)" hints. The References heading is gone: the references sit in one line of 13 pt grey text along the
   bottom margin, under the three columns, because the right column had no room for them.
+- The diagram (`how-it-works.png`) is drawn in Physical Intelligence's own diagram colours and shows one real model
+  call from our runs. The conclusions answer the title's question outright, "all three, and each does a different part
+  of the job", with one bold-led paragraph each for the words, the eyes and habit.
 - Pictures: `how-it-works.png` in the Background column (replacing the template's picture slot), `two-kitchens.png`
   and `what-we-changed.png` in Approaches, and `results-chart.png` (rendered at its printed width, 8.75 in) in
   Results. The two "moment" frames from `content.md` aren't on the poster, for lack of room.
 - PowerPoint reads the pictures from `C:\Users\ran\Downloads\poster-assets\`, copies of `poster/assets/`. After
   `make_figures.py` rebuilds a picture, copy it there and replace it on the slide (delete it, add the new file at the
   same left, top and width, and give it the old name).
-- Text sizes: body 24 pt (the template's was 27), the two-test-sets text 22 pt, conclusions 20 pt with the limits
-  line at 15 pt in grey, captions 16 to 17 pt, the chart's reading key 15 pt. The template's bullets are turned off in
-  every body box.
+- Text sizes: body 24 pt (the template's was 27), the two-test-sets text 22 pt, conclusions 20 pt with 4 pt after
+  each paragraph and the limits line at 15 pt in grey, captions 16 to 17 pt, the chart's reading key 15 pt. The
+  template's bullets are turned off in every body box. H Conclusions and the conclusions box sit 7 pt higher than in
+  draft 2 (tops 1263 and 1326) so the longer conclusions stay inside the grey box.
 - The author line reads "Jingyi Fu and Shiran Wang · Group 19 · CS 6180, Khoury College". The template also asked for
   an adviser's name, and we haven't added one.
 - The fonts are the ones Shiran chose on 2026-12-09 (see "Fonts" below): Inter Display Bold for the title, Inter
