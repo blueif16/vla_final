@@ -1,7 +1,7 @@
 # Papers, code and facts we rely on, with licence and the numbers we have checked. Checked 2026-11-11 unless noted.
 # A number goes here only after we read it in the source; the chapters copy numbers from this file.
 
-papers:
+papers:   # full titles of libero-pro, libero-plus and langgap rechecked with the arXiv API, 2026-12-13
   - { key: rt2, title: "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control", authors: "Brohan et al.", year: 2023, arxiv: 2307.15818, license: arxiv-default,
       facts: ["actions written as text tokens, 256 bins per dimension (same discretisation as RT-1)", "backbones PaLI-X and PaLM-E", "co-fine-tuned on web and robot data"] }
   - { key: openvla, title: "OpenVLA: An Open-Source Vision-Language-Action Model", authors: "Kim et al.", year: 2024, arxiv: 2406.09246, license: CC-BY-4.0,
@@ -40,9 +40,9 @@ papers:
               "pi0 vision-only 28.0/26.8/3.4/15.6; OpenVLA-OFT vision-only 83.2/98.2/10.0/85.0",
               "50 counterfactual tasks x 50 trials; grounding rate = gripper contacts the named object; faithful vs biased success",
               "TF-CAG on pi0.5: +9.7 grounding, +3.6 success; VA-CAG +15.5 / +8.5"] }
-  - { key: libero-pro, title: "LIBERO-PRO", authors: "Zhou et al.", year: 2025, arxiv: 2510.03827, facts: [">90% falls to 0.0% under perturbation; outputs unchanged with corrupted instructions or meaningless tokens (abstract)"] }
-  - { key: libero-plus, title: "LIBERO-Plus", authors: "Fei et al.", year: 2025, arxiv: 2510.13626, venue: "CVPR 2026", facts: ["10,030 variants, 7 factors", "insensitive to wording, tends to ignore instructions (abstract)", "camera viewpoint and initial state hurt most"] }
-  - { key: langgap, title: "LangGap", authors: "Hou and Zhao", year: 2026, arxiv: 2603.00592, facts: ["pi0.5; many tasks share one layout", "augmentation 0->90% single-task, 0->28% multi-task (abstract)"] }
+  - { key: libero-pro, title: "LIBERO-PRO: Towards Robust and Fair Evaluation of Vision-Language-Action Models Beyond Memorization", authors: "Zhou et al.", year: 2025, arxiv: 2510.03827, facts: [">90% falls to 0.0% under perturbation; outputs unchanged with corrupted instructions or meaningless tokens (abstract)"] }
+  - { key: libero-plus, title: "LIBERO-Plus: In-depth Robustness Analysis of Vision-Language-Action Models", authors: "Fei et al.", year: 2025, arxiv: 2510.13626, venue: "CVPR 2026", facts: ["10,030 variants, 7 factors", "insensitive to wording, tends to ignore instructions (abstract)", "camera viewpoint and initial state hurt most"] }
+  - { key: langgap, title: "LangGap: Diagnosing and Closing the Language Gap in Vision-Language-Action Models", authors: "Hou and Zhao", year: 2026, arxiv: 2603.00592, facts: ["pi0.5; many tasks share one layout", "augmentation 0->90% single-task, 0->28% multi-task (abstract)"] }
   - { key: features, title: "Not All Features Are Created Equal: A Mechanistic Study of VLA Models", authors: "Grant, Zhao and Wang", year: 2026, arxiv: 2603.19233, venue: "NeurIPS 2026 poster; ICLR 2026 Multimodal Intelligence Workshop, oral (arXiv comments, checked 2026-11-13; see ch5_web_2026_11_13)",
       facts: ["language matters only when vision doesn't settle the goal", "prompts distinguishable internally at 99.3% while behaviour unchanged (project page as archived 2026-03-20; not in any abstract version, and the current page says >99%; see ch5_web_2026_11_13)"] }
   - { key: steering, title: "Mechanistic Interpretability for Steering Vision-Language-Action Models", authors: "Haon et al.", year: 2025, arxiv: 2509.00328, venue: "CoRL 2025", facts: ["steer pi0 and OpenVLA via FFN directions in LIBERO and on a UR5"] }
@@ -503,6 +503,8 @@ conditions_2026_11_18:
       - "Table 10, Language column, LIBERO-Goal: OpenVLA 21.5, OpenVLA-OFT 53.2, OpenVLA-OFT_w 47.1, OpenVLA-OFT_m 47.6, NORA 56.6, pi0 39.3; Table 1 Language (all suites): pi0 61.0 (README leaderboard 58.8), OpenVLA-OFT 81.5. pi0.5 is not evaluated (paper or README)"
       - "Sec. 4.1 blank instruction test: 'the language input provided to the model was entirely replaced with an empty value'"
   - key: libero-para
+    title: "LIBERO-Para: A Diagnostic Benchmark and Metrics for Paraphrase Robustness in VLA Models"   # title and authors from the arXiv API, 2026-12-13
+    authors: "Kim et al."
     url: https://arxiv.org/abs/2603.28301 (HTML v3, 26 Sep 2026; EMNLP 2026 main) and https://github.com/cau-hai-lab/LIBERO-Para (MIT)
     facts:
       - "built on LIBERO-Goal; 4,092 paraphrases of the 10 Goal instructions on two axes (object reference, action expression); evaluated 4,092 x 5 seeds x 7 models (App. D.3)"

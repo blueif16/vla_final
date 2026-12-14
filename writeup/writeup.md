@@ -110,7 +110,8 @@ wholly in the table picture), and task 0 is left out because its bowl lies on th
 Each condition is compared with the whole unchanged run of its suite (493 of 500 on LIBERO-Spatial, 484 of 500 on
 LIBERO-Goal, 444 of 450 for Spatial tasks 1–9), the baseline our plan named. We use Fisher's exact test, two-sided,
 and call a drop clear at p < 0.05, uncorrected, as planned. Each difference is given in percentage points with
-Newcombe's 95% interval. The plan was committed before every condition except experiment 1 and the paraphrase.
+Newcombe's 95% interval. The plan, `stage1/design.md`, was committed on 2026-11-19, before every condition except
+experiment 1 and the paraphrase.
 
 ### 2.5 Implementation and compute
 
@@ -180,7 +181,7 @@ One typo cut success to 74 of 100, and the loss sat in three tasks, which got 10
 seven. In each of the three the robot did another trained task that the rest of the sentence still fits. Asked to "put
 the bwol on the stove", it switched the stove on in 9 of 10 episodes. Asked to "put the bwol on top of the cabinet",
 it put the wine bottle there in all 8 misses. Asked to "open the top darwer and put the bowl inside", it put the bowl
-on top of the cabinet in 4. We had predicted only the cabinet case.
+on top of the cabinet in 4. Our plan had guessed only the wine bottle, and only some of the time.
 
 The Chinese requests succeeded in 6 of 50 episodes, close to the 16.8% Dong et al. measured with machine-translated
 Chinese [dong], but the robot didn't treat them as a blank. On the same scenes it went to the plate 14 times against
@@ -258,11 +259,11 @@ showed that one typo can send the robot to switch on the stove, which a success 
 All results come from one fine-tuned checkpoint in simulation. The wording tests ran only on LIBERO-Goal and the rest
 only on LIBERO-Spatial. With 5 or 10 episodes per task, per-task numbers are only hints, and where we see no change we
 can only bound its size. A black picture isn't a missing camera, and at 35 cm the plate's distance and its awkward
-place near the robot are mixed. LIBERO counted three bowls that ended 3.03 to 3.3 cm from the plate's centre as failures, and "another task"
-means its goal held at some step. The baseline went through openpi's own server in a different order, so its scenes
-match ours bit for bit on six checked tasks but it didn't run alongside each condition. Experiment 1 and the
-paraphrase finished before the plan was committed. Finally, every instruction we sent named a trained task, so we
-can't say whether π0.5 follows an instruction it has never seen.
+place near the robot are mixed. LIBERO counted three bowls that ended 3.03 to 3.3 cm from the plate's centre as
+failures, and "another task" means its goal held at some step. The baseline went through openpi's own server in a
+different order, so its scenes match ours bit for bit on six checked tasks but it didn't run alongside each condition.
+Experiment 1 and the paraphrase finished before the plan was committed. Finally, every instruction we sent named a
+trained task, so we can't say whether π0.5 follows an instruction it has never seen.
 
 ## 6. Conclusion
 
