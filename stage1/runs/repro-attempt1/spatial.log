@@ -1,0 +1,59 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-11-18 20:31:33,052 Waiting for server at ws://0.0.0.0:8011...
+2026-11-18 20:31:33,063 Server metadata: {}
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-11-18 20:32:09,203 [original] task 0 trial 0: success=True steps=105 also_true={} (30s, 21 calls, 0.957s/call) | 1/1
+2026-11-18 20:32:21,345 [original] task 0 trial 1: success=True steps=77 also_true={} (10s, 16 calls, 0.196s/call) | 2/2
+2026-11-18 20:32:35,042 [original] task 0 trial 2: success=True steps=84 also_true={} (12s, 17 calls, 0.200s/call) | 3/3
+2026-11-18 20:32:48,025 [original] task 0 trial 3: success=True steps=76 also_true={} (11s, 16 calls, 0.208s/call) | 4/4
+2026-11-18 20:32:59,595 [original] task 0 trial 4: success=True steps=74 also_true={} (10s, 15 calls, 0.187s/call) | 5/5
+2026-11-18 20:33:12,191 [original] task 0 trial 5: success=True steps=79 also_true={} (11s, 16 calls, 0.208s/call) | 6/6
+2026-11-18 20:33:24,563 [original] task 0 trial 6: success=True steps=74 also_true={} (11s, 15 calls, 0.203s/call) | 7/7
+2026-11-18 20:33:37,237 [original] task 0 trial 7: success=True steps=78 also_true={} (11s, 16 calls, 0.208s/call) | 8/8
+2026-11-18 20:33:49,423 [original] task 0 trial 8: success=True steps=80 also_true={} (10s, 16 calls, 0.186s/call) | 9/9
+2026-11-18 20:34:01,796 [original] task 0 trial 9: success=True steps=75 also_true={} (11s, 15 calls, 0.197s/call) | 10/10
+2026-11-18 20:34:18,196 [original] task 0 trial 10: success=True steps=105 also_true={} (15s, 21 calls, 0.198s/call) | 11/11
+2026-11-18 20:34:29,852 [original] task 0 trial 11: success=True steps=72 also_true={} (10s, 15 calls, 0.195s/call) | 12/12
+2026-11-18 20:34:43,251 [original] task 0 trial 12: success=True steps=79 also_true={} (12s, 16 calls, 0.195s/call) | 13/13
+2026-11-18 20:36:19,106 [original] task 0 trial 13: success=True steps=110 also_true={} (94s, 22 calls, 2.124s/call) | 14/14
+2026-11-18 20:39:37,770 [original] task 0 trial 14: success=True steps=112 also_true={} (197s, 23 calls, 5.378s/call) | 15/15
+2026-11-18 20:42:36,136 [original] task 0 trial 15: success=True steps=71 also_true={} (172s, 15 calls, 6.956s/call) | 16/16
+2026-11-18 20:43:54,617 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:43:54,695 [original] task 0 trial 16: success=False steps=20 also_true={} (71s, 4 calls, 5.873s/call) | 16/17
+2026-11-18 20:44:24,885 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:44:24,931 [original] task 0 trial 17: success=False steps=0 also_true={} (16s, 0 calls, 0.000s/call) | 16/18
+2026-11-18 20:44:51,659 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:44:51,703 [original] task 0 trial 18: success=False steps=0 also_true={} (12s, 0 calls, 0.000s/call) | 16/19
+2026-11-18 20:44:55,032 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:44:55,073 [original] task 0 trial 19: success=False steps=0 also_true={} (1s, 0 calls, 0.000s/call) | 16/20
+2026-11-18 20:45:09,804 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:45:09,844 [original] task 0 trial 20: success=False steps=0 also_true={} (10s, 0 calls, 0.000s/call) | 16/21
+2026-11-18 20:45:30,454 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:45:30,500 [original] task 0 trial 21: success=False steps=0 also_true={} (9s, 0 calls, 0.000s/call) | 16/22
+2026-11-18 20:45:59,766 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:45:59,812 [original] task 0 trial 22: success=False steps=0 also_true={} (16s, 0 calls, 0.000s/call) | 16/23
+2026-11-18 20:46:23,023 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:46:23,065 [original] task 0 trial 23: success=False steps=0 also_true={} (13s, 0 calls, 0.000s/call) | 16/24
+2026-11-18 20:46:43,378 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:46:43,418 [original] task 0 trial 24: success=False steps=0 also_true={} (10s, 0 calls, 0.000s/call) | 16/25
+2026-11-18 20:47:12,568 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:47:12,610 [original] task 0 trial 25: success=False steps=0 also_true={} (16s, 0 calls, 0.000s/call) | 16/26
+2026-11-18 20:47:27,832 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:47:27,873 [original] task 0 trial 26: success=False steps=0 also_true={} (10s, 0 calls, 0.000s/call) | 16/27
+2026-11-18 20:47:48,982 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:47:49,029 [original] task 0 trial 27: success=False steps=0 also_true={} (10s, 0 calls, 0.000s/call) | 16/28
+2026-11-18 20:48:09,089 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:48:09,130 [original] task 0 trial 28: success=False steps=0 also_true={} (10s, 0 calls, 0.000s/call) | 16/29
+2026-11-18 20:48:26,769 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:48:26,811 [original] task 0 trial 29: success=False steps=0 also_true={} (5s, 0 calls, 0.000s/call) | 16/30
+2026-11-18 20:48:42,214 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:48:42,255 [original] task 0 trial 30: success=False steps=0 also_true={} (10s, 0 calls, 0.000s/call) | 16/31
+2026-11-18 20:49:16,297 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:49:16,340 [original] task 0 trial 31: success=False steps=0 also_true={} (19s, 0 calls, 0.000s/call) | 16/32
+2026-11-18 20:49:38,188 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:49:38,230 [original] task 0 trial 32: success=False steps=0 also_true={} (12s, 0 calls, 0.000s/call) | 16/33
+2026-11-18 20:49:49,302 Episode error: ConnectionClosedError(Close(code=1011, reason='keepalive ping timeout'), Close(code=1011, reason='keepalive ping timeout'), True)
+2026-11-18 20:49:49,343 [original] task 0 trial 33: success=False steps=0 also_true={} (6s, 0 calls, 0.000s/call) | 16/34

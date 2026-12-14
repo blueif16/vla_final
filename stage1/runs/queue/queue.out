@@ -1,0 +1,48 @@
+INFO queue start pid=3209680 conditions=23 at=2026-12-02T09:48:10
+INFO server starting pid=3209684 cmd='cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011' at=2026-12-02T09:48:10
+INFO server healthy at=2026-12-02T09:48:58
+INFO launch exp2/goal-typo pid=3211691 attempt=1 at=2026-12-02T09:48:59
+INFO launch exp3/spatial-wrist-black pid=3211692 attempt=1 at=2026-12-02T09:48:59
+DONE exp3/spatial-wrist-black n=50 succ=0/50 s/ep=32.5 client_h=0.45 planned_h=0.15 at=2026-12-02T09:58:47
+INFO launch exp3/spatial-table-black pid=3226086 attempt=1 at=2026-12-02T09:58:47
+EARLY exp3/spatial-table-black n=10 succ=6/10 s/ep=27.0 verdict=ok expect=none planned_s/ep=27.5 expected_s/ep=28.0 at=2026-12-02T10:03:21
+DONE exp2/goal-typo n=100 succ=74/100 s/ep=24.7 client_h=0.69 planned_h=0.24 at=2026-12-02T10:11:32
+BLOCK_DONE exp2 goal-paraphrase=done goal-natural=done goal-chinese=done goal-typo=done at=2026-12-02T10:11:32
+INFO launch exp5/spatial-plate-d1 pid=3244729 attempt=1 at=2026-12-02T10:11:32
+EARLY exp5/spatial-plate-d1 n=10 succ=9/10 s/ep=20.5 verdict=ok expect=none planned_s/ep=16.6 expected_s/ep=21.6 at=2026-12-02T10:14:59
+DONE exp3/spatial-table-black n=50 succ=25/50 s/ep=26.1 client_h=0.36 planned_h=0.19 at=2026-12-02T10:20:34
+BLOCK_DONE exp3 spatial-wrist-black=done spatial-table-black=done at=2026-12-02T10:20:34
+INFO launch exp5/spatial-plate-d2 pid=3260465 attempt=1 at=2026-12-02T10:20:34
+EARLY exp5/spatial-plate-d2 n=10 succ=9/10 s/ep=20.9 verdict=ok expect=none planned_s/ep=22.9 expected_s/ep=22.1 at=2026-12-02T10:24:07
+DONE exp5/spatial-plate-d1 n=45 succ=42/45 s/ep=19.2 client_h=0.24 planned_h=0.10 at=2026-12-02T10:26:00
+INFO launch exp5/spatial-plate-d3 pid=3288481 attempt=1 at=2026-12-02T10:26:00
+EARLY exp5/spatial-plate-d3 n=10 succ=1/10 s/ep=30.4 verdict=ok expect=none planned_s/ep=27.5 expected_s/ep=32.2 at=2026-12-02T10:31:11
+DONE exp5/spatial-plate-d2 n=45 succ=39/45 s/ep=21.3 client_h=0.27 planned_h=0.14 at=2026-12-02T10:36:36
+INFO launch exp4/spatial-cam-s1 pid=3321482 attempt=1 at=2026-12-02T10:36:36
+EARLY exp4/spatial-cam-s1 n=10 succ=9/10 s/ep=19.6 verdict=ok expect=none planned_s/ep=20.9 expected_s/ep=20.9 at=2026-12-02T10:39:58
+DONE exp5/spatial-plate-d3 n=45 succ=9/45 s/ep=29.0 client_h=0.36 planned_h=0.17 at=2026-12-02T10:47:48
+BLOCK_DONE exp5 spatial-plate-d1=done spatial-plate-d2=done spatial-plate-d3=done at=2026-12-02T10:47:48
+INFO launch exp4/spatial-cam-s2 pid=3338169 attempt=1 at=2026-12-02T10:47:48
+EARLY exp4/spatial-cam-s2 n=10 succ=9/10 s/ep=18.6 verdict=ok expect=none planned_s/ep=20.9 expected_s/ep=19.7 at=2026-12-02T10:50:59
+DONE exp4/spatial-cam-s1 n=50 succ=49/50 s/ep=17.8 client_h=0.25 planned_h=0.15 at=2026-12-02T10:51:30
+INFO launch exp4/spatial-cam-s3 pid=3354192 attempt=1 at=2026-12-02T10:51:31
+EARLY exp4/spatial-cam-s3 n=10 succ=10/10 s/ep=16.6 verdict=ok expect=none planned_s/ep=20.9 expected_s/ep=18.2 at=2026-12-02T10:54:21
+DONE exp4/spatial-cam-s2 n=50 succ=47/50 s/ep=17.5 client_h=0.24 planned_h=0.15 at=2026-12-02T11:02:27
+INFO launch exp4/spatial-cam-s4 pid=3390776 attempt=1 at=2026-12-02T11:02:27
+EARLY exp4/spatial-cam-s4 n=10 succ=9/10 s/ep=18.2 verdict=ok expect=none planned_s/ep=20.9 expected_s/ep=19.8 at=2026-12-02T11:05:33
+DONE exp4/spatial-cam-s3 n=50 succ=49/50 s/ep=17.0 client_h=0.24 planned_h=0.15 at=2026-12-02T11:05:44
+INFO launch exp6/spatial-steps1 pid=3395839 attempt=1 at=2026-12-02T11:05:44
+EARLY exp6/spatial-steps1 n=10 succ=10/10 s/ep=17.1 verdict=ok expect=none planned_s/ep=15.1 expected_s/ep=18.9 at=2026-12-02T11:08:39
+DONE exp4/spatial-cam-s4 n=50 succ=48/50 s/ep=17.1 client_h=0.24 planned_h=0.15 at=2026-12-02T11:16:46
+INFO run_if met for exp4/spatial-cam-s5: exp4/spatial-cam-s4 succ=48/50 rate=0.96 >= 0.5 at=2026-12-02T11:16:46
+INFO launch exp4/spatial-cam-s5 pid=3413332 attempt=1 at=2026-12-02T11:16:46
+DONE exp6/spatial-steps1 n=50 succ=50/50 s/ep=16.4 client_h=0.23 planned_h=0.10 at=2026-12-02T11:19:31
+INFO launch exp6/spatial-replan10 pid=3417519 attempt=1 at=2026-12-02T11:19:31
+EARLY exp4/spatial-cam-s5 n=10 succ=7/10 s/ep=22.3 verdict=ok expect=none planned_s/ep=30.2 expected_s/ep=25.6 at=2026-12-02T11:20:33
+EARLY exp6/spatial-replan10 n=10 succ=9/10 s/ep=16.3 verdict=ok expect=none planned_s/ep=15.1 expected_s/ep=20.2 at=2026-12-02T11:22:16
+DONE exp6/spatial-replan10 n=50 succ=48/50 s/ep=15.8 client_h=0.22 planned_h=0.10 at=2026-12-02T11:32:44
+BLOCK_DONE exp6 spatial-steps1=done spatial-replan10=done at=2026-12-02T11:32:44
+DONE exp4/spatial-cam-s5 n=50 succ=28/50 s/ep=22.2 client_h=0.31 planned_h=0.21 at=2026-12-02T11:35:18
+BLOCK_DONE exp4 spatial-cam-s1=done spatial-cam-s2=done spatial-cam-s3=done spatial-cam-s4=done spatial-cam-s5=done at=2026-12-02T11:35:18
+QUEUE_DONE at=2026-12-02T11:35:18
+INFO server stopped at=2026-12-02T11:35:19

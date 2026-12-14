@@ -1,0 +1,25 @@
+INFO queue start pid=743039 conditions=23 at=2026-11-26T20:32:57
+INFO server starting pid=743045 cmd='cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011' at=2026-11-26T20:32:57
+INFO server healthy at=2026-11-26T20:34:00
+INFO launch exp2/goal-natural pid=745926 attempt=1 at=2026-11-26T20:34:00
+INFO launch exp2/goal-chinese pid=745927 attempt=1 at=2026-11-26T20:34:00
+DONE exp2/goal-natural n=100 succ=98/100 s/ep=30.3 client_h=0.84 planned_h=0.26 at=2026-11-26T20:47:13
+INFO launch exp2/goal-typo pid=777236 attempt=1 at=2026-11-26T20:47:13
+DONE exp2/goal-chinese n=50 succ=6/50 s/ep=61.1 client_h=0.85 planned_h=0.24 at=2026-11-26T20:48:41
+INFO launch exp3/spatial-wrist-black pid=780823 attempt=1 at=2026-11-26T20:48:41
+EARLY exp2/goal-typo n=10 succ=7/10 s/ep=24.9 verdict=ok expect=none planned_s/ep=17.3 expected_s/ep=25.7 at=2026-11-26T20:51:27
+EARLY exp3/spatial-wrist-black n=10 succ=0/10 s/ep=32.5 verdict=ok expect=none planned_s/ep=21.3 expected_s/ep=34.0 at=2026-11-26T20:54:11
+INFO exp3/spatial-wrist-black stopped on a server problem; relaunching when the server is healthy at=2026-11-26T21:00:13
+INFO launch exp3/spatial-wrist-black pid=807696 attempt=1 at=2026-11-26T21:00:13
+INFO exp2/goal-typo client exited with code -11; retrying once at=2026-11-26T21:00:21
+INFO exp3/spatial-wrist-black stopped on a server problem; relaunching when the server is healthy at=2026-11-26T21:01:09
+ERROR server not running; restart 1/3 at=2026-11-26T21:01:09
+INFO server starting pid=809569 cmd='cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011' at=2026-11-26T21:01:09
+ERROR server exited while starting (code 1); see /home/ran/vla_final/stage1/runs/queue/server.log at=2026-11-26T21:01:19
+ERROR server not running; restart 2/3 at=2026-11-26T21:01:22
+INFO server starting pid=810229 cmd='cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011' at=2026-11-26T21:01:22
+ERROR server exited while starting (code 1); see /home/ran/vla_final/stage1/runs/queue/server.log at=2026-11-26T21:01:32
+ERROR server not running; restart 3/3 at=2026-11-26T21:01:37
+INFO server starting pid=810957 cmd='cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011' at=2026-11-26T21:01:37
+ERROR server exited while starting (code 1); see /home/ran/vla_final/stage1/runs/queue/server.log at=2026-11-26T21:01:42
+ERROR server can't be started; stopping the queue at=2026-11-26T21:01:42

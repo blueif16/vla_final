@@ -19,9 +19,14 @@ Goal) came from these versions.
 
 ## Setup
 
+Our scripts expect openpi in `~/openpi`. We cloned it on 2026-11-11 at commit `215abfb` and never changed it; its
+LIBERO submodule is at `f78abd6`. We ran everything on one desktop NVIDIA card with 12 GB, under WSL2 on Windows, and
+[uv](https://docs.astral.sh/uv/) installs both Python environments.
+
 ```sh
 git clone --recurse-submodules https://github.com/Physical-Intelligence/openpi.git ~/openpi
 cd ~/openpi
+git checkout 215abfb && git submodule update --init --recursive
 GIT_LFS_SKIP_SMUDGE=1 uv sync && GIT_LFS_SKIP_SMUDGE=1 uv pip install -e .
 
 uv venv --python 3.8 examples/libero/.venv
@@ -30,7 +35,17 @@ uv pip sync examples/libero/requirements.txt third_party/libero/requirements.txt
     --extra-index-url https://download.pytorch.org/whl/cu113 --index-strategy=unsafe-best-match
 uv pip install -e packages/openpi-client
 uv pip install -e third_party/libero
+
+# LIBERO asks where its files are on first import unless this file exists (stage1/gpu_env.sh points LIBERO_CONFIG_PATH here)
+L=~/openpi/third_party/libero/libero/libero
+mkdir -p examples/libero/.libero_config
+printf 'benchmark_root: %s\nbddl_files: %s/bddl_files\ninit_states: %s/init_files\ndatasets: %s/../datasets\nassets: %s/assets\n' \
+    $L $L $L $L $L > examples/libero/.libero_config/config.yaml
 ```
+
+The model is openpi's `pi05_libero` checkpoint (12.44 GB). The server downloads it into
+`~/.cache/openpi/openpi-assets/checkpoints/pi05_libero` the first time it starts; if that fails, see "The checkpoint
+download" below.
 
 ## Running
 
@@ -114,6 +129,19 @@ SLOW itself, stops its clients and waits until someone adds a line starting with
 trial-major (trial 0 of every task, then trial 1), so a condition's first 10 episodes already cover all ten tasks.
 
 ### Counting the results
+
+Our headline tables come from one command, which reads every `episodes.jsonl` and needs only Python 3.8+:
+
+```sh
+python3 stage1/results_table.py
+```
+
+It prints two tables and writes them to [`results/table.md`](results/table.md). The first is every condition next to
+the normal run on the same starting scenes, as in [`results/overview.md`](results/overview.md). The second is the
+poster's comparisons against the whole normal run, with the test planned in [`design.md`](design.md). Each row links
+to the records it was counted from.
+
+For one experiment, with intervals, time per episode and which other tasks' goals the robot reached:
 
 ```sh
 python3 stage1/summarise.py stage1/runs/repro/spatial stage1/runs/repro/goal --out stage1/runs/repro/summary.json

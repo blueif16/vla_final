@@ -1,0 +1,312 @@
+run_libero_speed.patch: the runner's per-episode overhead fix. Prepared 2026-11-19.
+NOT APPLIED. The live queue launches stage1/run_libero.py afresh for every condition, so apply it only after the queue
+has stopped, then relaunch the queue:
+    cd ~/vla_final && git apply --check stage1/runs/queue/run_libero_speed.patch && git apply stage1/runs/queue/run_libero_speed.patch
+It touches stage1/run_libero.py (new order + episode_order helper), stage1/plan.yaml (defaults.order), stage1/README.md
+(two sentences), and adds stage1/check_order.py (the bit-exact check). Default behaviour of run_libero.py is unchanged
+(--order task-major is still the default; trial-major still exists).
+
+WHAT WAS MEASURED (ours, 2026-11-19, from the logs; no runs, no env builds)
+- Clock outside the episode, wall_s - episode_s: exp1/spatial-blank 3.26 s (100 episodes), exp1/goal-blank 3.24 s
+  (first 65), wrapper-check 3.94 s (10). The reproduction (frozen runner run_libero_7db4e1a.py, task-major), from the
+  gaps between its log lines minus episode_s: 1.81 s Spatial and 1.64 s Goal for the 490 episodes that follow one of
+  the same task, 3.09 s and 2.73 s for the 9 that follow a task change.
+- Inside the episode nothing changed: simulation + rendering (episode_s minus model calls) is 0.094 s per step in both
+  (repro Spatial 94.3 ms, exp1/spatial-blank 93.9 ms).
+
+CAUSE
+trial-major runs trial 0 of every task, then trial 1, ..., so the task changes with every episode, and run() rebuilds
+the env whenever the task changes: env_built_for_episode is true in 100/100 spatial-blank and 65/65 goal-blank records
+(env_build_s mean 1.34 s Spatial, 1.26 s Goal, plus closing the previous env). Every episode therefore costs what only a
+task's first episode cost in the repro (3.09 / 2.73 s there, 3.24-3.26 s here): 1.09-1.60 s more per episode.
+Ruled out:
+- ResetStreams / rng cache: one np.load before and one np.savez (2.5 KB) after each reset; episodes whose state came
+  from the cache cost 3.23 s outside, the same as the rest; no episode logged "rebuilt from trial ..." (no extra resets).
+- --save-inputs: once per run (first request of the first episode).
+- Video: both runners write every video. Re-encoding one 220-frame exp1 video took 0.340-0.386 s (niced, while the
+  queue ran), so it is part of the repro's 1.8 s, not of the difference.
+- The rest of the 1.8 s is openpi's own hard reset (LIBERO rebuilds the model on every env.reset()); ResetStreams'
+  bit-exact guarantee depends on it, so it stays.
+Also seen (not this patch): from ~00:39 both clients ran slower per step (model calls 0.201-0.216 s -> 0.278-0.329 s,
+simulation 85-95 -> 119-155 ms per step, outside-episode 4.15-6.07 s) with the card at 11,407 MiB at 00:54, above
+gpu_env.sh's 11,000 MiB warning line. That, not masking, is why exp1/spatial-blank-masked's early check said "off".
+
+FIX
+New order first-round-then-task-major: the first trial of every task (so the queue's early check, the first 10
+episodes, still sees every task, exactly as with trial-major), then the other trials task by task with the env kept
+across a task's trials. Scene builds per condition: 20 instead of 100 at 10/task, 20 instead of 50 at 5/task, 18
+instead of 45 for exp5's 9 tasks. For package A (exp2-6) that is 541 fewer builds (571 if 75 deg runs), about 590-866
+client-seconds, i.e. ~5-7 min of the 2-client queue (ours). The time model in plan.yaml (time_check) already has
+overhead_s.reused = 1.81 s for episodes that reuse the env.
+Rejected: keeping one env per task alive (no builds at all after the first round). Each glx client already takes
+~410-490 MiB of GPU (gpu_env.sh) and the card has ~1.2 GB headroom with two clients, so ten envs per client risks the
+WDDM spill that broke repro attempt 1.
+
+WHY THE SCENES STAY BIT-EXACT
+The order only changes which (task, trial) runs when. Every episode is in one of two situations, both covered by
+ResetStreams' check of 2026-11-18 (runner-core: Spatial tasks 4 and 7, trials 0-4; Goal tasks 0 and 8, trials 0-2;
+body positions, quaternions and the agentview frame after the wait steps identical to openpi's order):
+  1. a fresh env at trial k (the first round, and trial 1 of each task): what trial-major does for every episode;
+  2. the env that ran trial k-1 of the same task (trials 2..): openpi's own situation. ResetStreams loads the state
+     cached after trial k-1's reset (env.step and set_init_state draw nothing), and the property-sampler list already
+     has the length openpi's env has, so _match_samplers changes nothing.
+perturb.apply only edits the compiled model and data (camera pose, object qpos) and draws no random numbers; the next
+env.reset() is a hard reset that rebuilds the model from the task's XML, so a scene change can't carry into the next
+trial (perturb.py's docstring says the same).
+
+HOW TO VERIFY (after applying, with the queue stopped; CPU + one glx env at a time, no server; a few minutes)
+    cd ~/vla_final && source ~/openpi/examples/libero/.venv/bin/activate && source stage1/gpu_env.sh
+    python stage1/check_order.py --suite libero_spatial --task-ids 4 7 --trials 5        # task 4 = the drawer sampler case
+    python stage1/check_order.py --suite libero_goal --task-ids 0 8 --trials 3
+    python stage1/check_order.py --suite libero_spatial --task-ids 1 4 --trials 3 --scene plate_d2
+    python stage1/check_order.py --suite libero_spatial --task-ids 4 7 --trials 3 --scene cam_s4
+Each must end with "ALL IDENTICAL" (exit 0): qpos, qvel, body positions and quaternions and both images after the 10
+wait steps, compared with openpi's loop (no scene) or with a fresh env per episode (with a scene). Then relaunch the
+queue; in the first condition's episodes.jsonl the records should show "order": "first-round-then-task-major",
+env_built_for_episode true for the first 10 and then once per task, and wall_s - episode_s near 1.8 s on the
+episodes that reuse the env.
+
+diff --git a/stage1/README.md b/stage1/README.md
+index ace46b2..d4c67e6 100644
+--- a/stage1/README.md
++++ b/stage1/README.md
+@@ -77,8 +77,9 @@ in `stage1/conditions/`. `--mask-text` and `--num-steps` need our server. `--bla
+ image, `--scene` moves the camera or objects through `stage1/perturb.py`, and `--resume` skips episodes that are
+ already logged. With all of these left off, the runner does exactly what it did before. With any of them on, each
+ episode gets the random state that openpi's loop would have at that point. LIBERO's reset places the scene's fixtures
+-with numpy's random generator, so each trial depends on the resets before it, and this way running trial-major
+-(`--order trial-major`) or resuming halfway doesn't change the starting scenes.
++with numpy's random generator, so each trial depends on the resets before it, and this way running the episodes in
++another order (`--order`) or resuming halfway doesn't change the starting scenes. `stage1/check_order.py` checks this
++without a server, by comparing every starting scene with the one openpi's own loop builds.
+ 
+ For a long run, start the guard next to the clients, with their process IDs:
+ 
+@@ -110,8 +111,11 @@ holds the port, the queue uses that one, so stop it first. Each condition writes
+ with `--resume`, so a restarted queue picks up where it stopped. The queue writes one line per event to
+ `stage1/runs/queue/events.log`: an EARLY check after the first 10 episodes of each condition, then DONE, ERROR and
+ finally QUEUE_DONE. When the mean model call over a condition's latest 20 calls goes above 1.0 s, the queue writes
+-SLOW itself, stops its clients and waits until someone adds a line starting with RESUME. Its default order is
+-trial-major (trial 0 of every task, then trial 1), so a condition's first 10 episodes already cover all ten tasks.
++SLOW itself, stops its clients and waits until someone adds a line starting with RESUME. Its default order runs the
++first trial of every task and then the other trials task by task (`--order first-round-then-task-major`). That way a
++condition's first 10 episodes still cover all ten tasks, and each scene is built about twice per task. Until
++2026-11-19 the queue ran trial-major (trial 0 of every task, then trial 1), which built a scene for every episode and
++cost 1.09-1.60 s more per episode.
+ 
+ ### Counting the results
+ 
+diff --git a/stage1/check_order.py b/stage1/check_order.py
+new file mode 100644
+index 0000000..7fe0e96
+--- /dev/null
++++ b/stage1/check_order.py
+@@ -0,0 +1,132 @@
++"""Check that an episode order of run_libero.py gives every (task, trial) the same starting scene as openpi's loop.
++
++Added 2026-11-19 with --order first-round-then-task-major (the speed fix in stage1/runs/queue/run_libero_speed.patch).
++No policy server is needed. Each episode is reset, set to its stored starting state, changed by --scene if given, and
++run through openpi's 10 wait steps with the dummy action. Then the simulator state (qpos, qvel, body positions and
++quaternions) and both camera images are compared bit for bit.
++
++Replays, one after the other in this process, each with its own empty random-state cache:
++  openpi   the loop of openpi's examples/libero/main.py (and of stage1/runs/repro/run_libero_7db4e1a.py): one env per
++           task, seeded once, its trials in order, no ResetStreams. Skipped with --scene (openpi has no scene changes).
++  fresh    a new env for every episode, ResetStreams before each reset: what trial-major does for every episode.
++           Nothing can carry over from one episode to the next, so with --scene this is the reference.
++  ORDER    the order under test, through run_libero.episode_order and run_libero.run()'s env handling: the env is
++           rebuilt only when the task changes, so later trials of a task reuse the env (and its earlier resets).
++Exit code 0 when every pair matches in every replay, 1 otherwise.
++
++Run in the LIBERO client environment while no queue is running (each replay holds one env, like one client):
++    cd ~/vla_final && source ~/openpi/examples/libero/.venv/bin/activate && source stage1/gpu_env.sh
++    python stage1/check_order.py --suite libero_spatial --task-ids 4 7 --trials 5
++    python stage1/check_order.py --suite libero_goal --task-ids 0 8 --trials 3
++    python stage1/check_order.py --suite libero_spatial --task-ids 1 4 --trials 3 --scene plate_d2
++    python stage1/check_order.py --suite libero_spatial --task-ids 4 7 --trials 3 --scene cam_s4
++"""
++
++import argparse
++import pathlib
++import sys
++import tempfile
++
++import numpy as np
++
++sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
++import run_libero as rl  # noqa: E402
++from libero.libero import benchmark  # noqa: E402
++
++KEYS = ("qpos", "qvel", "xpos", "xquat", "agentview", "wrist")
++
++
++def settle(env, init_state, spec, perturb):
++    obs = env.set_init_state(init_state)
++    if spec is not None:
++        perturb.apply(env, spec)
++    for _ in range(10):  # openpi's num_steps_wait
++        obs, _, _, _ = env.step(rl.LIBERO_DUMMY_ACTION)
++    d = env.env.sim.data
++    return {"qpos": d.qpos.copy(), "qvel": d.qvel.copy(), "xpos": d.xpos.copy(), "xquat": d.xquat.copy(),
++            "agentview": obs["agentview_image"].copy(), "wrist": obs["robot0_eye_in_hand_image"].copy()}
++
++
++def replay_openpi(suite, task_ids, trials, seed):
++    np.random.seed(seed)
++    out = {}
++    for t in task_ids:
++        init = suite.get_task_init_states(t)
++        env, _ = rl._get_env(suite.get_task(t), rl.LIBERO_ENV_RESOLUTION, seed)
++        for k in trials:
++            env.reset()
++            out[(t, k)] = settle(env, init[k], None, None)
++        env.close()
++    return out
++
++
++def replay_runner(suite, suite_name, pairs, seed, cache, spec, perturb, fresh):
++    """run_libero.run()'s env handling for these pairs; fresh=True builds a new env for every episode."""
++    np.random.seed(seed)
++    streams = rl.ResetStreams(cache, suite_name, seed)
++    out, env, env_task = {}, None, None
++    for t, k in pairs:
++        if fresh or t != env_task:
++            if env is not None:
++                env.close()
++            env, _ = rl._get_env(suite.get_task(t), rl.LIBERO_ENV_RESOLUTION, seed)
++            env_task = t
++        streams.before_reset(env, t, k)
++        env.reset()
++        streams.after_reset(t, k)
++        out[(t, k)] = settle(env, suite.get_task_init_states(t)[k], spec, perturb)
++    if env is not None:
++        env.close()
++    return out
++
++
++def compare(name, ref, got):
++    bad = 0
++    for pair in sorted(ref):
++        diffs = {key: float(np.max(np.abs(ref[pair][key].astype(np.float64) - got[pair][key].astype(np.float64))))
++                 for key in KEYS if not np.array_equal(ref[pair][key], got[pair][key])}
++        if diffs:
++            bad += 1
++            print(f"  MISMATCH {name} task {pair[0]} trial {pair[1]}: max abs diff {diffs}")
++    print(f"{name}: {len(ref) - bad}/{len(ref)} pairs identical")
++    return bad == 0
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--suite", default="libero_spatial")
++    ap.add_argument("--task-ids", type=int, nargs="+", required=True)
++    ap.add_argument("--trials", type=int, default=3, help="trials 0 .. N-1 of each task")
++    ap.add_argument("--order", default="first-round-then-task-major")
++    ap.add_argument("--scene", default=None, help="a stage1/perturb.py spec, e.g. plate_d2 or cam_s4")
++    ap.add_argument("--seed", type=int, default=7)
++    a = ap.parse_args()
++    suite = benchmark.get_benchmark_dict()[a.suite]()
++    trials = list(range(a.trials))
++    spec = perturb = None
++    if a.scene:
++        import perturb  # stage1/perturb.py
++
++        spec = perturb.load_spec(a.scene)
++        allowed = perturb.task_ids(spec) if hasattr(perturb, "task_ids") else None
++        if allowed is not None and not set(a.task_ids) <= set(allowed):
++            raise SystemExit(f"scene {a.scene} holds only for tasks {allowed}")
++    pairs = rl.episode_order(a.task_ids, trials, a.order)
++    print(f"{a.suite} tasks {a.task_ids} trials 0-{a.trials - 1} scene={a.scene}; {a.order}: {pairs}")
++    ok = True
++    with tempfile.TemporaryDirectory() as c1, tempfile.TemporaryDirectory() as c2:
++        fresh_pairs = rl.episode_order(a.task_ids, trials, "trial-major")
++        fresh = replay_runner(suite, a.suite, fresh_pairs, a.seed, c1, spec, perturb, fresh=True)
++        tested = replay_runner(suite, a.suite, pairs, a.seed, c2, spec, perturb, fresh=False)
++        if spec is None:
++            ref = replay_openpi(suite, a.task_ids, trials, a.seed)
++            ok &= compare("fresh vs openpi", ref, fresh)
++            ok &= compare(f"{a.order} vs openpi", ref, tested)
++        else:
++            ok &= compare(f"{a.order} vs fresh (scene {a.scene})", fresh, tested)
++    print("ALL IDENTICAL" if ok else "DIFFERENCES FOUND")
++    sys.exit(0 if ok else 1)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/stage1/plan.yaml b/stage1/plan.yaml
+index 78ce716..0f7dffb 100644
+--- a/stage1/plan.yaml
++++ b/stage1/plan.yaml
+@@ -64,7 +64,9 @@ settings:
+   server_restarts: 3
+   rng_cache: stage1/runs/rng_cache
+   defaults:                 # flags every condition gets unless its args override them
+-    order: trial-major
++    # first trial of every task, then the rest task by task: the early check still sees every task first, and the
++    # scene is built ~twice per task instead of per episode (run_libero.py; stage1/runs/queue/run_libero_speed.patch)
++    order: first-round-then-task-major
+     resume: true
+     abort_on_server_error: true
+     save_inputs: true
+diff --git a/stage1/run_libero.py b/stage1/run_libero.py
+index 4c9fa5e..829ab56 100644
+--- a/stage1/run_libero.py
++++ b/stage1/run_libero.py
+@@ -21,6 +21,12 @@ exactly what it did before (same episode order, same random numbers, same JSON l
+   --end-on own|instructed          end the episode on the scene's own goal (openpi) or on the sentence's task's goal;
+                                    with "instructed" both goals are watched and neither is cut short by the other
+   --order trial-major              trial 0 of every task, then trial 1, ... (the scene is rebuilt per episode)
++  --order first-round-then-task-major
++                                   the first trial of every task, then the other trials task by task. The first
++                                   episodes still cover every task (the queue's early check), and the scene is built
++                                   about twice per task instead of once per episode (building a scene and closing the
++                                   last one cost 1.09-1.60 s of clock per episode in trial-major; ours, 2026-11-19,
++                                   from the repro's and exp1's logs)
+   --resume                         skip (task, trial) pairs that already have a JSON line without an error
+   --abort-on-server-error          a failed request ends the run without logging the episode, so it is rerun
+   --save-inputs                    the first request of the run's first episode is saved as two PNGs + JSON
+@@ -102,7 +108,7 @@ class Args:
+     black_camera: Optional[Literal["table", "wrist"]] = None
+     scene: Optional[str] = None
+     end_on: Literal["own", "instructed"] = "own"
+-    order: Literal["task-major", "trial-major"] = "task-major"
++    order: Literal["task-major", "trial-major", "first-round-then-task-major"] = "task-major"
+     resume: bool = False
+     abort_on_server_error: bool = False
+     save_inputs: bool = False
+@@ -146,10 +152,7 @@ def run(args: Args) -> None:
+         cond.check_server(client.get_server_metadata())
+ 
+     trials = range(args.first_trial, args.first_trial + args.num_trials_per_task)
+-    if args.order == "trial-major":
+-        pairs = [(task_id, trial) for trial in trials for task_id in task_ids]
+-    else:
+-        pairs = [(task_id, trial) for task_id in task_ids for trial in trials]
++    pairs = episode_order(task_ids, trials, args.order)
+     if args.resume:
+         clean = clean_pairs(log_path, args.label, args.task_suite_name)
+         todo = [p for p in pairs if p not in clean]
+@@ -350,6 +353,22 @@ def run(args: Args) -> None:
+     logging.info("[%s] success %d/%d", args.label, wins, total)
+ 
+ 
++def episode_order(task_ids, trials, order):
++    """The (task, trial) pairs in the order they run. The env is rebuilt whenever the task changes from one pair to
++    the next, so the order sets how many scene builds a run pays for; ResetStreams makes the scenes the same in any
++    order (stage1/check_order.py checks it)."""
++    trials = list(trials)
++    if not trials:
++        return []
++    if order == "trial-major":
++        return [(task_id, trial) for trial in trials for task_id in task_ids]
++    if order == "first-round-then-task-major":
++        return [(task_id, trials[0]) for task_id in task_ids] + [
++            (task_id, trial) for task_id in task_ids for trial in trials[1:]
++        ]
++    return [(task_id, trial) for task_id in task_ids for trial in trials]
++
++
+ class Condition:
+     """Everything the new flags change, loaded and checked once before the first episode."""
+ 

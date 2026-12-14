@@ -1,0 +1,27 @@
+{
+ "prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+ "num_steps": 1,
+ "observation/state": [
+  -0.211241626833948,
+  -0.011090601889321526,
+  1.1742495176982402,
+  3.140895396142254,
+  -0.002847819833825949,
+  -0.08773931027790592,
+  0.03872336505859045,
+  -0.0387222020954563
+ ],
+ "image_shapes": [
+  [
+   224,
+   224,
+   3
+  ],
+  [
+   224,
+   224,
+   3
+  ]
+ ],
+ "image_dtype": "uint8"
+}

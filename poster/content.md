@@ -1,14 +1,16 @@
 # Poster content, the master copy
 
 This file holds everything that goes on our CS 6180 poster. We change things here first and copy them into the
-PowerPoint file afterwards, so this file is the truth and the PowerPoint is a copy of it.
+PowerPoint file afterwards, so this file is the truth and the PowerPoint is a copy of it. The PowerPoint file itself
+isn't in this repo.
 
-Draft 2, 2026-12-09, on the poster since the same day (title option 1 standing in). Nothing here is decided until
-both of us agree, and the
-open choices come first. The pictures and the table of numbers are made by [`make_figures.py`](make_figures.py) from
-our own episode records, stills and videos, into [`assets/`](assets/). Run it again after any change:
+The table of numbers is made by
+[`stage1/results_table.py`](../stage1/results_table.py) from our episode records, into
+[`stage1/results/table.md`](../stage1/results/table.md). The pictures are made by [`make_figures.py`](make_figures.py)
+from the same records and our stills and videos, into [`assets/`](assets/). Run both again after any change:
 
 ```bash
+python3 stage1/results_table.py
 ~/openpi/.venv/bin/python poster/make_figures.py
 ```
 
@@ -165,7 +167,7 @@ What it means, three paragraphs, each opening with its point in bold (set at 19 
 Where the numbers come from: 66/100 against 493/500 (Spatial, no sentence; 66 is two thirds of 98.6); 9/100 (Goal,
 no sentence); 74/100 and 6/50 (Goal typo and Chinese); the stove switched on in 9 of 10 "bwol" episodes
 (`stage1/results/exp2.md`, typo table); 42/45, 28/50 and 0/50 (Spatial plate and camera runs). All are in
-`assets/numbers.md` except the stove count. Cut for room in the last fit: "which a person would read past", everyday
+`stage1/results/table.md` except the stove count. Cut for room in the last fit: "which a person would read past", everyday
 rewording 98/100 and the table camera swung 40° (48/50), all still in the chart.
 
 Limits, in smaller type:
@@ -201,13 +203,13 @@ paper colour: did the job asked #3f7fb0, did a different job #cc6449, did no job
 ## The numbers behind the poster
 
 The full table, with every change's counts, its difference from the normal run in points, the 95% interval and p, is
-[`assets/numbers.md`](assets/numbers.md). It's rebuilt by `make_figures.py` from `stage1/runs/*/*/episodes.jsonl`. A
-few numbers on the poster come from elsewhere:
+[`stage1/results/table.md`](../stage1/results/table.md). It's rebuilt by `python3 stage1/results_table.py` from
+`stage1/runs/*/*/episodes.jsonl`. A few numbers on the poster come from elsewhere:
 
 | Number | Source |
 |---|---|
 | openpi's 98.8% and 98.0% | openpi README, `library/papers.yaml` key `openpi` |
-| 2,412 runs | all `episodes.jsonl` lines in `stage1/runs/repro` and `stage1/runs/exp1` to `exp6`, counted 2026-12-09 (includes the two hidden-text conditions not on the chart) |
+| 2,412 runs | all `episodes.jsonl` lines in `stage1/runs/repro` and `stage1/runs/exp1` to `exp6` (includes the two hidden-text conditions not on the chart); `stage1/results_table.py` prints the count at the top of `stage1/results/table.md` |
 | the stove in "put the bwol on the stove" | `stage1/results/exp2.md`, Clips: stove on at step 88, bowl never moves |
 | plate at 35 cm near the robot's base | `stage1/runs/scene-check/plate_verify.json`, `reach_m_range` 0.3902–0.4227 m (7 cm: 0.6615–0.6961 m) |
 

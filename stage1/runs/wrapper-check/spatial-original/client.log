@@ -1,0 +1,41 @@
+
+==== 2026-11-18T23:55:27 /home/ran/openpi/examples/libero/.venv/bin/python stage1/run_libero.py --port 8011 --label spatial-original --task-suite-name libero_spatial --num-trials-per-task 1 --out-dir /home/ran/vla_final/stage1/runs/wrapper-check/spatial-original --order trial-major --resume --abort-on-server-error --save-inputs --save-video all --extra-predicates 'on akita_black_bowl_2 plate_1' --rng-cache stage1/runs/rng_cache
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-11-18 23:55:30,938 Waiting for server at ws://0.0.0.0:8011...
+2026-11-18 23:55:30,945 Server metadata: {'experiment_switches': {'version': 2, 'num_steps': True, 'mask_text': True}, 'self_test': {'unmasked_sentences_differ_max_abs': 1.9897763598552047, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0017086434326172295, 'steps1_vs_default_max_abs': 1.2155167929606736, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}}
+2026-11-18 23:55:30,945 [spatial-original] resume: 0 of 10 episodes already logged without error
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-11-18 23:55:58,274 [spatial-original] task 0 trial 0: success=True steps=133 also_true={} (19s, 27 calls, 0.200s/call) | 1/1
+2026-11-18 23:56:16,038 [spatial-original] task 1 trial 0: success=True steps=109 also_true={} (14s, 22 calls, 0.197s/call) | 2/2
+2026-11-18 23:56:35,154 [spatial-original] task 2 trial 0: success=True steps=122 also_true={} (16s, 25 calls, 0.201s/call) | 3/3
+2026-11-18 23:56:51,572 [spatial-original] task 3 trial 0: success=True steps=88 also_true={} (13s, 18 calls, 0.214s/call) | 4/4
+2026-11-18 23:57:24,467 [spatial-original] task 4 trial 0: success=False steps=220 also_true={} (30s, 44 calls, 0.204s/call) | 4/5
+2026-11-18 23:57:40,310 [spatial-original] task 5 trial 0: success=True steps=94 also_true={} (13s, 19 calls, 0.204s/call) | 5/6
+2026-11-18 23:58:00,969 [spatial-original] task 6 trial 0: success=True steps=111 also_true={} (17s, 23 calls, 0.217s/call) | 6/7
+
+==== 2026-11-19T00:00:49 /home/ran/openpi/examples/libero/.venv/bin/python stage1/run_libero.py --port 8011 --label spatial-original --task-suite-name libero_spatial --num-trials-per-task 1 --out-dir /home/ran/vla_final/stage1/runs/wrapper-check/spatial-original --order trial-major --resume --abort-on-server-error --save-inputs --save-video all --extra-predicates 'on akita_black_bowl_2 plate_1' --rng-cache stage1/runs/rng_cache
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-11-19 00:00:51,348 Waiting for server at ws://0.0.0.0:8011...
+2026-11-19 00:00:51,353 Server metadata: {'experiment_switches': {'version': 2, 'num_steps': True, 'mask_text': True}, 'self_test': {'unmasked_sentences_differ_max_abs': 1.9891051070781052, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0021968272705077396, 'steps1_vs_default_max_abs': 1.2084991502909959, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}}
+2026-11-19 00:00:51,353 [spatial-original] resume: 7 of 10 episodes already logged without error
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-11-19 00:01:15,334 [spatial-original] task 7 trial 0: success=True steps=121 also_true={} (19s, 25 calls, 0.227s/call) | 1/1
+2026-11-19 00:01:35,576 [spatial-original] task 8 trial 0: success=True steps=118 also_true={} (17s, 24 calls, 0.228s/call) | 2/2
+2026-11-19 00:01:54,968 [spatial-original] task 9 trial 0: success=True steps=113 also_true={} (16s, 23 calls, 0.206s/call) | 3/3
+2026-11-19 00:01:55,075 [spatial-original] success 3/3
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!

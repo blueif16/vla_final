@@ -1,0 +1,9 @@
+INFO queue start pid=3195726 conditions=23 at=2026-12-02T09:39:27
+INFO server starting pid=3195744 cmd='cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011' at=2026-12-02T09:39:27
+INFO server healthy at=2026-12-02T09:40:43
+INFO launch exp2/goal-typo pid=3198186 attempt=1 at=2026-12-02T09:40:43
+INFO launch exp3/spatial-wrist-black pid=3198187 attempt=1 at=2026-12-02T09:40:43
+INFO stopped exp2/goal-typo (queue stopped) at=2026-12-02T09:47:05
+INFO stopped exp3/spatial-wrist-black (queue stopped) at=2026-12-02T09:47:05
+STOPPED by signal at=2026-12-02T09:47:05
+INFO server stopped at=2026-12-02T09:47:06

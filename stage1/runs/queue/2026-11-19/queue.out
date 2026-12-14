@@ -1,0 +1,68 @@
+INFO queue start pid=1394501 conditions=25 at=2026-11-18T23:53:20
+INFO server starting pid=1394507 cmd='cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011' at=2026-11-18T23:53:20
+INFO server healthy at=2026-11-18T23:55:27
+INFO launch wrapper-check/spatial-original pid=1398130 attempt=1 at=2026-11-18T23:55:27
+INFO launch wrapper-check/spatial-steps1-smoke pid=1398131 attempt=1 at=2026-11-18T23:55:27
+DONE wrapper-check/spatial-steps1-smoke n=2 succ=2/2 s/ep=21.2 client_h=0.01 planned_h=0.01 at=2026-11-18T23:56:18
+INFO launch exp1/spatial-blank pid=1399923 attempt=1 at=2026-11-18T23:56:18
+INFO stopped wrapper-check/spatial-original (queue stopped) at=2026-11-18T23:58:18
+INFO stopped exp1/spatial-blank (queue stopped) at=2026-11-18T23:58:18
+STOPPED by signal at=2026-11-18T23:58:18
+INFO server stopped at=2026-11-18T23:58:19
+INFO queue start pid=1407435 conditions=24 at=2026-11-18T23:59:33
+INFO server starting pid=1407441 cmd='cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011' at=2026-11-18T23:59:33
+INFO server healthy at=2026-11-19T00:00:49
+INFO launch wrapper-check/spatial-original pid=1409945 attempt=1 at=2026-11-19T00:00:49
+INFO launch exp1/spatial-blank pid=1409946 attempt=1 at=2026-11-19T00:00:49
+EARLY wrapper-check/spatial-original n=10 succ=9/10 s/ep=21.4 verdict=ok expect=0.70-1.00 planned_s/ep=21.6 at=2026-11-19T00:01:55
+DONE wrapper-check/spatial-original n=10 succ=9/10 s/ep=21.4 client_h=0.06 planned_h=0.03 at=2026-11-19T00:02:00
+BLOCK_DONE wrapper-check spatial-original=done spatial-steps1-smoke=done at=2026-11-19T00:02:00
+INFO launch exp1/goal-blank pid=1412292 attempt=1 at=2026-11-19T00:02:00
+EARLY exp1/spatial-blank n=10 succ=7/10 s/ep=25.2 verdict=off why=s/ep_25.2_>_1.3x_plan_17.3 expect=0.30-1.00 planned_s/ep=17.3 at=2026-11-19T00:03:20
+EARLY exp1/goal-blank n=10 succ=0/10 s/ep=43.3 verdict=ok expect=0.00-0.50 planned_s/ep=33.8 at=2026-11-19T00:09:17
+DONE exp1/spatial-blank n=100 succ=66/100 s/ep=23.9 client_h=0.66 planned_h=0.24 at=2026-11-19T00:38:54
+INFO launch exp1/spatial-blank-masked pid=1476345 attempt=1 at=2026-11-19T00:38:54
+EARLY exp1/spatial-blank-masked n=10 succ=9/10 s/ep=32.2 verdict=off why=s/ep_32.2_>_1.3x_plan_17.3 expect=0.30-1.00 planned_s/ep=17.3 at=2026-11-19T00:44:21
+DONE exp1/goal-blank n=100 succ=9/100 s/ep=45.9 client_h=1.28 planned_h=0.47 at=2026-11-19T01:18:38
+INFO launch exp1/goal-blank-masked pid=1540581 attempt=1 at=2026-11-19T01:18:38
+EARLY exp1/goal-blank-masked n=10 succ=0/10 s/ep=57.7 verdict=off why=s/ep_57.7_>_1.3x_plan_33.8 expect=0.00-0.50 planned_s/ep=33.8 at=2026-11-19T01:28:22
+DONE exp1/spatial-blank-masked n=100 succ=73/100 s/ep=30.0 client_h=0.83 planned_h=0.24 at=2026-11-19T01:28:57
+INFO launch exp1/goal-other-task pid=1557200 attempt=1 at=2026-11-19T01:28:57
+EARLY exp1/goal-other-task n=10 succ=0/10 s/ep=27.3 verdict=off why=s/ep_27.3_>_1.3x_plan_20.2 followed=9/10 expect=none planned_s/ep=20.2 at=2026-11-19T01:33:34
+DONE exp1/goal-other-task n=100 succ=0/100 s/ep=25.9 client_h=0.72 planned_h=0.28 followed=96/100 at=2026-11-19T02:12:13
+INFO launch exp2/goal-paraphrase pid=1636206 attempt=1 at=2026-11-19T02:12:14
+INFO exp2/goal-paraphrase stopped on a server problem; relaunching when the server is healthy at=2026-11-19T02:22:43
+INFO launch exp2/goal-paraphrase pid=1723736 attempt=1 at=2026-11-19T02:22:43
+INFO exp1/goal-blank-masked stopped on a server problem; relaunching when the server is healthy at=2026-11-19T02:22:53
+INFO launch exp1/goal-blank-masked pid=1727104 attempt=1 at=2026-11-19T02:22:53
+EARLY exp2/goal-paraphrase n=10 succ=10/10 s/ep=49.8 verdict=off why=s/ep_49.8_>_1.3x_plan_14.4 expect=0.60-1.00 planned_s/ep=14.4 at=2026-11-19T02:23:39
+DONE exp1/goal-blank-masked n=100 succ=9/100 s/ep=57.4 client_h=1.60 planned_h=0.47 at=2026-11-19T02:56:27
+BLOCK_DONE exp1 spatial-blank=done goal-blank=done spatial-blank-masked=done goal-blank-masked=done goal-other-task=done at=2026-11-19T02:56:27
+INFO launch exp2/goal-chinese pid=1803715 attempt=1 at=2026-11-19T02:56:27
+INFO stopped exp2/goal-paraphrase (queue stopped) at=2026-11-19T02:56:42
+INFO stopped exp2/goal-chinese (queue stopped) at=2026-11-19T02:56:43
+STOPPED by signal at=2026-11-19T02:56:43
+INFO server stopped at=2026-11-19T02:56:45
+DONE exp2/goal-paraphrase n=77 succ=70/77 s/ep=32.0 client_h=0.68 planned_h=0.11 at=2026-11-19T02:56:57
+INFO queue start pid=1805247 conditions=23 at=2026-11-19T02:56:57
+ERROR GPU already uses 2931 MiB > 2400 MiB before our server; waiting (GPU_MAX_USED_BEFORE_SERVER_MIB, stage1/gpu_env.sh) at=2026-11-19T02:56:57
+STOPPED by signal at=2026-11-19T03:07:01
+INFO queue start pid=1831169 conditions=23 at=2026-11-19T03:07:07
+INFO server starting pid=1831175 cmd='cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011' at=2026-11-19T03:07:07
+INFO server healthy at=2026-11-19T03:12:06
+INFO launch exp2/goal-natural pid=1842611 attempt=1 at=2026-11-19T03:12:06
+INFO launch exp2/goal-chinese pid=1842612 attempt=1 at=2026-11-19T03:12:07
+EARLY exp2/goal-natural n=10 succ=10/10 s/ep=39.9 verdict=off why=s/ep_39.9_>_1.3x_expected_18.9_for_the_steps_run expect=none planned_s/ep=18.5 expected_s/ep=18.9 at=2026-11-19T03:19:08
+EARLY exp2/goal-chinese n=10 succ=1/10 s/ep=90.0 verdict=off why=s/ep_90.0_>_1.3x_expected_39.6_for_the_steps_run expect=0.00-0.60 planned_s/ep=34.1 expected_s/ep=39.6 at=2026-11-19T03:27:30
+INFO stopped exp2/goal-natural (stalled) at=2026-11-19T04:21:53
+INFO exp2/goal-natural stalled (no episode logged for 20 min); retrying once at=2026-11-19T04:21:55
+INFO stopped exp2/goal-chinese (stalled) at=2026-11-19T04:21:56
+INFO exp2/goal-chinese stalled (no episode logged for 20 min); retrying once at=2026-11-19T04:21:56
+INFO launch exp2/goal-natural pid=2046642 attempt=2 at=2026-11-19T04:22:00
+INFO launch exp2/goal-chinese pid=2046645 attempt=2 at=2026-11-19T04:22:00
+INFO stopped exp2/goal-natural (stalled) at=2026-11-19T05:00:25
+ERROR exp2/goal-natural stalled (no episode logged for 20 min) twice; moving on (see /home/ran/vla_final/stage1/runs/exp2/goal-natural/client.log) at=2026-11-19T05:00:25
+INFO stopped exp2/goal-chinese (stalled) at=2026-11-19T05:00:28
+ERROR exp2/goal-chinese stalled (no episode logged for 20 min) twice; moving on (see /home/ran/vla_final/stage1/runs/exp2/goal-chinese/client.log) at=2026-11-19T05:00:28
+INFO launch exp2/goal-typo pid=2051752 attempt=1 at=2026-11-19T05:00:29
+INFO launch exp3/spatial-wrist-black pid=2051754 attempt=1 at=2026-11-19T05:00:29

@@ -1,0 +1,429 @@
+
+==== 2026-11-18T23:53:20 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+INFO:2026-11-18 23:53:28,659:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-11-18 23:53:28,671:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x74ad469addd0>
+INFO:absl:Restoring checkpoint from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 77.7 MiB/s (total bytes: 6.2 GiB) (time elapsed: a minute) (per-host)
+INFO:absl:Finished restoring checkpoint in 82.71 seconds from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /home/ran/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:mask_text: 9 text tokens were visible, now 0 (first masked request)
+INFO:root:mask_text: tokenized_prompt_mask sum reaching the model = 0
+INFO:root:SELFTEST {'unmasked_sentences_differ_max_abs': 1.9897763598552047, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0017086434326172295, 'steps1_vs_default_max_abs': 1.2155167929606736, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}
+INFO:websockets.server:server listening on 0.0.0.0:8011
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47308) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47294) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47294) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46998) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47308) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46998) closed
+
+==== 2026-11-18T23:59:33 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+INFO:2026-11-18 23:59:40,946:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-11-18 23:59:40,947:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7988b4d1e190>
+INFO:absl:Restoring checkpoint from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 179.9 MiB/s (total bytes: 6.2 GiB) (time elapsed: 35 seconds) (per-host)
+INFO:absl:Finished restoring checkpoint in 35.58 seconds from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /home/ran/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:mask_text: 9 text tokens were visible, now 0 (first masked request)
+INFO:root:mask_text: tokenized_prompt_mask sum reaching the model = 0
+INFO:root:SELFTEST {'unmasked_sentences_differ_max_abs': 1.9891051070781052, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0021968272705077396, 'steps1_vs_default_max_abs': 1.2084991502909959, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}
+INFO:websockets.server:server listening on 0.0.0.0:8011
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48542) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48546) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48542) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48408) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48546) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46980) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48408) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44760) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46980) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45724) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45724) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46072) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46072) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44760) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45734) opened
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45750) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45750) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48410) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45734) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48410) closed
+
+==== 2026-11-19T03:07:07 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+INFO:2026-11-19 03:07:20,579:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-11-19 03:07:20,606:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7b5364c0a3d0>
+INFO:absl:Restoring checkpoint from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 69.9 MiB/s (total bytes: 6.2 GiB) (time elapsed: a minute) (per-host)
+INFO:absl:Finished restoring checkpoint in 92.35 seconds from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /home/ran/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:mask_text: 9 text tokens were visible, now 0 (first masked request)
+INFO:root:mask_text: tokenized_prompt_mask sum reaching the model = 0
+INFO:root:SELFTEST {'unmasked_sentences_differ_max_abs': 1.9898373828349412, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0017085838398636088, 'steps1_vs_default_max_abs': 1.2053259553447069, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}
+INFO:websockets.server:server listening on 0.0.0.0:8011
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45968) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45970) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45968) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45970) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45190) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45200) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45190) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45200) closed
+INFO:websockets.server:connection rejected (200 OK)
+
+==== 2026-11-26T20:32:57 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+INFO:2026-11-26 20:33:03,683:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-11-26 20:33:03,692:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x776228a7b8d0>
+INFO:absl:Restoring checkpoint from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 241.1 MiB/s (total bytes: 6.2 GiB) (time elapsed: 26 seconds) (per-host)
+INFO:absl:Finished restoring checkpoint in 26.54 seconds from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /home/ran/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:mask_text: 9 text tokens were visible, now 0 (first masked request)
+INFO:root:mask_text: tokenized_prompt_mask sum reaching the model = 0
+INFO:root:SELFTEST {'unmasked_sentences_differ_max_abs': 1.990203520713359, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.001830689453125034, 'steps1_vs_default_max_abs': 1.2115502992778122, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}
+INFO:websockets.server:server listening on 0.0.0.0:8011
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46454) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46456) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46456) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48234) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46454) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46792) opened
+ERROR:websockets.server:connection handler failed
+Traceback (most recent call last):
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/websockets/asyncio/server.py", line 376, in conn_handler
+    await self.handler(connection)
+  File "/home/ran/openpi/src/openpi/serving/websocket_policy_server.py", line 61, in _handler
+    action = self._policy.infer(obs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/vla_final/stage1/serve_policy.py", line 80, in infer
+    return self._policy.infer(obs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/src/openpi/policies/policy.py", line 94, in infer
+    "actions": self._sample_actions(sample_rng_or_pytorch_device, observation, **sample_kwargs),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/src/openpi/shared/nnx_utils.py", line 41, in wrapper
+    return jitted_fn(state, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: INTERNAL: CUDA error: Error recording CUDA event: CUDA_ERROR_UNKNOWN: unknown error
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48214) opened
+F1126 21:00:19.484015  743048 pjrt_stream_executor_client.cc:472] Check failed: copy_stream->WaitFor(local_device->compute_stream()).ok() 
+*** Check failure stack trace: ***
+    @     0x776103067874  absl::lts_20230802::log_internal::LogMessage::SendToLog()
+    @     0x7761030676e4  absl::lts_20230802::log_internal::LogMessage::Flush()
+    @     0x776103067c19  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()
+    @     0x7760fad35071  xla::AllocateDestinationBuffer()
+    @     0x7760fad395d3  xla::PjRtStreamExecutorClient::BufferFromHostBufferInternal()
+    @     0x7760fad3b01a  xla::PjRtStreamExecutorClient::BufferFromHostBuffer()
+    @     0x7760facb9d3c  pjrt::PJRT_Client_BufferFromHostBuffer()
+    @     0x77623265ab81  xla::PjRtCApiClient::BufferFromHostBufferInternalImpl()
+    @     0x77623265b433  xla::PjRtCApiClient::BufferFromHostBuffer()
+    @     0x776239b37d0d  xla::ifrt::PjRtClient::MakeArrayFromHostBuffer()
+    @     0x776238b8f606  absl::lts_20230802::internal_any_invocable::RemoteInvoker<>()
+    @     0x776238b4bb75  xla::PyArray::BatchedDevicePut()
+    @     0x77623252e56c  xla::nanobind_init_xla_extension()::$_49::operator()()
+    @     0x77623252de56  nanobind::detail::func_create<>()::{lambda()#1}::__invoke()
+    @     0x77623a9c1ec8  nanobind::detail::nb_func_vectorcall_complex()
+    @     0x62c5433d0934  _PyEval_EvalFrameDefault
+
+==== 2026-11-26T21:01:09 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+2026-11-26 21:01:17.899779: E external/xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_INVALID_VALUE: invalid argument
+Traceback (most recent call last):
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 915, in backends
+    backend = _init_backend(platform)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1001, in _init_backend
+    backend = registration.factory()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 693, in factory
+    return xla_client.make_c_api_client(plugin_name, updated_options, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jaxlib/xla_client.py", line 207, in make_c_api_client
+    return _xla.get_c_api_client(plugin_name, options, distributed_client)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: FAILED_PRECONDITION: No visible GPU devices.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ran/vla_final/stage1/serve_policy.py", line 171, in <module>
+    main(tyro.cli(Args))
+  File "/home/ran/vla_final/stage1/serve_policy.py", line 151, in main
+    policy = policy_config.create_trained_policy(_config.get_config(CONFIG), CHECKPOINT)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/src/openpi/policies/policy_config.py", line 57, in create_trained_policy
+    model = train_config.model.load(_model.restore_params(checkpoint_dir / "params", dtype=jnp.bfloat16))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/src/openpi/models/model.py", line 310, in restore_params
+    mesh = jax.sharding.Mesh(jax.devices(), ("x",))
+                             ^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1115, in devices
+    return get_backend(backend).devices()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1049, in get_backend
+    return _get_backend_uncached(platform)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1028, in _get_backend_uncached
+    bs = backends()
+         ^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 931, in backends
+    raise RuntimeError(err_msg)
+RuntimeError: Unable to initialize backend 'cuda': FAILED_PRECONDITION: No visible GPU devices. (you may need to uninstall the failing plugin package, or set JAX_PLATFORMS=cpu to skip this backend.)
+
+==== 2026-11-26T21:01:22 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+2026-11-26 21:01:26.584847: E external/xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_INVALID_VALUE: invalid argument
+Traceback (most recent call last):
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 915, in backends
+    backend = _init_backend(platform)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1001, in _init_backend
+    backend = registration.factory()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 693, in factory
+    return xla_client.make_c_api_client(plugin_name, updated_options, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jaxlib/xla_client.py", line 207, in make_c_api_client
+    return _xla.get_c_api_client(plugin_name, options, distributed_client)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: FAILED_PRECONDITION: No visible GPU devices.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ran/vla_final/stage1/serve_policy.py", line 171, in <module>
+    main(tyro.cli(Args))
+  File "/home/ran/vla_final/stage1/serve_policy.py", line 151, in main
+    policy = policy_config.create_trained_policy(_config.get_config(CONFIG), CHECKPOINT)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/src/openpi/policies/policy_config.py", line 57, in create_trained_policy
+    model = train_config.model.load(_model.restore_params(checkpoint_dir / "params", dtype=jnp.bfloat16))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/src/openpi/models/model.py", line 310, in restore_params
+    mesh = jax.sharding.Mesh(jax.devices(), ("x",))
+                             ^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1115, in devices
+    return get_backend(backend).devices()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1049, in get_backend
+    return _get_backend_uncached(platform)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1028, in _get_backend_uncached
+    bs = backends()
+         ^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 931, in backends
+    raise RuntimeError(err_msg)
+RuntimeError: Unable to initialize backend 'cuda': FAILED_PRECONDITION: No visible GPU devices. (you may need to uninstall the failing plugin package, or set JAX_PLATFORMS=cpu to skip this backend.)
+
+==== 2026-11-26T21:01:37 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+2026-11-26 21:01:41.365150: E external/xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_INVALID_VALUE: invalid argument
+Traceback (most recent call last):
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 915, in backends
+    backend = _init_backend(platform)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1001, in _init_backend
+    backend = registration.factory()
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 693, in factory
+    return xla_client.make_c_api_client(plugin_name, updated_options, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jaxlib/xla_client.py", line 207, in make_c_api_client
+    return _xla.get_c_api_client(plugin_name, options, distributed_client)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jaxlib.xla_extension.XlaRuntimeError: FAILED_PRECONDITION: No visible GPU devices.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/ran/vla_final/stage1/serve_policy.py", line 171, in <module>
+    main(tyro.cli(Args))
+  File "/home/ran/vla_final/stage1/serve_policy.py", line 151, in main
+    policy = policy_config.create_trained_policy(_config.get_config(CONFIG), CHECKPOINT)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/src/openpi/policies/policy_config.py", line 57, in create_trained_policy
+    model = train_config.model.load(_model.restore_params(checkpoint_dir / "params", dtype=jnp.bfloat16))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/src/openpi/models/model.py", line 310, in restore_params
+    mesh = jax.sharding.Mesh(jax.devices(), ("x",))
+                             ^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1115, in devices
+    return get_backend(backend).devices()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1049, in get_backend
+    return _get_backend_uncached(platform)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 1028, in _get_backend_uncached
+    bs = backends()
+         ^^^^^^^^^^
+  File "/home/ran/openpi/.venv/lib/python3.11/site-packages/jax/_src/xla_bridge.py", line 931, in backends
+    raise RuntimeError(err_msg)
+RuntimeError: Unable to initialize backend 'cuda': FAILED_PRECONDITION: No visible GPU devices. (you may need to uninstall the failing plugin package, or set JAX_PLATFORMS=cpu to skip this backend.)
+
+==== 2026-12-02T09:39:27 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+INFO:2026-12-02 09:39:35,385:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-02 09:39:35,392:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x73e1ada0c9d0>
+INFO:absl:Restoring checkpoint from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 167.1 MiB/s (total bytes: 6.2 GiB) (time elapsed: 38 seconds) (per-host)
+INFO:absl:Finished restoring checkpoint in 38.30 seconds from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /home/ran/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:mask_text: 9 text tokens were visible, now 0 (first masked request)
+INFO:root:mask_text: tokenized_prompt_mask sum reaching the model = 0
+INFO:root:SELFTEST {'unmasked_sentences_differ_max_abs': 1.9902645436930952, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.002288361816406237, 'steps1_vs_default_max_abs': 1.2081940353923142, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}
+INFO:websockets.server:server listening on 0.0.0.0:8011
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46642) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46658) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46658) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46642) closed
+
+==== 2026-12-02T09:48:10 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+INFO:2026-12-02 09:48:17,037:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-12-02 09:48:17,038:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x799fb9b12f10>
+INFO:absl:Restoring checkpoint from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 413.4 MiB/s (total bytes: 6.2 GiB) (time elapsed: 15 seconds) (per-host)
+INFO:absl:Finished restoring checkpoint in 15.48 seconds from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /home/ran/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:mask_text: 9 text tokens were visible, now 0 (first masked request)
+INFO:root:mask_text: tokenized_prompt_mask sum reaching the model = 0
+INFO:root:SELFTEST {'unmasked_sentences_differ_max_abs': 1.9897763598552047, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0024409191894532167, 'steps1_vs_default_max_abs': 1.2077058515544237, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}
+INFO:websockets.server:server listening on 0.0.0.0:8011
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47366) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47370) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47366) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48554) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47370) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48524) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48554) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46484) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48524) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44758) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46484) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48208) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44758) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47598) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48208) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47124) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47598) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45620) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47124) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45230) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45620) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46796) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45230) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44820) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44820) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46796) closed

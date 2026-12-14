@@ -1,0 +1,2 @@
+2026-11-18T21:27:39 guard: watching ['stage1/runs/repro/spatial/episodes.jsonl', 'stage1/runs/repro/goal/episodes.jsonl'], clients [1079584, 1079585], max call 1.0s over 20 calls, stall 300.0s, warn above 11000 MiB
+2026-11-18T23:52:40 guard: all clients exited

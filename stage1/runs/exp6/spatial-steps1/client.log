@@ -1,0 +1,172 @@
+
+==== 2026-12-02T11:05:44 /home/ran/openpi/examples/libero/.venv/bin/python stage1/run_libero.py --port 8011 --label spatial-steps1 --task-suite-name libero_spatial --num-trials-per-task 5 --out-dir /home/ran/vla_final/stage1/runs/exp6/spatial-steps1 --order trial-major --resume --abort-on-server-error --save-inputs --save-video all --extra-predicates 'on akita_black_bowl_2 plate_1' --num-steps 1 --rng-cache stage1/runs/rng_cache
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-12-02 11:05:44,855 Waiting for server at ws://0.0.0.0:8011...
+2026-12-02 11:05:44,857 Server metadata: {'experiment_switches': {'version': 2, 'num_steps': True, 'mask_text': True}, 'self_test': {'unmasked_sentences_differ_max_abs': 1.9897763598552047, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0024409191894532167, 'steps1_vs_default_max_abs': 1.2077058515544237, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}}
+2026-12-02 11:05:44,858 [spatial-steps1] resume: 0 of 50 episodes already logged without error
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-12-02 11:06:02,023 [spatial-steps1] task 0 trial 0: success=True steps=107 also_true={} (13s, 22 calls, 0.158s/call) | 1/1
+2026-12-02 11:06:19,107 [spatial-steps1] task 1 trial 0: success=True steps=106 also_true={} (14s, 22 calls, 0.237s/call) | 2/2
+2026-12-02 11:06:36,869 [spatial-steps1] task 2 trial 0: success=True steps=121 also_true={} (15s, 25 calls, 0.179s/call) | 3/3
+2026-12-02 11:06:52,407 [spatial-steps1] task 3 trial 0: success=True steps=87 also_true={} (12s, 18 calls, 0.161s/call) | 4/4
+2026-12-02 11:07:09,795 [spatial-steps1] task 4 trial 0: success=True steps=115 also_true={} (15s, 23 calls, 0.179s/call) | 5/5
+2026-12-02 11:07:26,476 [spatial-steps1] task 5 trial 0: success=True steps=97 also_true={} (13s, 20 calls, 0.182s/call) | 6/6
+2026-12-02 11:07:42,951 [spatial-steps1] task 6 trial 0: success=True steps=105 also_true={} (14s, 21 calls, 0.181s/call) | 7/7
+2026-12-02 11:08:01,301 [spatial-steps1] task 7 trial 0: success=True steps=116 also_true={} (15s, 24 calls, 0.154s/call) | 8/8
+2026-12-02 11:08:18,163 [spatial-steps1] task 8 trial 0: success=True steps=104 also_true={} (14s, 21 calls, 0.210s/call) | 9/9
+2026-12-02 11:08:35,439 [spatial-steps1] task 9 trial 0: success=True steps=111 also_true={} (14s, 23 calls, 0.181s/call) | 10/10
+2026-12-02 11:08:51,538 [spatial-steps1] task 0 trial 1: success=True steps=107 also_true={} (13s, 22 calls, 0.194s/call) | 11/11
+2026-12-02 11:09:06,981 [spatial-steps1] task 1 trial 1: success=True steps=98 also_true={} (13s, 20 calls, 0.226s/call) | 12/12
+2026-12-02 11:09:24,350 [spatial-steps1] task 2 trial 1: success=True steps=102 also_true={} (14s, 21 calls, 0.212s/call) | 13/13
+2026-12-02 11:09:37,496 [spatial-steps1] task 3 trial 1: success=True steps=78 also_true={} (10s, 16 calls, 0.203s/call) | 14/14
+2026-12-02 11:09:57,493 [spatial-steps1] task 4 trial 1: success=True steps=134 also_true={} (17s, 27 calls, 0.184s/call) | 15/15
+2026-12-02 11:10:12,896 [spatial-steps1] task 5 trial 1: success=True steps=93 also_true={} (12s, 19 calls, 0.183s/call) | 16/16
+2026-12-02 11:10:33,846 [spatial-steps1] task 6 trial 1: success=True steps=148 also_true={} (18s, 30 calls, 0.159s/call) | 17/17
+2026-12-02 11:10:51,945 [spatial-steps1] task 7 trial 1: success=True steps=113 also_true={} (15s, 23 calls, 0.167s/call) | 18/18
+2026-12-02 11:11:07,079 [spatial-steps1] task 8 trial 1: success=True steps=101 also_true={} (12s, 21 calls, 0.156s/call) | 19/19
+2026-12-02 11:11:25,440 [spatial-steps1] task 9 trial 1: success=True steps=120 also_true={} (15s, 24 calls, 0.170s/call) | 20/20
+2026-12-02 11:11:38,459 [spatial-steps1] task 0 trial 2: success=True steps=86 also_true={} (10s, 18 calls, 0.152s/call) | 21/21
+2026-12-02 11:11:55,424 [spatial-steps1] task 1 trial 2: success=True steps=106 also_true={} (14s, 22 calls, 0.153s/call) | 22/22
+2026-12-02 11:12:08,717 [spatial-steps1] task 2 trial 2: success=True steps=89 also_true={} (10s, 18 calls, 0.146s/call) | 23/23
+2026-12-02 11:12:21,573 [spatial-steps1] task 3 trial 2: success=True steps=79 also_true={} (10s, 16 calls, 0.146s/call) | 24/24
+2026-12-02 11:12:38,730 [spatial-steps1] task 4 trial 2: success=True steps=119 also_true={} (14s, 24 calls, 0.151s/call) | 25/25
+2026-12-02 11:12:53,798 [spatial-steps1] task 5 trial 2: success=True steps=89 also_true={} (12s, 18 calls, 0.180s/call) | 26/26
+2026-12-02 11:13:08,258 [spatial-steps1] task 6 trial 2: success=True steps=95 also_true={} (11s, 19 calls, 0.156s/call) | 27/27
+2026-12-02 11:13:26,426 [spatial-steps1] task 7 trial 2: success=True steps=119 also_true={} (14s, 24 calls, 0.152s/call) | 28/28
+2026-12-02 11:13:41,423 [spatial-steps1] task 8 trial 2: success=True steps=98 also_true={} (12s, 20 calls, 0.184s/call) | 29/29
+2026-12-02 11:13:58,614 [spatial-steps1] task 9 trial 2: success=True steps=114 also_true={} (14s, 23 calls, 0.165s/call) | 30/30
+2026-12-02 11:14:11,680 [spatial-steps1] task 0 trial 3: success=True steps=75 also_true={} (9s, 15 calls, 0.179s/call) | 31/31
+2026-12-02 11:14:29,007 [spatial-steps1] task 1 trial 3: success=True steps=117 also_true={} (14s, 24 calls, 0.176s/call) | 32/32
+2026-12-02 11:14:44,347 [spatial-steps1] task 2 trial 3: success=True steps=94 also_true={} (12s, 19 calls, 0.193s/call) | 33/33
+2026-12-02 11:14:57,281 [spatial-steps1] task 3 trial 3: success=True steps=84 also_true={} (10s, 17 calls, 0.179s/call) | 34/34
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!2026-12-02 11:15:19,098 [spatial-steps1] task 4 trial 3: success=True steps=140 also_true={} (19s, 28 calls, 0.165s/call) | 35/35
+2026-12-02 11:15:33,169 [spatial-steps1] task 5 trial 3: success=True steps=90 also_true={} (11s, 18 calls, 0.168s/call) | 36/36
+2026-12-02 11:15:49,485 [spatial-steps1] task 6 trial 3: success=True steps=96 also_true={} (13s, 20 calls, 0.158s/call) | 37/37
+2026-12-02 11:16:07,724 [spatial-steps1] task 7 trial 3: success=True steps=119 also_true={} (16s, 24 calls, 0.196s/call) | 38/38
+2026-12-02 11:16:24,724 [spatial-steps1] task 8 trial 3: success=True steps=100 also_true={} (14s, 20 calls, 0.185s/call) | 39/39
+2026-12-02 11:16:43,411 [spatial-steps1] task 9 trial 3: success=True steps=119 also_true={} (16s, 24 calls, 0.190s/call) | 40/40
+2026-12-02 11:16:54,953 [spatial-steps1] task 0 trial 4: success=True steps=72 also_true={} (8s, 15 calls, 0.156s/call) | 41/41
+2026-12-02 11:17:11,778 [spatial-steps1] task 1 trial 4: success=True steps=110 also_true={} (14s, 22 calls, 0.181s/call) | 42/42
+2026-12-02 11:17:29,060 [spatial-steps1] task 2 trial 4: success=True steps=98 also_true={} (14s, 20 calls, 0.247s/call) | 43/43
+2026-12-02 11:17:42,795 [spatial-steps1] task 3 trial 4: success=True steps=90 also_true={} (11s, 18 calls, 0.159s/call) | 44/44
+2026-12-02 11:18:04,118 [spatial-steps1] task 4 trial 4: success=True steps=139 also_true={} (18s, 28 calls, 0.166s/call) | 45/45
+2026-12-02 11:18:18,659 [spatial-steps1] task 5 trial 4: success=True steps=99 also_true={} (12s, 20 calls, 0.151s/call) | 46/46
+2026-12-02 11:18:36,682 [spatial-steps1] task 6 trial 4: success=True steps=102 also_true={} (15s, 21 calls, 0.221s/call) | 47/47
+2026-12-02 11:18:53,957 [spatial-steps1] task 7 trial 4: success=True steps=119 also_true={} (14s, 24 calls, 0.155s/call) | 48/48
+2026-12-02 11:19:09,711 [spatial-steps1] task 8 trial 4: success=True steps=95 also_true={} (13s, 19 calls, 0.184s/call) | 49/49
+2026-12-02 11:19:27,081 [spatial-steps1] task 9 trial 4: success=True steps=119 also_true={} (14s, 24 calls, 0.171s/call) | 50/50
+2026-12-02 11:19:27,202 [spatial-steps1] success 50/50
+
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!

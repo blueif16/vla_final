@@ -8,7 +8,10 @@ wandb/
 !docs/assets/video/*.mp4
 .DS_Store
 
-# stage 1 run outputs: videos stay local; episodes.jsonl files are small and kept
-stage1/runs/**/videos/
-
 docs/learn/_preview-*.html
+
+# stage 1 run outputs: the videos stay local (about 530 MB); episodes.jsonl, logs and saved inputs are small and kept
+stage1/runs/**/videos/
+stage1/runs/**/*.pid
+# a cache of LIBERO's random state per starting scene, rebuilt by run_libero.py --rng-cache when missing
+stage1/runs/rng_cache/

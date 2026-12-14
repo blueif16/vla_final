@@ -1,0 +1,205 @@
+
+==== 2026-11-19T05:00:29 /home/ran/openpi/examples/libero/.venv/bin/python stage1/run_libero.py --port 8011 --label spatial-wrist-black --task-suite-name libero_spatial --num-trials-per-task 5 --out-dir /home/ran/vla_final/stage1/runs/exp3/spatial-wrist-black --order trial-major --resume --abort-on-server-error --save-inputs --save-video all --extra-predicates 'on akita_black_bowl_2 plate_1' --black-camera wrist --rng-cache stage1/runs/rng_cache
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+
+==== 2026-11-26T20:48:41 /home/ran/openpi/examples/libero/.venv/bin/python stage1/run_libero.py --port 8011 --label spatial-wrist-black --task-suite-name libero_spatial --num-trials-per-task 5 --out-dir /home/ran/vla_final/stage1/runs/exp3/spatial-wrist-black --order trial-major --resume --abort-on-server-error --save-inputs --save-video all --extra-predicates 'on akita_black_bowl_2 plate_1' --black-camera wrist --rng-cache stage1/runs/rng_cache
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-11-26 20:48:42,477 Waiting for server at ws://0.0.0.0:8011...
+2026-11-26 20:48:42,480 Server metadata: {'experiment_switches': {'version': 2, 'num_steps': True, 'mask_text': True}, 'self_test': {'unmasked_sentences_differ_max_abs': 1.990203520713359, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.001830689453125034, 'steps1_vs_default_max_abs': 1.2115502992778122, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}}
+2026-11-26 20:48:42,480 [spatial-wrist-black] resume: 0 of 50 episodes already logged without error
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-11-26 20:49:15,895 [spatial-wrist-black] task 0 trial 0: success=False steps=220 also_true={} (29s, 44 calls, 0.227s/call) | 0/1
+2026-11-26 20:49:48,753 [spatial-wrist-black] task 1 trial 0: success=False steps=220 also_true={} (30s, 44 calls, 0.224s/call) | 0/2
+2026-11-26 20:50:22,903 [spatial-wrist-black] task 2 trial 0: success=False steps=220 also_true={} (30s, 44 calls, 0.171s/call) | 0/3
+2026-11-26 20:50:54,868 [spatial-wrist-black] task 3 trial 0: success=False steps=220 also_true={} (31s, 44 calls, 0.213s/call) | 0/4
+2026-11-26 20:51:25,201 [spatial-wrist-black] task 4 trial 0: success=False steps=220 also_true={} (29s, 44 calls, 0.218s/call) | 0/5
+2026-11-26 20:51:58,099 [spatial-wrist-black] task 5 trial 0: success=False steps=220 also_true={} (29s, 44 calls, 0.158s/call) | 0/6
+2026-11-26 20:52:30,967 [spatial-wrist-black] task 6 trial 0: success=False steps=220 also_true={} (29s, 44 calls, 0.163s/call) | 0/7
+2026-11-26 20:53:03,557 [spatial-wrist-black] task 7 trial 0: success=False steps=220 also_true={} (30s, 44 calls, 0.224s/call) | 0/8
+2026-11-26 20:53:35,083 [spatial-wrist-black] task 8 trial 0: success=False steps=220 also_true={} (28s, 44 calls, 0.165s/call) | 0/9
+2026-11-26 20:54:07,121 [spatial-wrist-black] task 9 trial 0: success=False steps=220 also_true={} (28s, 44 calls, 0.167s/call) | 0/10
+2026-11-26 20:54:38,324 [spatial-wrist-black] task 0 trial 1: success=False steps=220 also_true={} (28s, 44 calls, 0.217s/call) | 0/11
+2026-11-26 20:55:09,671 [spatial-wrist-black] task 1 trial 1: success=False steps=220 also_true={} (28s, 44 calls, 0.223s/call) | 0/12
+2026-11-26 20:55:43,636 [spatial-wrist-black] task 2 trial 1: success=False steps=220 also_true={} (30s, 44 calls, 0.167s/call) | 0/13
+2026-11-26 20:56:16,661 [spatial-wrist-black] task 3 trial 1: success=False steps=220 also_true={} (30s, 44 calls, 0.224s/call) | 0/14
+2026-11-26 20:56:49,917 [spatial-wrist-black] task 4 trial 1: success=False steps=220 also_true={} (30s, 44 calls, 0.223s/call) | 0/15
+2026-11-26 20:57:21,766 [spatial-wrist-black] task 5 trial 1: success=False steps=220 also_true={} (31s, 44 calls, 0.220s/call) | 0/16
+2026-11-26 20:57:53,634 [spatial-wrist-black] task 6 trial 1: success=False steps=220 also_true={} (31s, 44 calls, 0.230s/call) | 0/17
+2026-11-26 20:58:25,335 [spatial-wrist-black] task 7 trial 1: success=False steps=220 also_true={} (28s, 44 calls, 0.161s/call) | 0/18
+2026-11-26 20:58:58,182 [spatial-wrist-black] task 8 trial 1: success=False steps=220 also_true={} (30s, 44 calls, 0.169s/call) | 0/19
+2026-11-26 20:59:31,007 [spatial-wrist-black] task 9 trial 1: success=False steps=220 also_true={} (29s, 44 calls, 0.223s/call) | 0/20
+2026-11-26 21:00:04,104 [spatial-wrist-black] task 0 trial 2: success=False steps=220 also_true={} (30s, 44 calls, 0.227s/call) | 0/21
+2026-11-26 21:00:12,701 [spatial-wrist-black] server problem at task 1 trial 2, stopping without logging it: RuntimeError('Error in inference server:\nTraceback (most recent call last):\n  File "/home/ran/openpi/src/openpi/serving/websocket_policy_server.py", line 61, in _handler\n    action = self._policy.infer(obs)\n             ^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/ran/vla_final/stage1/serve_policy.py", line 80, in infer\n    return self._policy.infer(obs)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/ran/openpi/src/openpi/policies/policy.py", line 94, in infer\n    "actions": self._sample_actions(sample_rng_or_pytorch_device, observation, **sample_kwargs),\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File "/home/ran/openpi/src/openpi/shared/nnx_utils.py", line 41, in wrapper\n    return jitted_fn(state, *args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: INTERNAL: CUDA error: Error recording CUDA event: CUDA_ERROR_UNKNOWN: unknown error\n')
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+D3D12: Removing Device.
+
+==== 2026-11-26T21:00:13 /home/ran/openpi/examples/libero/.venv/bin/python stage1/run_libero.py --port 8011 --label spatial-wrist-black --task-suite-name libero_spatial --num-trials-per-task 5 --out-dir /home/ran/vla_final/stage1/runs/exp3/spatial-wrist-black --order trial-major --resume --abort-on-server-error --save-inputs --save-video all --extra-predicates 'on akita_black_bowl_2 plate_1' --black-camera wrist --rng-cache stage1/runs/rng_cache
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-11-26 21:00:15,082 Waiting for server at ws://0.0.0.0:8011...
+2026-11-26 21:00:15,087 Server metadata: {'experiment_switches': {'version': 2, 'num_steps': True, 'mask_text': True}, 'self_test': {'unmasked_sentences_differ_max_abs': 1.990203520713359, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.001830689453125034, 'steps1_vs_default_max_abs': 1.2115502992778122, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}}
+2026-11-26 21:00:15,090 [spatial-wrist-black] resume: 21 of 50 episodes already logged without error
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-11-26 21:01:04,635 [spatial-wrist-black] server problem at task 1 trial 2, stopping without logging it: ConnectionClosedError(None, None, None)
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+
+==== 2026-12-02T09:40:43 /home/ran/openpi/examples/libero/.venv/bin/python stage1/run_libero.py --port 8011 --label spatial-wrist-black --task-suite-name libero_spatial --num-trials-per-task 5 --out-dir /home/ran/vla_final/stage1/runs/exp3/spatial-wrist-black --order trial-major --resume --abort-on-server-error --save-inputs --save-video all --extra-predicates 'on akita_black_bowl_2 plate_1' --black-camera wrist --rng-cache stage1/runs/rng_cache
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-12-02 09:40:45,659 Waiting for server at ws://0.0.0.0:8011...
+2026-12-02 09:40:45,667 Server metadata: {'experiment_switches': {'version': 2, 'num_steps': True, 'mask_text': True}, 'self_test': {'unmasked_sentences_differ_max_abs': 1.9902645436930952, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.002288361816406237, 'steps1_vs_default_max_abs': 1.2081940353923142, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}}
+2026-12-02 09:40:45,668 [spatial-wrist-black] resume: 21 of 50 episodes already logged without error
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-12-02 09:41:21,441 [spatial-wrist-black] task 1 trial 2: success=False steps=220 also_true={} (31s, 44 calls, 0.220s/call) | 0/1
+2026-12-02 09:41:53,733 [spatial-wrist-black] task 2 trial 2: success=False steps=220 also_true={} (29s, 44 calls, 0.214s/call) | 0/2
+2026-12-02 09:42:26,219 [spatial-wrist-black] task 3 trial 2: success=False steps=220 also_true={} (30s, 44 calls, 0.217s/call) | 0/3
+2026-12-02 09:42:58,043 [spatial-wrist-black] task 4 trial 2: success=False steps=220 also_true={} (29s, 44 calls, 0.194s/call) | 0/4
+2026-12-02 09:43:30,913 [spatial-wrist-black] task 5 trial 2: success=False steps=220 also_true={} (30s, 44 calls, 0.193s/call) | 0/5
+2026-12-02 09:44:04,381 [spatial-wrist-black] task 6 trial 2: success=False steps=220 also_true={} (31s, 44 calls, 0.202s/call) | 0/6
+2026-12-02 09:44:35,993 [spatial-wrist-black] task 7 trial 2: success=False steps=220 also_true={} (29s, 44 calls, 0.192s/call) | 0/7
+2026-12-02 09:45:09,612 [spatial-wrist-black] task 8 trial 2: success=False steps=220 also_true={} (31s, 44 calls, 0.204s/call) | 0/8
+2026-12-02 09:45:43,364 [spatial-wrist-black] task 9 trial 2: success=False steps=220 also_true={} (31s, 44 calls, 0.220s/call) | 0/9
+2026-12-02 09:46:14,622 [spatial-wrist-black] task 0 trial 3: success=False steps=220 also_true={} (28s, 44 calls, 0.197s/call) | 0/10
+2026-12-02 09:46:45,973 [spatial-wrist-black] task 1 trial 3: success=False steps=220 also_true={} (28s, 44 calls, 0.198s/call) | 0/11
+
+==== 2026-12-02T09:48:59 /home/ran/openpi/examples/libero/.venv/bin/python stage1/run_libero.py --port 8011 --label spatial-wrist-black --task-suite-name libero_spatial --num-trials-per-task 5 --out-dir /home/ran/vla_final/stage1/runs/exp3/spatial-wrist-black --order trial-major --resume --abort-on-server-error --save-inputs --save-video all --extra-predicates 'on akita_black_bowl_2 plate_1' --black-camera wrist --rng-cache stage1/runs/rng_cache
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-12-02 09:49:00,556 Waiting for server at ws://0.0.0.0:8011...
+2026-12-02 09:49:00,561 Server metadata: {'experiment_switches': {'version': 2, 'num_steps': True, 'mask_text': True}, 'self_test': {'unmasked_sentences_differ_max_abs': 1.9897763598552047, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0024409191894532167, 'steps1_vs_default_max_abs': 1.2077058515544237, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}}
+2026-12-02 09:49:00,561 [spatial-wrist-black] resume: 32 of 50 episodes already logged without error
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-12-02 09:49:35,244 [spatial-wrist-black] task 2 trial 3: success=False steps=220 also_true={} (30s, 44 calls, 0.199s/call) | 0/1
+2026-12-02 09:50:06,436 [spatial-wrist-black] task 3 trial 3: success=False steps=220 also_true={} (28s, 44 calls, 0.196s/call) | 0/2
+2026-12-02 09:50:39,025 [spatial-wrist-black] task 4 trial 3: success=False steps=220 also_true={} (30s, 44 calls, 0.198s/call) | 0/3
+2026-12-02 09:51:12,691 [spatial-wrist-black] task 5 trial 3: success=False steps=220 also_true={} (31s, 44 calls, 0.191s/call) | 0/4
+2026-12-02 09:51:43,778 [spatial-wrist-black] task 6 trial 3: success=False steps=220 also_true={} (28s, 44 calls, 0.195s/call) | 0/5
+2026-12-02 09:52:16,205 [spatial-wrist-black] task 7 trial 3: success=False steps=220 also_true={} (29s, 44 calls, 0.219s/call) | 0/6
+2026-12-02 09:52:48,378 [spatial-wrist-black] task 8 trial 3: success=False steps=220 also_true={} (29s, 44 calls, 0.195s/call) | 0/7
+2026-12-02 09:53:20,602 [spatial-wrist-black] task 9 trial 3: success=False steps=220 also_true={} (29s, 44 calls, 0.214s/call) | 0/8
+2026-12-02 09:53:52,023 [spatial-wrist-black] task 0 trial 4: success=False steps=220 also_true={} (29s, 44 calls, 0.192s/call) | 0/9
+2026-12-02 09:54:23,293 [spatial-wrist-black] task 1 trial 4: success=False steps=220 also_true={} (28s, 44 calls, 0.190s/call) | 0/10
+2026-12-02 09:54:55,790 [spatial-wrist-black] task 2 trial 4: success=False steps=220 also_true={} (29s, 44 calls, 0.196s/call) | 0/11
+2026-12-02 09:55:28,132 [spatial-wrist-black] task 3 trial 4: success=False steps=220 also_true={} (30s, 44 calls, 0.189s/call) | 0/12
+2026-12-02 09:56:01,826 [spatial-wrist-black] task 4 trial 4: success=False steps=220 also_true={} (31s, 44 calls, 0.198s/call) | 0/13
+2026-12-02 09:56:34,574 [spatial-wrist-black] task 5 trial 4: success=False steps=220 also_true={} (30s, 44 calls, 0.198s/call) | 0/14
+2026-12-02 09:57:07,199 [spatial-wrist-black] task 6 trial 4: success=False steps=220 also_true={} (30s, 44 calls, 0.201s/call) | 0/15
+2026-12-02 09:57:38,996 [spatial-wrist-black] task 7 trial 4: success=False steps=220 also_true={} (29s, 44 calls, 0.195s/call) | 0/16
+2026-12-02 09:58:10,850 [spatial-wrist-black] task 8 trial 4: success=False steps=220 also_true={} (29s, 44 calls, 0.195s/call) | 0/17
+2026-12-02 09:58:43,789 [spatial-wrist-black] task 9 trial 4: success=False steps=220 also_true={} (30s, 44 calls, 0.199s/call) | 0/18
+2026-12-02 09:58:43,894 [spatial-wrist-black] success 0/18
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!

@@ -1,0 +1,125 @@
+
+==== 2026-11-18T23:53:20 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+INFO:2026-11-18 23:53:28,659:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-11-18 23:53:28,671:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x74ad469addd0>
+INFO:absl:Restoring checkpoint from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 77.7 MiB/s (total bytes: 6.2 GiB) (time elapsed: a minute) (per-host)
+INFO:absl:Finished restoring checkpoint in 82.71 seconds from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /home/ran/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:mask_text: 9 text tokens were visible, now 0 (first masked request)
+INFO:root:mask_text: tokenized_prompt_mask sum reaching the model = 0
+INFO:root:SELFTEST {'unmasked_sentences_differ_max_abs': 1.9897763598552047, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0017086434326172295, 'steps1_vs_default_max_abs': 1.2155167929606736, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}
+INFO:websockets.server:server listening on 0.0.0.0:8011
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47308) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47294) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47294) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46998) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 47308) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46998) closed
+
+==== 2026-11-18T23:59:33 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+INFO:2026-11-18 23:59:40,946:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-11-18 23:59:40,947:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7988b4d1e190>
+INFO:absl:Restoring checkpoint from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 179.9 MiB/s (total bytes: 6.2 GiB) (time elapsed: 35 seconds) (per-host)
+INFO:absl:Finished restoring checkpoint in 35.58 seconds from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /home/ran/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:mask_text: 9 text tokens were visible, now 0 (first masked request)
+INFO:root:mask_text: tokenized_prompt_mask sum reaching the model = 0
+INFO:root:SELFTEST {'unmasked_sentences_differ_max_abs': 1.9891051070781052, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0021968272705077396, 'steps1_vs_default_max_abs': 1.2084991502909959, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}
+INFO:websockets.server:server listening on 0.0.0.0:8011
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48542) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48546) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48542) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48408) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48546) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46980) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48408) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44760) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46980) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45724) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45724) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46072) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 46072) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 44760) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45734) opened
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45750) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45750) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48410) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45734) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 48410) closed
+
+==== 2026-11-19T03:07:07 cd ~/openpi && exec uv run python ~/vla_final/stage1/serve_policy.py --port 8011
+INFO:root:Loading model...
+INFO:2026-11-19 03:07:20,579:jax._src.xla_bridge:925: Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:jax._src.xla_bridge:Unable to initialize backend 'rocm': module 'jaxlib.xla_extension' has no attribute 'GpuAllocatorConfig'
+INFO:2026-11-19 03:07:20,606:jax._src.xla_bridge:925: Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:jax._src.xla_bridge:Unable to initialize backend 'tpu': INTERNAL: Failed to open libtpu.so: libtpu.so: cannot open shared object file: No such file or directory
+INFO:absl:orbax-checkpoint version: 0.11.13
+INFO:absl:Created BasePyTreeCheckpointHandler: use_ocdbt=True, use_zarr3=False, pytree_metadata_options=PyTreeMetadataOptions(support_rich_types=False), array_metadata_store=<orbax.checkpoint._src.metadata.array_metadata_store.Store object at 0x7b5364c0a3d0>
+INFO:absl:Restoring checkpoint from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:absl:[thread=MainThread] Failed to get flag value for EXPERIMENTAL_ORBAX_USE_DISTRIBUTED_PROCESS_ID.
+INFO:absl:[process=0] /jax/checkpoint/read/bytes_per_sec: 69.9 MiB/s (total bytes: 6.2 GiB) (time elapsed: a minute) (per-host)
+INFO:absl:Finished restoring checkpoint in 92.35 seconds from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/params.
+INFO:root:Norm stats not found in /home/ran/openpi/assets/pi05_libero/physical-intelligence/libero, skipping.
+INFO:root:Loaded norm stats from /home/ran/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero
+INFO:root:mask_text: 9 text tokens were visible, now 0 (first masked request)
+INFO:root:mask_text: tokenized_prompt_mask sum reaching the model = 0
+INFO:root:SELFTEST {'unmasked_sentences_differ_max_abs': 1.9898373828349412, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0017085838398636088, 'steps1_vs_default_max_abs': 1.2053259553447069, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}
+INFO:websockets.server:server listening on 0.0.0.0:8011
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45968) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45970) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45968) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45970) closed
+INFO:websockets.server:connection rejected (200 OK)
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45190) opened
+INFO:websockets.server:connection open
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45200) opened
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45190) closed
+INFO:openpi.serving.websocket_policy_server:Connection from ('127.0.0.1', 45200) closed
+INFO:websockets.server:connection rejected (200 OK)

@@ -1,0 +1,3 @@
+2026-11-18 21:26:37 start_server: GPU used before start: 1198 MiB; XLA_PYTHON_CLIENT_MEM_FRACTION=0.6
+2026-11-18 21:26:37 start_server: started PID 1073753: uv run scripts/serve_policy.py --env LIBERO --port 8011 (log /home/ran/vla_final/stage1/runs/repro/server.log)
+2026-11-18 21:27:28 start_server: ready: PID 1073753, first call 16.86 s, then 10 calls mean 0.1499 s (max 0.1530 s), GPU used 8774 MiB

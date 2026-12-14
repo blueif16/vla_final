@@ -1,0 +1,124 @@
+{
+ "7": {
+  "language": "pick up the black bowl on the stove and place it on the plate",
+  "camera_only_vs_unchanged": {
+   "same_scene_rendered_twice_max_abs_diff": 0,
+   "cam_s1": {
+    "camera_pos": [
+     0.6561,
+     0.0574,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 10.93,
+    "agentview_share_of_pixels_changed_gt8": 0.218,
+    "model_input_mean_abs_diff": 10.35,
+    "wrist_max_abs_diff": 0
+   },
+   "cam_s2": {
+    "camera_pos": [
+     0.6486,
+     0.1144,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 16.71,
+    "agentview_share_of_pixels_changed_gt8": 0.381,
+    "model_input_mean_abs_diff": 16.16,
+    "wrist_max_abs_diff": 0
+   },
+   "cam_s3": {
+    "camera_pos": [
+     0.6189,
+     0.2253,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 23.68,
+    "agentview_share_of_pixels_changed_gt8": 0.565,
+    "model_input_mean_abs_diff": 23.12,
+    "wrist_max_abs_diff": 0
+   },
+   "cam_s4": {
+    "camera_pos": [
+     0.5045,
+     0.4233,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 33.6,
+    "agentview_share_of_pixels_changed_gt8": 0.698,
+    "model_input_mean_abs_diff": 33.07,
+    "wrist_max_abs_diff": 0
+   },
+   "cam_s5": {
+    "camera_pos": [
+     0.1705,
+     0.6362,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 41.36,
+    "agentview_share_of_pixels_changed_gt8": 0.823,
+    "model_input_mean_abs_diff": 40.9,
+    "wrist_max_abs_diff": 0
+   }
+  }
+ },
+ "8": {
+  "language": "pick up the black bowl next to the plate and place it on the plate",
+  "camera_only_vs_unchanged": {
+   "same_scene_rendered_twice_max_abs_diff": 0,
+   "cam_s1": {
+    "camera_pos": [
+     0.6561,
+     0.0574,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 12.36,
+    "agentview_share_of_pixels_changed_gt8": 0.23,
+    "model_input_mean_abs_diff": 11.75,
+    "wrist_max_abs_diff": 0
+   },
+   "cam_s2": {
+    "camera_pos": [
+     0.6486,
+     0.1144,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 18.73,
+    "agentview_share_of_pixels_changed_gt8": 0.393,
+    "model_input_mean_abs_diff": 18.1,
+    "wrist_max_abs_diff": 0
+   },
+   "cam_s3": {
+    "camera_pos": [
+     0.6189,
+     0.2253,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 25.49,
+    "agentview_share_of_pixels_changed_gt8": 0.57,
+    "model_input_mean_abs_diff": 24.87,
+    "wrist_max_abs_diff": 0
+   },
+   "cam_s4": {
+    "camera_pos": [
+     0.5045,
+     0.4233,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 36.51,
+    "agentview_share_of_pixels_changed_gt8": 0.708,
+    "model_input_mean_abs_diff": 35.89,
+    "wrist_max_abs_diff": 0
+   },
+   "cam_s5": {
+    "camera_pos": [
+     0.1705,
+     0.6362,
+     1.6104
+    ],
+    "agentview_mean_abs_diff": 44.09,
+    "agentview_share_of_pixels_changed_gt8": 0.827,
+    "model_input_mean_abs_diff": 43.55,
+    "wrist_max_abs_diff": 0
+   }
+  }
+ }
+}

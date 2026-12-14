@@ -1,0 +1,20 @@
+
+==== 2026-11-18T23:55:27 /home/ran/openpi/examples/libero/.venv/bin/python stage1/run_libero.py --port 8011 --label spatial-steps1-smoke --task-suite-name libero_spatial --num-trials-per-task 1 --out-dir /home/ran/vla_final/stage1/runs/wrapper-check/spatial-steps1-smoke --task-ids 0 1 --order trial-major --resume --abort-on-server-error --save-inputs --save-video all --extra-predicates 'on akita_black_bowl_2 plate_1' --num-steps 1 --rng-cache stage1/runs/rng_cache
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-11-18 23:55:30,938 Waiting for server at ws://0.0.0.0:8011...
+2026-11-18 23:55:30,945 Server metadata: {'experiment_switches': {'version': 2, 'num_steps': True, 'mask_text': True}, 'self_test': {'unmasked_sentences_differ_max_abs': 1.9897763598552047, 'masked_sentences_differ_max_abs': 0.0, 'masked_prompt_mask_sum': 0, 'steps10_vs_default_max_abs': 0.0017086434326172295, 'steps1_vs_default_max_abs': 1.2155167929606736, 'default_repeat_max_abs': 0.0, 'mask_text_ok': True, 'num_steps_ok': True}}
+2026-11-18 23:55:30,945 [spatial-steps1-smoke] resume: 0 of 2 episodes already logged without error
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-11-18 23:55:55,947 [spatial-steps1-smoke] task 0 trial 0: success=True steps=106 also_true={} (16s, 22 calls, 0.192s/call) | 1/1
+2026-11-18 23:56:13,452 [spatial-steps1-smoke] task 1 trial 0: success=True steps=107 also_true={} (14s, 22 calls, 0.165s/call) | 2/2
+2026-11-18 23:56:13,559 [spatial-steps1-smoke] success 2/2
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!
+[Warning]: datasets path /home/ran/openpi/third_party/libero/libero/libero/../datasets does not exist!

@@ -1,0 +1,16 @@
+2026-12-02T09:39:31 mem_guard start: pause < 2.5 GiB for 30 s, resume > 6.0 GiB for 300 s
+2026-12-02T09:39:31 available 20.2 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T09:47:10 queue gone; mem_guard exits
+2026-12-02T09:48:13 mem_guard start: pause < 2.5 GiB for 30 s, resume > 6.0 GiB for 300 s
+2026-12-02T09:48:13 available 20.0 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T09:58:15 available 10.6 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T10:08:24 available 10.6 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T10:18:33 available 10.4 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T10:28:42 available 10.2 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T10:38:51 available 10.4 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T10:48:59 available 10.1 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T10:59:09 available 9.9 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T11:09:17 available 10.1 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T11:19:26 available 10.2 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T11:29:33 available 10.2 GiB, swap used 0.0 GiB, paused=False
+2026-12-02T11:35:21 queue gone; mem_guard exits

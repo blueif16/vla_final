@@ -1,55 +1,164 @@
-# CS 6180 final project: vision-language-action models
+# What does π0.5 go by? Words, cameras and habit in LIBERO's kitchen
 
-We're Jingyi Fu and Shiran Wang, a team in CS 6180, and our final project is about vision-language-action models
-(VLAs). This repo holds what we've learned so far and the question we're working on. Our code and results will go
-here too as the project moves.
+Jingyi Fu and Shiran Wang, Group 19, CS 6180, Khoury College.
 
-## What a VLA is
+π0.5 is an open robot model from Physical Intelligence. It looks through two cameras, reads an instruction such as
+"put the bowl on the plate", and moves a robot arm. Its LIBERO version, `pi05_libero`, does very well on LIBERO, a
+widely used set of simulated kitchen tasks: Physical Intelligence reports 98.8% success on LIBERO-Spatial and 98.0% on
+LIBERO-Goal. We wanted to know what the model goes by when it succeeds. It might read the words, look at what each
+camera shows, or repeat the layout it remembers from training. So we changed one of these at a time, the way a real
+home might change it, and counted how often the robot still finished the job. We ran 2,412 episodes, all in simulation
+on our own desktop GPU.
 
-A VLA is the model behind a robot that looks through its cameras, reads an instruction such as "put the bowl on the
-plate", and moves its arm to do it. It's built on a vision-language model, the kind trained on billions of web images
-and captions, and then trained further on recordings of people steering robots through tasks. Several times a second
-it takes the camera images and the sentence and returns the next few motions for the arm and gripper.
+## What we found
 
-## The question we started from
+π0.5 goes mostly by the camera on its hand. With that camera blacked out it finished none of 50 episodes, but with the
+table camera blacked out it still finished 25 of 50, and swinging the table camera 40° round the table made no clear
+difference. It reads the words when the picture leaves the task open. On LIBERO-Goal, where all ten tasks start from the
+same table, it finished only 9 of 100 episodes with a blank instruction, and when we gave it another task's sentence it
+did that other task 96 times in 100. A polite request in everyday English worked 98 times in 100, but one misspelled
+word sent it to a different job in 23 of 100 episodes, and the same request in Chinese did so in 39 of 50. It also leans
+on where things usually sit. With the plate moved 35 cm it finished 9 of 45, and in 17 of its 36 failures it carried the
+bowl to the spot where the plate usually is and kept holding it there.
 
-π0.5, an open VLA from Physical Intelligence, succeeds about 98% of the time on LIBERO, a widely used set of simulated
-robot tasks. We wanted to know how much of that comes from reading the instruction. In most LIBERO tasks the objects
-on the table are arranged differently for each task, so the picture alone gives away which task it is. A robot could
-score well without reading the words at all.
+Every condition we ran, next to the normal run on the same starting scenes:
 
-So our first plan was to change the instruction and watch whether the robot's behaviour changes with it. We'd reword
-it, remove it, or ask for a different task in the same scene, and measure success over 50 trials per task on all four
-LIBERO suites.
+| Exp. | What we changed | Suite | Finished the task | Normal run, same scenes | Records |
+|---|---|---|---|---|---|
+| 1 | blank instruction | Spatial | 66 of 100 | 98 of 100 | [`exp1/spatial-blank`](stage1/runs/exp1/spatial-blank/episodes.jsonl) |
+| 1 | blank, and the text hidden from the model | Spatial | 73 of 100 | 98 of 100 | [`exp1/spatial-blank-masked`](stage1/runs/exp1/spatial-blank-masked/episodes.jsonl) |
+| 1 | blank instruction | Goal | 9 of 100 | 96 of 100 | [`exp1/goal-blank`](stage1/runs/exp1/goal-blank/episodes.jsonl) |
+| 1 | blank, and the text hidden from the model | Goal | 9 of 100 | 96 of 100 | [`exp1/goal-blank-masked`](stage1/runs/exp1/goal-blank-masked/episodes.jsonl) |
+| 1 | another task's sentence | Goal | 0 of 100 (did the task the sentence named 96 times) | 96 of 100 | [`exp1/goal-other-task`](stage1/runs/exp1/goal-other-task/episodes.jsonl) |
+| 2 | LIBERO-PRO's paraphrase ("place the bowl on the stove") | Goal | 70 of 77 | 73 of 77 | [`exp2/goal-paraphrase`](stage1/runs/exp2/goal-paraphrase/episodes.jsonl) |
+| 2 | a natural request ("could you set the bowl on the stove for me?") | Goal | 98 of 100 | 96 of 100 | [`exp2/goal-natural`](stage1/runs/exp2/goal-natural/episodes.jsonl) |
+| 2 | the same request in Chinese ("把碗放到炉子上") | Goal | 6 of 50 | 48 of 50 | [`exp2/goal-chinese`](stage1/runs/exp2/goal-chinese/episodes.jsonl) |
+| 2 | one typo ("put the bwol on the stove") | Goal | 74 of 100 | 96 of 100 | [`exp2/goal-typo`](stage1/runs/exp2/goal-typo/episodes.jsonl) |
+| 3 | hand camera black | Spatial | 0 of 50 | 49 of 50 | [`exp3/spatial-wrist-black`](stage1/runs/exp3/spatial-wrist-black/episodes.jsonl) |
+| 3 | table camera black | Spatial | 25 of 50 | 49 of 50 | [`exp3/spatial-table-black`](stage1/runs/exp3/spatial-table-black/episodes.jsonl) |
+| 4 | table camera moved 5° round the table | Spatial | 49 of 50 | 49 of 50 | [`exp4/spatial-cam-s1`](stage1/runs/exp4/spatial-cam-s1/episodes.jsonl) |
+| 4 | table camera moved 10° | Spatial | 47 of 50 | 49 of 50 | [`exp4/spatial-cam-s2`](stage1/runs/exp4/spatial-cam-s2/episodes.jsonl) |
+| 4 | table camera moved 20° | Spatial | 49 of 50 | 49 of 50 | [`exp4/spatial-cam-s3`](stage1/runs/exp4/spatial-cam-s3/episodes.jsonl) |
+| 4 | table camera moved 40° | Spatial | 48 of 50 | 49 of 50 | [`exp4/spatial-cam-s4`](stage1/runs/exp4/spatial-cam-s4/episodes.jsonl) |
+| 4 | table camera moved 75° | Spatial | 28 of 50 | 49 of 50 | [`exp4/spatial-cam-s5`](stage1/runs/exp4/spatial-cam-s5/episodes.jsonl) |
+| 5 | plate moved 7 cm | Spatial, tasks 1–9 | 42 of 45 | 44 of 45 | [`exp5/spatial-plate-d1`](stage1/runs/exp5/spatial-plate-d1/episodes.jsonl) |
+| 5 | plate moved 14 cm | Spatial, tasks 1–9 | 39 of 45 | 44 of 45 | [`exp5/spatial-plate-d2`](stage1/runs/exp5/spatial-plate-d2/episodes.jsonl) |
+| 5 | plate moved 35 cm | Spatial, tasks 1–9 | 9 of 45 | 44 of 45 | [`exp5/spatial-plate-d3`](stage1/runs/exp5/spatial-plate-d3/episodes.jsonl) |
+| 6 | 1 refinement step instead of 10 | Spatial | 50 of 50 | 49 of 50 | [`exp6/spatial-steps1`](stage1/runs/exp6/spatial-steps1/episodes.jsonl) |
+| 6 | all 10 actions of a chunk run before it looks again, instead of 5 | Spatial | 48 of 50 | 49 of 50 | [`exp6/spatial-replan10`](stage1/runs/exp6/spatial-replan10/episodes.jsonl) |
 
-Other groups have since measured part of this. With the instruction removed, the same π0.5 checkpoint still succeeds
-68.2% of the time on LIBERO-Spatial. On LIBERO-Goal, the one suite where all ten tasks start from the same scene, it
-falls to 10.2% ([Fang et al., 2026](https://arxiv.org/abs/2602.17659)).
+The normal run is the published model run by us, with nothing changed. It finished 493 of 500 Spatial episodes and
+484 of 500 Goal episodes. The write-ups are [`stage1/results/overview.md`](stage1/results/overview.md) for all the
+results and what we read from them, one page per experiment in [`stage1/results/`](stage1/results/), and the text of
+our poster in [`poster/content.md`](poster/content.md).
 
-## What we're studying now
+## The headline numbers in one command
 
-We kept the question and widened it. When π0.5 does a household task, what is it actually going by: the words, what
-each camera shows, or the layout it remembers from training? Each experiment changes one of these the way a real home
-would. We erase the instruction, reword it, black out a camera, bump it, or move the plate, and then count how often
-the robot still succeeds and record videos of what it does. We start in LIBERO's kitchen scenes, and if a trial run
-works we move on to a π0.5 model that folds laundry in simulation. [`topic.md`](topic.md) has the question, the
-experiments and the steps, and [where we stand](docs/learn/06-where-we-stand.md) records what we've decided.
+```sh
+python3 stage1/results_table.py
+```
 
-## Learn the background
+This reads the 2,412 episode records in `stage1/runs/` and prints the table above. It then prints a second table with
+the comparisons on our poster, where each change is set against the whole normal run with Fisher's exact test and a 95%
+interval. That's the test we fixed in [`stage1/design.md`](stage1/design.md) before most of experiments 2 to 6 ran.
+Both tables go into [`stage1/results/table.md`](stage1/results/table.md), and every row there links to the records it
+was counted from. The script needs only Python 3.8 or newer, with no packages, no GPU and no simulator.
 
-The chapters are also a website, with diagrams you can play with, talk clips that start at the right moment and side
-notes for every term: **[blueif16.github.io/vla_final](https://blueif16.github.io/vla_final/)** (chapters 1 and 2 so far).
+## Where the data comes from
 
-[`docs/learn`](docs/learn/README.md) has six short chapters, about 50 minutes in all. They go from what a VLA is,
-through π0.5 and the LIBERO benchmark, to what other groups have found and the choice in front of us. Each chapter
-ends with questions to check yourself and lists its sources.
+We trained nothing and collected no demonstrations. Our data are the records of the episodes we ran.
+
+The model is `pi05_libero`, which is π0.5 fine-tuned on LIBERO by Physical Intelligence. openpi's server downloads it
+from `gs://openpi-assets/checkpoints/pi05_libero` (12.44 GB, a public bucket), and we ran it with openpi at commit
+`215abfb`.
+
+The tasks and their starting scenes come from LIBERO (Liu et al., 2023), at the commit openpi pins, `f78abd6`. We used
+two suites. Each has 10 tasks, and each task has 50 stored starting scenes. The normal run used all 50, and the
+changed conditions used the first 5 or 10.
+
+Our runner, [`stage1/run_libero.py`](stage1/run_libero.py), writes one JSON line per episode into
+`stage1/runs/<experiment>/<condition>/episodes.jsonl` as the episode ends. The line holds the task, the sentence we
+sent, whether the robot succeeded and at which step, which other tasks' goals came true on the way, and every setting
+of the condition. Next to each file, `client.log` holds the exact command and everything the runner printed, and
+`inputs/` holds the first request sent to the model: both camera images and the JSON around them. The queue that ran
+the experiments logged its events in `stage1/runs/queue/events.log`. The videos of every episode (about 530 MB) stay
+on our machine.
+
+Some numbers we compare with or borrow come from other work: openpi's 98.8% and 98.0%, LIBERO-CF's 68.2% and 10.2%
+for this model with a blank instruction, LIBERO-PRO's reworded instructions and the distances it moves objects by, and
+LIBERO-Plus's results with moved cameras. Each is quoted, with its source and the date we read it, in
+[`library/papers.yaml`](library/papers.yaml).
+
+## Installing and running it again
+
+You need an NVIDIA GPU with more than 8 GB of memory (openpi's figure for running π0.5). Ours was one desktop card
+with 12 GB, under WSL2 on Windows. The setup is in [`stage1/README.md`](stage1/README.md#setup): openpi in `~/openpi` at
+`215abfb`, a Python 3.11 environment for the model server and a Python 3.8 one for the LIBERO simulator, both made with
+uv, and a small LIBERO config file. Then, from this folder:
+
+```sh
+# 1. The normal run, 500 episodes per suite, on openpi's own server
+stage1/start_server.sh stage1/runs/repro/server.log scripts/serve_policy.py --env LIBERO
+source ~/openpi/examples/libero/.venv/bin/activate
+source stage1/gpu_env.sh
+python stage1/run_libero.py --port 8011 --label original --task-suite-name libero_spatial --num-trials-per-task 50 --out-dir stage1/runs/repro/spatial &
+python stage1/run_libero.py --port 8011 --label original --task-suite-name libero_goal --num-trials-per-task 50 --out-dir stage1/runs/repro/goal
+wait
+kill -INT -- -$(cat stage1/runs/repro/server.log.pid)
+
+# 2. Experiments 1 to 6: every condition in stage1/plan.yaml, two at a time, on our own server, which it starts
+~/openpi/examples/libero/.venv/bin/python stage1/run_queue.py
+
+# 3. Count
+python3 stage1/results_table.py
+```
+
+Our normal run took from 21:27 to 23:52 on 2026-11-18, with the two suites running side by side. It used the runner as
+it was committed on 2026-11-12 (a copy is [`stage1/runs/repro/run_libero_7db4e1a.py`](stage1/runs/repro/run_libero_7db4e1a.py)).
+Today's runner does the same as long as none of the switches added later are on. The queue skips every episode that's
+already in the records, so to run everything again, move `stage1/runs/` aside first. What can go wrong on WSL2, and how
+we dealt with it, is at the end of [`stage1/README.md`](stage1/README.md).
+
+## From a number to the file that made it
+
+| Where you read the number | Where it comes from |
+|---|---|
+| the poster's chart and table ([`poster/content.md`](poster/content.md)) | table 2 of [`stage1/results/table.md`](stage1/results/table.md), made by `python3 stage1/results_table.py`; each row links its records |
+| the table in [`stage1/results/overview.md`](stage1/results/overview.md) | table 1 of the same file, from the same command |
+| an experiment's own page ([`stage1/results/`](stage1/results/)) | its first paragraph names its records folder and the `stage1/summarise.py` command that counts them; times come from `stage1/runs/queue/events.log` |
+| how a condition was run | its folder's name is a condition in [`stage1/plan.yaml`](stage1/plan.yaml), and `client.log` in the folder shows the command that ran |
+| a sentence we sent, or a scene we changed | [`stage1/conditions/`](stage1/conditions/), applied by `run_libero.py` and [`stage1/perturb.py`](stage1/perturb.py) |
+| a number from another paper | [`library/papers.yaml`](library/papers.yaml), with the quote and the date we read it |
+
+The few numbers on the poster that aren't in the table, such as where the moved plate ended up, are listed with their
+sources at the end of `poster/content.md`.
 
 ## What's in the repo
 
 | Path | What it holds |
 |---|---|
-| `topic.md` | our research question, the three stages, the experiments and the steps |
-| `docs/learn/` | the learning chapters as markdown and web pages, the glossary and our status ([chapter 6](docs/learn/06-where-we-stand.md)) |
-| `docs/assets/` | the website's styles, scripts, shared glossary of terms and images |
-| `library/` | every clip time, image licence and checked number we've found, so later chapters reuse them |
-| `poster/` | where our class poster lives and what's on it |
+| [`stage1/run_libero.py`](stage1/run_libero.py) | runs the model on chosen LIBERO tasks under one condition and logs every episode; built on openpi's `examples/libero/main.py` |
+| [`stage1/serve_policy.py`](stage1/serve_policy.py) | openpi's model server with two switches a request can carry, one that hides the text from the model and one that sets fewer refinement steps |
+| [`stage1/perturb.py`](stage1/perturb.py), [`scene_check.py`](stage1/scene_check.py) | move the table camera or the plate before an episode starts, and check every moved scene before any run |
+| [`stage1/run_queue.py`](stage1/run_queue.py), [`plan.yaml`](stage1/plan.yaml), [`conditions/`](stage1/conditions/) | the queue that ran every condition unattended, the plan it ran, and the sentences and scene changes the conditions use |
+| [`stage1/results_table.py`](stage1/results_table.py), [`summarise.py`](stage1/summarise.py) | count the records |
+| [`stage1/start_server.sh`](stage1/start_server.sh), [`gpu_env.sh`](stage1/gpu_env.sh), [`gpu_guard.py`](stage1/gpu_guard.py), [`mem_guard.py`](stage1/mem_guard.py) | start the server and keep a long run healthy on a 12 GB card that Windows shares |
+| [`stage1/record_calls.py`](stage1/record_calls.py) | records every model call of one episode, for the website's figures |
+| [`stage1/design.md`](stage1/design.md) | our plan, with the comparisons and the test, committed on 2026-11-19 |
+| [`stage1/results/`](stage1/results/) | the write-ups and the results table |
+| [`stage1/runs/`](stage1/runs/) | the records of every episode |
+| [`stage1/review/`](stage1/review/) | a critical review of our claims (2026-12-09), which the poster's claims follow |
+| [`poster/`](poster/) | the poster's text and the scripts that draw its pictures |
+| [`laundry/`](laundry/) | stage 2, laundry folding in simulation: a setup script and a runbook that were written but never run, so no result here depends on them |
+| [`docs/`](docs/) | a website that teaches the background, from what a VLA is to what other groups found |
+| [`tools/`](tools/) | the scripts that drew the website's figures and clips |
+| [`library/`](library/) | every paper, clip time, image licence and checked number we used, with its source and the date we checked it |
+| [`topic.md`](topic.md) | our question and our plan, from 2026-11-11 |
+| [`progress.md`](progress.md) | a summary we wrote on 2026-11-18 for our mid-project presentation |
+
+## The background
+
+If VLAs, π0.5 or LIBERO are new to you, the website teaches them in short chapters, with diagrams you can play with:
+**[blueif16.github.io/vla_final](https://blueif16.github.io/vla_final/)**. The same chapters are in
+[`docs/learn/`](docs/learn/README.md) as markdown, and each one ends with questions to check yourself and lists its
+sources.

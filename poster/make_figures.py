@@ -1,10 +1,12 @@
-"""Build every picture on the poster, and the table of numbers behind it, from our own records, stills and videos.
+"""Build every picture on the poster from our own records, stills and videos.
 
 Run from the repo root with a Python that has matplotlib and Pillow, e.g.
     ~/openpi/.venv/bin/python poster/make_figures.py
-Writes into poster/assets/. The chart and the table read the episode records directly. Frames are cut from the saved
-videos at the steps named below. Small tiles are enlarged with plain resampling (Lanczos) so PowerPoint prints them
-smoothly; no detail is added.
+Writes into poster/assets/. The results chart takes its numbers from stage1/results_table.py, which reads the episode
+records and also writes the same numbers to stage1/results/table.md. Frames are cut from the saved videos at the steps
+named below; the videos stay on our machine, so those pictures can't be rebuilt from a clone. Small tiles are enlarged
+with plain resampling (Lanczos) so PowerPoint prints them smoothly; no detail is added. The fonts are Inter, read from
+the Windows font folder below.
 
 The test is the one stage1/design.md planned before the runs: Fisher's exact test, two-sided, p < 0.05, against the
 whole normal run (Goal 484/500, Spatial 493/500; the plate rows use Spatial tasks 1-9, 444/450). Differences carry
@@ -15,8 +17,8 @@ import json
 import math
 import shutil
 import subprocess
+import sys
 import textwrap
-from math import comb
 from pathlib import Path
 
 import matplotlib
@@ -27,6 +29,9 @@ from PIL import Image, ImageDraw, ImageFont
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "stage1"))
+from results_table import table  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "stage1" / "runs"
@@ -116,115 +121,7 @@ def setup_matplotlib():
                          "xtick.color": MUTED, "ytick.color": INK})
 
 
-def records(cond):
-    return [json.loads(line) for line in (RUNS / cond / "episodes.jsonl").open() if line.strip()]
-
-
-# --- numbers -------------------------------------------------------------------------------------------------------
-
-def outcomes(conds, keep=None, followed=False):
-    """(did the job asked, did a different job, did no job, n). With followed=True the job asked is the one the
-    sentence named (another task's sentence)."""
-    asked = other = none = 0
-    for cond in conds if isinstance(conds, list) else [conds]:
-        for e in records(cond):
-            if keep and not keep(e):
-                continue
-            if e.get("followed") if followed else e["success"]:
-                asked += 1
-            elif e.get("also_true"):
-                other += 1
-            else:
-                none += 1
-    return asked, other, none, asked + other + none
-
-
-def wilson(k, n, z=1.96):
-    p = k / n
-    d = 1 + z * z / n
-    c = (p + z * z / (2 * n)) / d
-    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return c - h, c + h
-
-
-def newcombe(k1, n1, k2, n2):
-    p1, p2 = k1 / n1, k2 / n2
-    l1, u1 = wilson(k1, n1)
-    l2, u2 = wilson(k2, n2)
-    d = p1 - p2
-    return d - math.sqrt((p1 - l1) ** 2 + (u2 - p2) ** 2), d + math.sqrt((u1 - p1) ** 2 + (p2 - l2) ** 2)
-
-
-def fisher_two_sided(a, n1, b, n2):
-    k, n = a + b, n1 + n2
-    probs = {x: comb(n1, x) * comb(n2, k - x) / comb(n, k) for x in range(max(0, k - n2), min(n1, k) + 1)}
-    return sum(v for v in probs.values() if v <= probs[a] * (1 + 1e-9))
-
-
-NORMAL = {"goal": ("repro/goal", None), "spatial": ("repro/spatial", None),
-          "plate": ("repro/spatial", lambda e: e["task_id"] != 0)}
-
-# (label, task set shown to the reader, condition folder(s), baseline key, followed?)
-GROUPS = [
-    ("The words", [
-        ("Asked in everyday words", "Goal", "exp2/goal-natural", "goal", False),
-        ("LIBERO-PRO's rewording", "Goal", "exp2/goal-paraphrase", "goal", False),
-        ("One misspelt word", "Goal", "exp2/goal-typo", "goal", False),
-        ("Asked in Chinese", "Goal", "exp2/goal-chinese", "goal", False),
-        ("No sentence", "Goal", "exp1/goal-blank", "goal", False),
-        ("Another task's sentence", "Goal", "exp1/goal-other-task", "goal", True),
-        ("No sentence", "Spatial", "exp1/spatial-blank", "spatial", False),
-    ]),
-    ("The cameras", [
-        ("Table camera moved 5–40°", "Spatial", ["exp4/spatial-cam-s1", "exp4/spatial-cam-s2", "exp4/spatial-cam-s3",
-                                                 "exp4/spatial-cam-s4"], "spatial", False),
-        ("Table camera moved 75°", "Spatial", "exp4/spatial-cam-s5", "spatial", False),
-        ("Table camera blacked out", "Spatial", "exp3/spatial-table-black", "spatial", False),
-        ("Hand camera blacked out", "Spatial", "exp3/spatial-wrist-black", "spatial", False),
-    ]),
-    ("Where things sit", [
-        ("Plate moved 7 cm", "Spatial", "exp5/spatial-plate-d1", "plate", False),
-        ("Plate moved 14 cm", "Spatial", "exp5/spatial-plate-d2", "plate", False),
-        ("Plate moved 35 cm", "Spatial", "exp5/spatial-plate-d3", "plate", False),
-    ]),
-    ("Thinking time", [
-        ("1 refinement step, not 10", "Spatial", "exp6/spatial-steps1", "spatial", False),
-        ("10 moves per look, not 5", "Spatial", "exp6/spatial-replan10", "spatial", False),
-    ]),
-]
-
-
-def table():
-    rows = []
-    base = {key: outcomes(cond, keep) for key, (cond, keep) in NORMAL.items()}
-    for group, members in GROUPS:
-        for label, suite, cond, key, followed in members:
-            a, o, z, n = outcomes(cond, followed=followed)
-            ba, _, _, bn = base[key]
-            lo, hi = newcombe(a, n, ba, bn)
-            p = fisher_two_sided(a, n, ba, bn)
-            rows.append(dict(group=group, label=label, suite=suite, asked=a, other=o, none=z, n=n, base=(ba, bn),
-                             diff=100 * (a / n - ba / bn), lo=100 * lo, hi=100 * hi, p=p, clear=p < 0.05))
-    return rows, base
-
-
-def write_table(rows, base, path):
-    lines = ["# Numbers behind the poster", "",
-             "Made by `poster/make_figures.py` from `stage1/runs/*/*/episodes.jsonl`. \"Did the job asked\" is LIBERO's",
-             "success check (for another task's sentence: the named task's goal held). \"A different job\" means some",
-             "other task's goal held (Goal) or the other bowl reached the plate (Spatial). Change is in percentage points",
-             "against the whole normal run, with Newcombe's 95% interval; p is Fisher's exact test, two-sided, the test",
-             "planned in stage1/design.md. \"Clear\" means p < 0.05, uncorrected, as planned.", "",
-             f"Normal runs: Goal {base['goal'][0]}/{base['goal'][3]}, Spatial {base['spatial'][0]}/{base['spatial'][3]}, "
-             f"Spatial tasks 1–9 {base['plate'][0]}/{base['plate'][3]}.", "",
-             "| Change | Task set | Did the job asked | A different job | No job | Change (points) | 95% interval | p | Clear |",
-             "|---|---|---|---|---|---|---|---|---|"]
-    for r in rows:
-        lines.append(f"| {r['label']} | {r['suite']} | {r['asked']} / {r['n']} | {r['other']} | {r['none']} | "
-                     f"{r['diff']:+.1f} | {r['lo']:+.1f} to {r['hi']:+.1f} | {r['p']:.2g} | "
-                     f"{'yes' if r['clear'] else 'no'} |")
-    path.write_text("\n".join(lines) + "\n")
-
+# --- numbers: the table and its statistics live in stage1/results_table.py, which writes stage1/results/table.md -----
 
 # --- the results chart ---------------------------------------------------------------------------------------------
 
@@ -542,8 +439,7 @@ def three_robots(path, width_in=9.4, height_in=1.95):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     setup_matplotlib()
-    rows, base = table()
-    write_table(rows, base, OUT / "numbers.md")
+    rows, _ = table()
     results_chart(rows, OUT / "results-chart.png")
     how_it_works(OUT / "how-it-works.png")
     two_kitchens(OUT / "two-kitchens.png")

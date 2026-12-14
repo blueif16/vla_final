@@ -1,0 +1,18 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+2026-11-18 20:31:33,052 Waiting for server at ws://0.0.0.0:8011...
+2026-11-18 20:31:33,063 Server metadata: {}
+/home/ran/openpi/examples/libero/.venv/lib/python3.8/site-packages/numba/np/arraymath.py:3845: DeprecationWarning: `np.MachAr` is deprecated (NumPy 1.22).
+  @overload(np.MachAr)
+2026-11-18 20:32:10,868 [original] task 0 trial 0: success=True steps=128 also_true={} (32s, 26 calls, 0.809s/call) | 1/1
+2026-11-18 20:32:49,894 [original] task 0 trial 1: success=False steps=300 also_true={} (37s, 60 calls, 0.207s/call) | 1/2
+2026-11-18 20:33:07,844 [original] task 0 trial 2: success=True steps=122 also_true={} (16s, 25 calls, 0.219s/call) | 2/3
+2026-11-18 20:33:25,026 [original] task 0 trial 3: success=True steps=123 also_true={} (16s, 25 calls, 0.199s/call) | 3/4
+2026-11-18 20:33:43,919 [original] task 0 trial 4: success=True steps=135 also_true={} (17s, 27 calls, 0.214s/call) | 4/5
+2026-11-18 20:34:01,262 [original] task 0 trial 5: success=True steps=121 also_true={} (16s, 25 calls, 0.214s/call) | 5/6
+2026-11-18 20:34:23,307 [original] task 0 trial 6: success=True steps=160 also_true={} (20s, 32 calls, 0.209s/call) | 6/7
+2026-11-18 20:34:43,759 [original] task 0 trial 7: success=True steps=144 also_true={} (19s, 29 calls, 0.220s/call) | 7/8
+2026-11-18 20:36:26,591 [original] task 0 trial 8: success=True steps=133 also_true={} (101s, 27 calls, 1.929s/call) | 8/9
+2026-11-18 20:40:27,781 [original] task 0 trial 9: success=True steps=117 also_true={} (238s, 24 calls, 5.963s/call) | 9/10
+2026-11-18 20:44:53,185 [original] task 0 trial 10: success=True steps=130 also_true={} (259s, 26 calls, 7.046s/call) | 10/11
