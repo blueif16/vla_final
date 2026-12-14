@@ -1,8 +1,8 @@
 # Poster content, the master copy
 
 This file holds everything that goes on our CS 6180 poster. We change things here first and copy them into the
-PowerPoint file afterwards, so this file is the truth and the PowerPoint is a copy of it. The PowerPoint file itself
-isn't in this repo.
+PowerPoint file afterwards, so this file is the truth and the PowerPoint is a copy of it. The poster as presented is
+[`group19-poster.pptx`](group19-poster.pptx), exported as [`group19-poster.pdf`](group19-poster.pdf).
 
 The table of numbers is made by
 [`stage1/results_table.py`](../stage1/results_table.py) from our episode records, into

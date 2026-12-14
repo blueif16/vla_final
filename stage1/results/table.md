@@ -56,3 +56,10 @@ Normal runs: Goal 484/500, Spatial 493/500, Spatial tasks 1–9 444/450 ([`repro
 | Plate moved 35 cm | Spatial | 9 / 45 | 0 | 36 | -78.7 | -87.8 to -64.8 | 5.6e-40 | yes | [`exp5/spatial-plate-d3`](../runs/exp5/spatial-plate-d3/episodes.jsonl) |
 | 1 refinement step, not 10 | Spatial | 50 / 50 | 0 | 0 | +1.4 | -5.8 to +2.9 | 1 | no | [`exp6/spatial-steps1`](../runs/exp6/spatial-steps1/episodes.jsonl) |
 | 10 moves per look, not 5 | Spatial | 48 / 50 | 0 | 2 | -2.6 | -12.1 to +0.6 | 0.19 | no | [`exp6/spatial-replan10`](../runs/exp6/spatial-replan10/episodes.jsonl) |
+
+## 3. Two more counts quoted on the poster and in the README
+
+| What | Count | How it is counted | Records |
+|---|---|---|---|
+| asked to "put the bwol on the stove", it switched the stove on | 9 of 10 | episodes of task 1 whose `also_true` holds "turn on the stove" | [`exp2/goal-typo`](../runs/exp2/goal-typo/episodes.jsonl) |
+| with the plate moved 35 cm, failures in which the bowl passed over the plate's old place | 17 of 36 | failed episodes whose `scene_check_first` holds `bowl_over_old_plate_spot` | [`exp5/spatial-plate-d3`](../runs/exp5/spatial-plate-d3/episodes.jsonl) |

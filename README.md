@@ -48,9 +48,9 @@ Every condition we ran, next to the normal run on the same starting scenes:
 | 6 | all 10 actions of a chunk run before it looks again, instead of 5 | Spatial | 48 of 50 | 49 of 50 | [`exp6/spatial-replan10`](stage1/runs/exp6/spatial-replan10/episodes.jsonl) |
 
 The normal run is the published model run by us, with nothing changed. It finished 493 of 500 Spatial episodes and
-484 of 500 Goal episodes. The write-ups are [`stage1/results/overview.md`](stage1/results/overview.md) for all the
-results and what we read from them, one page per experiment in [`stage1/results/`](stage1/results/), and the text of
-our poster in [`poster/content.md`](poster/content.md).
+484 of 500 Goal episodes. Our poster is [`poster/group19-poster.pdf`](poster/group19-poster.pdf).
+[`stage1/results/overview.md`](stage1/results/overview.md) has all the results and what we read from them, and
+[`stage1/results/`](stage1/results/) has one page per experiment.
 
 ## The headline numbers in one command
 
@@ -123,15 +123,14 @@ we dealt with it, is at the end of [`stage1/README.md`](stage1/README.md).
 
 | Where you read the number | Where it comes from |
 |---|---|
-| the poster's chart and table ([`poster/content.md`](poster/content.md)) | table 2 of [`stage1/results/table.md`](stage1/results/table.md), made by `python3 stage1/results_table.py`; each row links its records |
+| the poster ([`poster/group19-poster.pdf`](poster/group19-poster.pdf)) | [`poster/README.md`](poster/README.md) takes each number on it to its file; most are in [`stage1/results/table.md`](stage1/results/table.md), made by `python3 stage1/results_table.py`, where each row links its records |
 | the table in [`stage1/results/overview.md`](stage1/results/overview.md) | table 1 of the same file, from the same command |
 | an experiment's own page ([`stage1/results/`](stage1/results/)) | its first paragraph names its records folder and the `stage1/summarise.py` command that counts them; times come from `stage1/runs/queue/events.log` |
 | how a condition was run | its folder's name is a condition in [`stage1/plan.yaml`](stage1/plan.yaml), and `client.log` in the folder shows the command that ran |
 | a sentence we sent, or a scene we changed | [`stage1/conditions/`](stage1/conditions/), applied by `run_libero.py` and [`stage1/perturb.py`](stage1/perturb.py) |
 | a number from another paper | [`library/papers.yaml`](library/papers.yaml), with the quote and the date we read it |
 
-The few numbers on the poster that aren't in the table, such as where the moved plate ended up, are listed with their
-sources at the end of `poster/content.md`.
+The counts in "What we found" above are in the same file: tables 1 and 2, and table 3 for the 17 of 36.
 
 ## What's in the repo
 
@@ -148,7 +147,7 @@ sources at the end of `poster/content.md`.
 | [`stage1/results/`](stage1/results/) | the write-ups and the results table |
 | [`stage1/runs/`](stage1/runs/) | the records of every episode |
 | [`stage1/review/`](stage1/review/) | a critical review of our claims (2026-12-09), which the poster's claims follow |
-| [`poster/`](poster/) | the poster's text and the scripts that draw its pictures |
+| [`poster/`](poster/) | our poster as PDF and PowerPoint, the text we wrote it from, and the scripts that draw its pictures |
 | [`laundry/`](laundry/) | stage 2, laundry folding in simulation: a setup script and a runbook that were written but never run, so no result here depends on them |
 | [`docs/`](docs/) | a website that teaches the background, from what a VLA is to what other groups found |
 | [`tools/`](tools/) | the scripts that drew the website's figures and clips |

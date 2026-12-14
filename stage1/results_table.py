@@ -11,6 +11,8 @@ Table 2 is the comparisons on the poster, each against the whole normal run, wit
 planned before the runs: Fisher's exact test, two-sided, p < 0.05, uncorrected. The difference carries Newcombe's 95%
 interval (his method 10, built from Wilson intervals). poster/make_figures.py draws the poster's chart from table().
 
+Table 3 is two counts the poster and the README quote that the other tables don't show.
+
 Options: --out FILE (default stage1/results/table.md), --no-write (print only).
 """
 
@@ -165,6 +167,22 @@ def table():
     return rows, base
 
 
+# --- table 3: counts the poster and README quote that the tables above don't show --------------------------------
+
+def other_counts():
+    """(what, count, out of, condition folder, how it is counted)."""
+    typo = [e for e in records("exp2/goal-typo") if e["task"] == "put the bowl on the stove"]
+    stove = sum("turn on the stove" in (e.get("also_true") or {}) for e in typo)
+    plate = [e for e in records("exp5/spatial-plate-d3") if not e["success"]]
+    over = sum("bowl_over_old_plate_spot" in (e.get("scene_check_first") or {}) for e in plate)
+    return [
+        ("asked to \"put the bwol on the stove\", it switched the stove on", stove, len(typo), "exp2/goal-typo",
+         "episodes of task 1 whose `also_true` holds \"turn on the stove\""),
+        ("with the plate moved 35 cm, failures in which the bowl passed over the plate's old place", over, len(plate),
+         "exp5/spatial-plate-d3", "failed episodes whose `scene_check_first` holds `bowl_over_old_plate_spot`"),
+    ]
+
+
 # --- writing it out ------------------------------------------------------------------------------------------------
 
 def link(cond):
@@ -210,6 +228,13 @@ def markdown(same, rows, base):
         lines.append(f"| {r['label']} | {r['suite']} | {r['asked']} / {r['n']} | {r['other']} | {r['none']} | "
                      f"{r['diff']:+.1f} | {r['lo']:+.1f} to {r['hi']:+.1f} | {r['p']:.2g} | "
                      f"{'yes' if r['clear'] else 'no'} | {link(r['cond'])} |")
+    lines += [
+        "", "## 3. Two more counts quoted on the poster and in the README", "",
+        "| What | Count | How it is counted | Records |",
+        "|---|---|---|---|",
+    ]
+    for what, k, n, cond, how in other_counts():
+        lines.append(f"| {what} | {k} of {n} | {how} | {link(cond)} |")
     return "\n".join(lines) + "\n"
 
 
