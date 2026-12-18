@@ -2,6 +2,8 @@
 
 Jingyi Fu and Shiran Wang · Group 19 · CS 6180, Khoury College
 
+Our code, the run plan and every episode's record are at https://github.com/blueif16/vla_final.
+
 ## Abstract
 
 π0.5 is a vision-language-action model, which looks at camera pictures, reads an instruction and sends a robot arm its
@@ -308,7 +310,10 @@ uv pip sync examples/libero/requirements.txt third_party/libero/requirements.txt
     --extra-index-url https://download.pytorch.org/whl/cu113 --index-strategy=unsafe-best-match
 uv pip install -e packages/openpi-client && uv pip install -e third_party/libero
 
-# from our repository: the baseline, with openpi's own server
+# our repository, at the path stage1/plan.yaml starts the server from
+git clone https://github.com/blueif16/vla_final.git ~/vla_final && cd ~/vla_final
+
+# the baseline, with openpi's own server
 stage1/start_server.sh stage1/runs/repro/server.log scripts/serve_policy.py --env LIBERO
 source ~/openpi/examples/libero/.venv/bin/activate && source stage1/gpu_env.sh
 python stage1/run_libero.py --port 8011 --task-suite-name libero_spatial --num-trials-per-task 50
