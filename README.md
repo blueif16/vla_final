@@ -12,14 +12,15 @@ on our own desktop GPU.
 
 ## What we found
 
-π0.5 goes mostly by the camera on its hand. With that camera blacked out it finished none of 50 episodes, but with the
-table camera blacked out it still finished 25 of 50, and swinging the table camera 40° round the table made no clear
-difference. It reads the words when the picture leaves the task open. On LIBERO-Goal, where all ten tasks start from the
+Of its two cameras, the one on its hand mattered most. With that camera blacked out it finished none of 50 episodes,
+but with the table camera blacked out it still finished 25 of 50, and swinging the table camera up to 40° round the
+table made no clear difference. It reads the words when the picture leaves the task open. On LIBERO-Goal, where all ten tasks start from the
 same table, it finished only 9 of 100 episodes with a blank instruction, and when we gave it another task's sentence it
 did that other task 96 times in 100. A polite request in everyday English worked 98 times in 100, but one misspelled
-word sent it to a different job in 23 of 100 episodes, and the same request in Chinese did so in 39 of 50. It also leans
-on where things usually sit. With the plate moved 35 cm it finished 9 of 45, and in 17 of its 36 failures it carried the
-bowl to the spot where the plate usually is and kept holding it there.
+word sent it to a different job in 23 of 100 episodes, and the same request in Chinese did so in 39 of 50. It also seems to
+lean on where things usually sit. With the plate moved 35 cm it finished 9 of 45. In 17 of its 36 failures it first
+carried the bowl over the spot where the plate used to be (5 of them in task 8, whose bowl starts beside that spot), and
+in all 36 it still held a bowl at the step limit.
 
 Every condition we ran, next to the normal run on the same starting scenes:
 
@@ -94,7 +95,8 @@ LIBERO-Plus's results with moved cameras. Each is quoted, with its source and th
 You need an NVIDIA GPU with more than 8 GB of memory (openpi's figure for running π0.5). Ours was one desktop card
 with 12 GB, under WSL2 on Windows. The setup is in [`stage1/README.md`](stage1/README.md#setup): openpi in `~/openpi` at
 `215abfb`, a Python 3.11 environment for the model server and a Python 3.8 one for the LIBERO simulator, both made with
-uv, and a small LIBERO config file. Then, from this folder:
+uv, and a small LIBERO config file. Clone this repository to `~/vla_final`, because `stage1/plan.yaml` starts the
+model server from there. Then, from that folder:
 
 ```sh
 # 1. The normal run, 500 episodes per suite, on openpi's own server
@@ -123,6 +125,7 @@ we dealt with it, is at the end of [`stage1/README.md`](stage1/README.md).
 
 | Where you read the number | Where it comes from |
 |---|---|
+| our write-up | its Table 2 is table 2 of [`stage1/results/table.md`](stage1/results/table.md); every other count in its results is on its experiment's page in [`stage1/results/`](stage1/results/) (the normal run's in [`repro.md`](stage1/results/repro.md)), and the counts it takes from our critical review are in [`stage1/review/2026-12-09-red-team.md`](stage1/review/2026-12-09-red-team.md) |
 | the poster ([`poster/group19-poster.pdf`](poster/group19-poster.pdf)) | [`poster/README.md`](poster/README.md) takes each number on it to its file; most are in [`stage1/results/table.md`](stage1/results/table.md), made by `python3 stage1/results_table.py`, where each row links its records |
 | the table in [`stage1/results/overview.md`](stage1/results/overview.md) | table 1 of the same file, from the same command |
 | an experiment's own page ([`stage1/results/`](stage1/results/)) | its first paragraph names its records folder and the `stage1/summarise.py` command that counts them; times come from `stage1/runs/queue/events.log` |

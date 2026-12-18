@@ -21,7 +21,9 @@ Goal) came from these versions.
 
 Our scripts expect openpi in `~/openpi`. We cloned it on 2026-11-11 at commit `215abfb` and never changed it; its
 LIBERO submodule is at `f78abd6`. We ran everything on one desktop NVIDIA card with 12 GB, under WSL2 on Windows, and
-[uv](https://docs.astral.sh/uv/) installs both Python environments.
+[uv](https://docs.astral.sh/uv/) installs both Python environments. This repository goes in `~/vla_final`
+(`git clone https://github.com/blueif16/vla_final.git ~/vla_final`), because `stage1/plan.yaml` starts the model server
+from there.
 
 ```sh
 git clone --recurse-submodules https://github.com/Physical-Intelligence/openpi.git ~/openpi

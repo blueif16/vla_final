@@ -15,3 +15,6 @@ stage1/runs/**/videos/
 stage1/runs/**/*.pid
 # a cache of LIBERO's random state per starting scene, rebuilt by run_libero.py --rng-cache when missing
 stage1/runs/rng_cache/
+
+# the write-up is submitted on its own
+writeup/
